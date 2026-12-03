@@ -1,0 +1,337 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--sd-obsidian);
+    color: var(--sd-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+}
+
+/* =========================================================
+   FLUID RESPONSIVE TYPOGRAPHY (320px -> 1920px+)
+   ========================================================= */
+.text-hero-fluid {
+  font-size: clamp(2.35rem, 6.2vw, 6.25rem);
+  line-height: 0.96;
+}
+
+.text-page-hero-fluid {
+  font-size: clamp(2.1rem, 4.8vw, 4.5rem);
+  line-height: 1.03;
+}
+
+.text-section-fluid {
+  font-size: clamp(1.75rem, 3.3vw, 3.25rem);
+  line-height: 1.08;
+}
+
+/* =========================================================
+   ARCHITECTURAL GLASSMORPHISM (Sharp Edges, Translucent Depth)
+   ========================================================= */
+.liquid-glass-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(23, 63, 53, 0.34) 0%,
+    rgba(16, 22, 13, 0.72) 55%,
+    rgba(23, 63, 53, 0.24) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(184, 173, 155, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 240, 230, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.liquid-glass-dark-elevated {
+  background: linear-gradient(
+    145deg,
+    rgba(23, 63, 53, 0.5) 0%,
+    rgba(16, 22, 13, 0.84) 100%
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(167, 123, 79, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 240, 230, 0.22),
+    0 20px 48px rgba(0, 0, 0, 0.42);
+}
+
+.liquid-glass-light {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 249, 0.74) 0%,
+    rgba(244, 240, 230, 0.58) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(23, 63, 53, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 14px 34px rgba(16, 22, 19, 0.06);
+}
+
+.liquid-glass-nav {
+  background: linear-gradient(
+    120deg,
+    rgba(16, 22, 13, 0.78) 0%,
+    rgba(23, 63, 53, 0.46) 50%,
+    rgba(16, 22, 13, 0.84) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 240, 230, 0.18),
+    0 16px 44px rgba(0, 0, 0, 0.38);
+}
+
+/* Inner-Page Pure White & Existing Green-Shade Glass Surfaces (Optimized 60fps Blur) */
+.liquid-glass-white {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(244, 248, 246, 0.92) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 63, 53, 0.16);
+  box-shadow: 0 12px 28px rgba(14, 40, 33, 0.05);
+}
+
+.liquid-glass-beige {
+  background: linear-gradient(
+    145deg,
+    rgba(239, 245, 242, 0.95) 0%,
+    rgba(225, 237, 231, 0.88) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 63, 53, 0.2);
+  box-shadow: 0 12px 26px rgba(14, 40, 33, 0.06);
+}
+
+.liquid-glass-sage {
+  background: linear-gradient(
+    145deg,
+    rgba(232, 242, 237, 0.94) 0%,
+    rgba(213, 229, 221, 0.86) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 63, 53, 0.24);
+  box-shadow: 0 14px 30px rgba(14, 40, 33, 0.07);
+}
+
+.liquid-glass-forest {
+  background: linear-gradient(
+    145deg,
+    rgba(23, 63, 53, 0.96) 0%,
+    rgba(14, 40, 33, 0.98) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 16px 36px rgba(16, 22, 19, 0.24);
+}
+
+.liquid-glass-moss {
+  background: linear-gradient(
+    145deg,
+    rgba(35, 89, 75, 0.95) 0%,
+    rgba(23, 63, 53, 0.97) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 30px rgba(14, 40, 33, 0.18);
+}
+
+/* Pure White & Multi-Shade Green Atmospheric Canvases */
+.bg-canvas-botanical-cream {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(23, 63, 53, 0.09) 0%, transparent 44%),
+    radial-gradient(circle at 12% 86%, rgba(213, 229, 221, 0.6) 0%, transparent 48%),
+    linear-gradient(180deg, #ffffff 0%, #f6faf8 55%, #edf4f0 100%);
+}
+
+.bg-canvas-botanical-sage {
+  background:
+    radial-gradient(circle at 16% 14%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 86% 84%, rgba(23, 63, 53, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, #ebf2ee 0%, #ffffff 55%, #e2ece6 100%);
+}
+
+.bg-canvas-botanical-beige {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 44%),
+    radial-gradient(circle at 14% 82%, rgba(23, 63, 53, 0.1) 0%, transparent 46%),
+    linear-gradient(180deg, #f3f8f5 0%, #ffffff 52%, #e8f1ec 100%);
+}
+
+/* =========================================================
+   ARCHITECTURAL NEUMORPHISM (Sharp Edges, Sculpted Relief)
+   ========================================================= */
+.neu-nav-light {
+  background: linear-gradient(145deg, #f6f2e9 0%, #ebe5d8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    -7px -7px 16px rgba(255, 255, 255, 0.92),
+    8px 8px 20px rgba(23, 63, 53, 0.14),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+    inset -1px -1px 0 rgba(23, 63, 53, 0.08);
+}
+
+.neu-well-light {
+  background: #ede7da;
+  box-shadow:
+    inset 3px 3px 7px rgba(23, 63, 53, 0.12),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+}
+
+.neu-chip-light {
+  background: linear-gradient(145deg, #ffffff 0%, #f5f1e8 100%);
+  box-shadow:
+    3px 3px 7px rgba(23, 63, 53, 0.12),
+    -3px -3px 7px rgba(255, 255, 255, 0.95);
+}
+
+.neu-btn-light {
+  background: linear-gradient(145deg, #f8f5ed 0%, #e9e2d4 100%);
+  border: 1px solid rgba(23, 63, 53, 0.1);
+  box-shadow:
+    4px 4px 10px rgba(23, 63, 53, 0.14),
+    -4px -4px 10px rgba(255, 255, 255, 0.92);
+}
+
+.neu-btn-light:hover {
+  box-shadow:
+    2px 2px 6px rgba(23, 63, 53, 0.16),
+    -2px -2px 6px rgba(255, 255, 255, 0.95);
+}
+
+.neu-btn-light:active {
+  box-shadow:
+    inset 3px 3px 6px rgba(23, 63, 53, 0.15),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+}
+
+.neu-btn-forest {
+  background: linear-gradient(145deg, #1b4a3e 0%, #13352c 100%);
+  border: 1px solid rgba(196, 214, 202, 0.18);
+  box-shadow:
+    4px 4px 10px rgba(15, 45, 37, 0.25),
+    -3px -3px 8px rgba(255, 255, 255, 0.65),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.neu-btn-forest:active {
+  box-shadow:
+    inset 3px 3px 7px rgba(9, 24, 20, 0.6),
+    inset -2px -2px 5px rgba(46, 82, 67, 0.35);
+}
+
+.neu-nav-dark {
+  background: linear-gradient(145deg, #13251e 0%, #0b1612 100%);
+  border: 1px solid rgba(196, 214, 202, 0.14);
+  box-shadow:
+    -7px -7px 16px rgba(34, 66, 53, 0.4),
+    9px 9px 22px rgba(4, 9, 7, 0.85),
+    inset 1px 1px 0 rgba(250, 247, 240, 0.12),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.neu-well-dark {
+  background: #0b1511;
+  box-shadow:
+    inset 3px 3px 8px rgba(4, 8, 6, 0.84),
+    inset -3px -3px 8px rgba(33, 62, 50, 0.36);
+}
+
+.neu-chip-dark {
+  background: linear-gradient(145deg, #1b3b30 0%, #11261f 100%);
+  box-shadow:
+    3px 3px 8px rgba(4, 8, 6, 0.78),
+    -2px -2px 6px rgba(42, 78, 63, 0.34),
+    inset 1px 1px 0 rgba(250, 247, 240, 0.14);
+}
+
+.neu-btn-dark {
+  background: linear-gradient(145deg, #162b23 0%, #0c1814 100%);
+  border: 1px solid rgba(196, 214, 202, 0.15);
+  box-shadow:
+    4px 4px 10px rgba(4, 8, 6, 0.82),
+    -3px -3px 8px rgba(36, 66, 54, 0.4);
+}
+
+.neu-btn-dark:active {
+  box-shadow:
+    inset 3px 3px 7px rgba(4, 8, 6, 0.86),
+    inset -2px -2px 6px rgba(36, 66, 54, 0.34);
+}
+
+/* Architectural Grain Texture (subtle, non-intrusive) */
+.bg-architectural-grain {
+  background-image: radial-gradient(rgba(244, 240, 230, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.bg-architectural-grain-light {
+  background-image: radial-gradient(rgba(23, 63, 53, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Architectural Hairline Grid */
+.architectural-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(184, 173, 155, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 173, 155, 0.08) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Editorial Image Reveal Mask */
+.clip-reveal-init {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--sd-bronze);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

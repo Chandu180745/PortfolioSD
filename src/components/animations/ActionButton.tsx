@@ -1,0 +1,125 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { SITE_CONFIG, isMainWebsiteConfigured } from '@/config/site';
+import { trackEvent } from '@/lib/analytics';
+import { cn } from '@/lib/utils';
+
+interface ActionButtonProps {
+  label: string;
+  to?: string;
+  externalMainSite?: boolean;
+  variant?: 'primary' | 'secondary' | 'light' | 'outline-dark' | 'forest' | 'outline-sage';
+  className?: string;
+  trackingLocation?: string;
+  onClick?: () => void;
+}
+
+export const ActionButton: React.FC<ActionButtonProps> = ({
+  label,
+  to = '/contact',
+  externalMainSite = false,
+  variant = 'primary',
+  className,
+  trackingLocation = 'general',
+  onClick,
+}) => {
+  const baseStyles =
+    'group relative inline-flex items-center justify-center gap-3 overflow-hidden px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-300 border active:scale-[0.98]';
+
+  const variantStyles = {
+    primary:
+      'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-[#c39a6e] hover:border-[#c39a6e] hover:shadow-[0_10px_28px_rgba(167,123,79,0.28)]',
+    secondary:
+      'liquid-glass-dark border-[#F4F0E6]/35 text-[#F4F0E6] hover:border-[#A77B4F]',
+    light:
+      'border-[#173F35] bg-[#173F35] text-[#F4F0E6] hover:bg-[#101613] hover:border-[#101613] hover:shadow-[0_10px_28px_rgba(16,22,19,0.2)]',
+    'outline-dark':
+      'liquid-glass-light border-[#173F35]/40 text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#F4F0E6]',
+    forest:
+      'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#0E2821] hover:border-[#0E2821] hover:shadow-[0_12px_28px_rgba(14,40,33,0.25)]',
+    'outline-sage':
+      'liquid-glass-white border-[#173F35]/35 text-[#0E2821] hover:border-[#173F35] hover:bg-[#EBF2EE] hover:text-[#173F35]',
+  }[variant];
+
+  const wrapInteractive = (node: React.ReactNode) => (
+    <motion.div
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+      className="inline-block w-full sm:w-auto"
+    >
+      {node}
+    </motion.div>
+  );
+
+  if (externalMainSite) {
+    const configured = isMainWebsiteConfigured();
+    if (configured) {
+      return wrapInteractive(
+        <a
+          href={SITE_CONFIG.mainWebsiteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            trackEvent('main_website_click', { label, location: trackingLocation });
+            onClick?.();
+          }}
+          className={cn(baseStyles, variantStyles, className)}
+        >
+          <span>{label}</span>
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      );
+    }
+
+    return wrapInteractive(
+      <Link
+        to="/contact?tab=property-management&source=manage-property"
+        onClick={() => {
+          trackEvent('main_website_click', {
+            label,
+            location: trackingLocation,
+            fallbackToEnquiry: true,
+          });
+          onClick?.();
+        }}
+        className={cn(baseStyles, variantStyles, className)}
+      >
+        <span>{label}</span>
+        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </Link>
+    );
+  }
+
+  if (to.startsWith('#')) {
+    return wrapInteractive(
+      <a
+        href={to}
+        onClick={() => {
+          trackEvent('cta_click', { label, location: trackingLocation, target: to });
+          onClick?.();
+        }}
+        className={cn(baseStyles, variantStyles, className)}
+      >
+        <span>{label}</span>
+        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+      </a>
+    );
+  }
+
+  return wrapInteractive(
+    <Link
+      to={to}
+      onClick={() => {
+        trackEvent('cta_click', { label, location: trackingLocation, target: to });
+        onClick?.();
+      }}
+      className={cn(baseStyles, variantStyles, className)}
+    >
+      <span>{label}</span>
+      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+    </Link>
+  );
+};

@@ -1,0 +1,26 @@
+:root {
+  /* Core Brand Palette */
+  --sd-obsidian: #101613;
+  --sd-forest: #173f35;
+  --sd-forest-deep: #0e2821;
+  --sd-ivory: #f4f0e6;
+  --sd-ivory-muted: #ebe4d5;
+  --sd-stone: #b8ad9b;
+  --sd-bronze: #a77b4f;
+  --sd-bronze-light: #c39a6e;
+
+  /* Semantic Surfaces */
+  --sd-bg-dark: var(--sd-obsidian);
+  --sd-surface-dark: var(--sd-forest);
+  --sd-bg-light: var(--sd-ivory);
+  --sd-surface-light: #fcfaf5;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Architectural Grid & Motion */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --sd-nav-height: 78px;
+}
