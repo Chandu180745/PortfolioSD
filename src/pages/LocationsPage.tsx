@@ -98,7 +98,7 @@ export const LocationsPage: React.FC = () => {
 
             {/* Right Radar & Corridor Quick Selector */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="border border-[#FFFFFF]/20 bg-[#0E2821]/85 p-6 backdrop-blur-md">
+              <div className="border border-[#FFFFFF]/20 bg-[#0E2821]/92 p-6">
                 <div className="flex items-center justify-between border-b border-[#FFFFFF]/15 pb-3">
                   <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.2em] text-[#C2D6CD] uppercase">
                     <Compass className="h-4 w-4 text-[#FFFFFF]" />

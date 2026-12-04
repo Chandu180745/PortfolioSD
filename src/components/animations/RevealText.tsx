@@ -1,10 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import React from 'react';
+import { useInViewReveal } from '@/hooks/useInViewReveal';
 import { cn } from '@/lib/utils';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface RevealTextProps {
   children: React.ReactNode;
@@ -21,44 +17,26 @@ export const RevealText: React.FC<RevealTextProps> = ({
   delay = 0,
   immediate = false,
 }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion || !ref.current) return;
-
-    const ctx = gsap.context(() => {
-      if (immediate) {
-        gsap.fromTo(
-          ref.current,
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.85, delay, ease: 'power3.out' }
-        );
-      } else {
-        gsap.fromTo(
-          ref.current,
-          { y: 26, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.85,
-            delay,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: ref.current,
-              start: 'top 90%',
-              once: true,
-            },
-          }
-        );
-      }
-    }, ref);
-
-    return () => ctx.revert();
-  }, [delay, immediate, reducedMotion]);
+  const { ref, visible, reducedMotion } = useInViewReveal<HTMLDivElement>(immediate);
 
   return (
-    <Tag ref={ref as React.RefObject<never>} className={cn(className)}>
+    <Tag
+      ref={ref as React.RefObject<never>}
+      style={
+        reducedMotion
+          ? undefined
+          : {
+              transitionProperty: 'opacity, transform',
+              transitionDuration: '420ms',
+              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              transitionDelay: `${Math.min(delay, 0.25)}s`,
+            }
+      }
+      className={cn(
+        visible || reducedMotion ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+        className
+      )}
+    >
       {children}
     </Tag>
   );

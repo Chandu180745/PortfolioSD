@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { FloatingNavbar } from '@/components/navigation/FloatingNavbar';
 import { SiteFooter } from '@/components/footer/SiteFooter';
@@ -19,18 +19,22 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
     }
   });
 
-  useEffect(() => {
-    if (hash) {
-      const targetId = hash.replace('#', '');
-      const timeout = setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 180);
-      return () => clearTimeout(timeout);
+  useLayoutEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if (!hash) return;
+    const targetId = hash.replace('#', '');
+    const timeout = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
+    return () => clearTimeout(timeout);
   }, [pathname, hash]);
 
   const handlePreloaderComplete = () => {

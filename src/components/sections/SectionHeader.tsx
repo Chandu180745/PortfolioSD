@@ -1,12 +1,8 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import { RevealText } from '@/components/animations/RevealText';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { useInViewReveal } from '@/hooks/useInViewReveal';
 import { cn } from '@/lib/utils';
 import type { ThemeEnvironment } from '@/types';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SectionHeaderProps {
   index?: string;
@@ -29,55 +25,10 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 }) => {
   const isLight = theme === 'light';
   const isBotanical = theme === 'botanical';
-  const indexRef = useRef<HTMLSpanElement>(null);
-  const borderRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      if (indexRef.current) {
-        gsap.fromTo(
-          indexRef.current,
-          { y: 18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: indexRef.current,
-              start: 'top 90%',
-              once: true,
-            },
-          }
-        );
-      }
-
-      if (borderRef.current) {
-        gsap.fromTo(
-          borderRef.current,
-          { scaleX: 0, transformOrigin: 'left center' },
-          {
-            scaleX: 1,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: borderRef.current,
-              start: 'top 90%',
-              once: true,
-            },
-          }
-        );
-      }
-    });
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
+  const { ref, visible, reducedMotion } = useInViewReveal<HTMLDivElement>();
 
   return (
-    <div className={cn('relative', className)}>
+    <div ref={ref} className={cn('relative', className)}>
       <div
         className={cn(
           align === 'split'
@@ -90,7 +41,6 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
             <div className="mb-3 flex items-center gap-3">
               {index && (
                 <span
-                  ref={indexRef}
                   className={cn(
                     'font-display text-3xl leading-none font-semibold sm:text-4xl',
                     isBotanical ? 'text-[#173F35]' : 'text-[#A77B4F]'
@@ -149,10 +99,20 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 
       {align === 'split' && (
         <div
-          ref={borderRef}
           aria-hidden="true"
+          style={
+            reducedMotion
+              ? undefined
+              : {
+                  transformOrigin: 'left center',
+                  transitionProperty: 'transform, opacity',
+                  transitionDuration: '500ms',
+                  transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                }
+          }
           className={cn(
             'h-px w-full',
+            visible || reducedMotion ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0',
             isBotanical
               ? 'bg-[#173F35]/20'
               : isLight

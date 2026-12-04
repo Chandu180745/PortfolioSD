@@ -1,10 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import React from 'react';
+import { useInViewReveal } from '@/hooks/useInViewReveal';
 import { cn } from '@/lib/utils';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ArchitecturalFrameImageProps {
   src: string;
@@ -22,66 +18,30 @@ export const ArchitecturalFrameImage: React.FC<ArchitecturalFrameImageProps> = (
   aspectRatio = 'aspect-[16/10]',
   coordinateLabel,
   className,
-  parallax = true,
   priority = false,
 }) => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion || !wrapperRef.current || !imgRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        wrapperRef.current,
-        { clipPath: 'inset(8% 0 8% 0)', opacity: 0.7 },
-        {
-          clipPath: 'inset(0% 0 0% 0)',
-          opacity: 1,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: wrapperRef.current,
-            start: 'top 88%',
-            once: true,
-          },
-        }
-      );
-
-      if (parallax) {
-        gsap.fromTo(
-          imgRef.current,
-          { scale: 1.09, yPercent: -3 },
-          {
-            scale: 1.09,
-            yPercent: 3,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: wrapperRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.6,
-            },
-          }
-        );
-      }
-    }, wrapperRef);
-
-    return () => ctx.revert();
-  }, [parallax, reducedMotion]);
+  const { ref, visible, reducedMotion } = useInViewReveal<HTMLDivElement>(priority);
 
   return (
     <div
-      ref={wrapperRef}
+      ref={ref}
+      style={
+        reducedMotion
+          ? undefined
+          : {
+              transitionProperty: 'opacity, transform',
+              transitionDuration: '450ms',
+              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+      }
       className={cn(
         'group relative overflow-hidden border border-[#B8AD9B]/25 bg-[#101613]',
+        visible || reducedMotion ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
         aspectRatio,
         className
       )}
     >
       <img
-        ref={imgRef}
         src={src}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}

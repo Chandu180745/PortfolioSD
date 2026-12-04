@@ -1,10 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import React from 'react';
+import { useInViewReveal } from '@/hooks/useInViewReveal';
 import { cn } from '@/lib/utils';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface StaggerGridProps {
   children: React.ReactNode;
@@ -14,48 +10,28 @@ interface StaggerGridProps {
 }
 
 /**
- * Lightweight scroll-triggered staggered reveal container using GPU transform + opacity.
+ * Lightweight IntersectionObserver grid reveal container using CSS transitions.
  */
-export const StaggerGrid: React.FC<StaggerGridProps> = ({
-  children,
-  className,
-  stagger = 0.055,
-  yOffset = 20,
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion || !containerRef.current) return;
-
-    const items = Array.from(containerRef.current.children) as HTMLElement[];
-    if (items.length === 0) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        items,
-        { y: yOffset, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          stagger,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 92%',
-            once: true,
-          },
-        }
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion, stagger, yOffset]);
+export const StaggerGrid: React.FC<StaggerGridProps> = ({ children, className }) => {
+  const { ref, visible, reducedMotion } = useInViewReveal<HTMLDivElement>();
 
   return (
-    <div ref={containerRef} className={cn(className)}>
+    <div
+      ref={ref}
+      style={
+        reducedMotion
+          ? undefined
+          : {
+              transitionProperty: 'opacity, transform',
+              transitionDuration: '400ms',
+              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+      }
+      className={cn(
+        visible || reducedMotion ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+        className
+      )}
+    >
       {children}
     </div>
   );

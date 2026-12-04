@@ -1,10 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import React from 'react';
+import { useInViewReveal } from '@/hooks/useInViewReveal';
 import { cn } from '@/lib/utils';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollRuleProps {
   theme?: 'dark' | 'light';
@@ -12,41 +8,28 @@ interface ScrollRuleProps {
 }
 
 /**
- * Architectural hairline divider that draws smoothly across on scroll.
+ * Architectural hairline divider that reveals smoothly via GPU scaleX without ScrollTrigger overhead.
  */
 export const ScrollRule: React.FC<ScrollRuleProps> = ({ theme = 'dark', className }) => {
-  const lineRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion || !lineRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        lineRef.current,
-        { scaleX: 0, transformOrigin: 'left center' },
-        {
-          scaleX: 1,
-          duration: 1.05,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: lineRef.current,
-            start: 'top 92%',
-            once: true,
-          },
-        }
-      );
-    }, lineRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
+  const { ref, visible, reducedMotion } = useInViewReveal<HTMLDivElement>();
 
   return (
     <div
-      ref={lineRef}
+      ref={ref}
       aria-hidden="true"
+      style={
+        reducedMotion
+          ? undefined
+          : {
+              transformOrigin: 'left center',
+              transitionProperty: 'transform, opacity',
+              transitionDuration: '480ms',
+              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+      }
       className={cn(
         'h-px w-full',
+        visible || reducedMotion ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0',
         theme === 'light' ? 'bg-[#173F35]/20' : 'bg-[#B8AD9B]/25',
         className
       )}

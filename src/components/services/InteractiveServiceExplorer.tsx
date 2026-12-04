@@ -139,7 +139,7 @@ export const InteractiveServiceExplorer: React.FC = () => {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Interactive Index Rail */}
         <div className="lg:col-span-5">
-          <div className="divide-y divide-[#173F35]/15 border border-[#173F35]/20 bg-[#FFFFFF]/90 backdrop-blur-md">
+          <div className="divide-y divide-[#173F35]/15 border border-[#173F35]/20 bg-[#FFFFFF]">
             {visibleServices.map((service) => {
               const isActive = service.id === activeService.id;
               return (

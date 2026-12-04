@@ -103,7 +103,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
             className={cn(
               'divide-y border-t border-b',
               isBotanical
-                ? 'divide-[#173F35]/15 border-[#173F35]/20 bg-[#FFFFFF] backdrop-blur-md'
+                ? 'divide-[#173F35]/15 border-[#173F35]/20 bg-[#FFFFFF]'
                 : 'divide-[#B8AD9B]/20 border-[#B8AD9B]/20'
             )}
           >

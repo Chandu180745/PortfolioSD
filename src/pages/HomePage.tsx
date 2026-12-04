@@ -43,11 +43,11 @@ export const HomePage: React.FC = () => {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-10 h-96 w-96 bg-[#A77B4F]/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 bg-[#173F35]/10 blur-3xl"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 88% 8%, rgba(167, 123, 79, 0.14) 0%, transparent 36%), radial-gradient(circle at 8% 92%, rgba(23, 63, 53, 0.1) 0%, transparent 38%)',
+          }}
         />
 
         <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
@@ -132,7 +132,10 @@ export const HomePage: React.FC = () => {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-10 left-1/3 h-96 w-96 bg-[#173F35]/35 blur-3xl"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'radial-gradient(circle at 38% 22%, rgba(23, 63, 53, 0.34) 0%, transparent 44%)',
+          }}
         />
 
         <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
@@ -174,6 +177,7 @@ export const HomePage: React.FC = () => {
                       src={img.src}
                       alt={img.alt}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover opacity-80 transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#101613] via-[#101613]/40 to-transparent" />
@@ -229,7 +233,10 @@ export const HomePage: React.FC = () => {
       <section className="relative overflow-hidden border-b border-[#B8AD9B]/45 bg-[#F4F0E6] py-14 text-[#101613] sm:py-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 bg-[#A77B4F]/15 blur-3xl"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'radial-gradient(circle at 88% 88%, rgba(167, 123, 79, 0.14) 0%, transparent 38%)',
+          }}
         />
         <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -251,7 +258,10 @@ export const HomePage: React.FC = () => {
         <div className="architectural-grid-lines pointer-events-none absolute inset-0 opacity-20" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 right-16 h-96 w-96 bg-[#173F35]/40 blur-3xl"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'radial-gradient(circle at 84% 12%, rgba(23, 63, 53, 0.36) 0%, transparent 42%)',
+          }}
         />
         <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -339,7 +349,10 @@ export const HomePage: React.FC = () => {
       <section className="relative overflow-hidden bg-[#F4F0E6] py-14 text-[#101613] sm:py-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 bg-[#173F35]/12 blur-3xl"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'radial-gradient(circle at 42% 92%, rgba(23, 63, 53, 0.12) 0%, transparent 38%)',
+          }}
         />
 
         <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">

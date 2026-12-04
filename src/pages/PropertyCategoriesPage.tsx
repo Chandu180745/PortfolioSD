@@ -162,7 +162,7 @@ export const PropertyCategoriesPage: React.FC = () => {
                   key={item.title}
                   href="#typology-gallery"
                   onClick={() => setFocusedPillar(item.title)}
-                  className="border border-[#FFFFFF]/25 bg-[#173F35]/85 p-4 text-[#FFFFFF] backdrop-blur-md transition-colors hover:bg-[#FFFFFF] hover:text-[#0E2821]"
+                  className="border border-[#FFFFFF]/25 bg-[#173F35]/92 p-4 text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#0E2821]"
                 >
                   <span className="font-mono-tech text-[10px] opacity-75">0{idx + 1}</span>
                   <p className="mt-1 font-display text-2xl font-medium">{item.title}</p>

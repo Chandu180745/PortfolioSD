@@ -355,7 +355,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   };
 
   const inputClass =
-    'w-full border border-[#173F35]/20 bg-[#FFFFFF]/90 px-4 py-3 text-sm text-[#0E2821] backdrop-blur-sm placeholder:text-[#265E50]/55 focus:border-[#173F35] focus:outline-none';
+    'w-full border border-[#173F35]/20 bg-[#FFFFFF] px-4 py-3 text-sm text-[#0E2821] placeholder:text-[#265E50]/55 focus:border-[#173F35] focus:outline-none';
   const labelClass = 'mb-1.5 block font-mono-tech text-[10px] tracking-[0.18em] text-[#173F35] uppercase';
 
   return (

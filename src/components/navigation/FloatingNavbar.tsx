@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { SITE_CONFIG, isMainWebsiteConfigured } from '@/config/site';
@@ -54,23 +54,40 @@ export const FloatingNavbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredRoute, setHoveredRoute] = useState<string>('/');
+  const progressRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        const next = y > 36;
+        return prev === next ? prev : next;
+      });
+      if (progressRef.current) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -142,19 +159,12 @@ export const FloatingNavbar: React.FC = () => {
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    'group relative rounded-[3px] px-2.5 py-2 text-[10px] tracking-[0.1em] whitespace-nowrap uppercase transition-all duration-150 2xl:px-3.5 2xl:text-[11px] 2xl:tracking-[0.14em]',
+                    'group relative rounded-[3px] px-2.5 py-2 text-[10px] tracking-[0.1em] whitespace-nowrap uppercase transition-colors duration-150 2xl:px-3.5 2xl:text-[11px] 2xl:tracking-[0.14em]',
                     active
-                      ? 'font-bold text-[#FFFFFF]'
+                      ? 'skeuo-key-active font-bold text-[#FFFFFF]'
                       : 'font-medium text-[#C2D6CD]/85 hover:bg-white/[0.04] hover:text-[#FFFFFF]'
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="sd-nav-skeuo-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="skeuo-key-active absolute inset-0 rounded-[3px]"
-                    />
-                  )}
                   <span className="relative z-10">{item.label}</span>
                 </Link>
               );
@@ -217,8 +227,9 @@ export const FloatingNavbar: React.FC = () => {
             aria-hidden="true"
             className="skeuo-gauge-track pointer-events-none absolute right-0 bottom-0 left-0 h-[3px]"
           >
-            <motion.div
-              style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+            <div
+              ref={progressRef}
+              style={{ transform: 'scaleX(0)', transformOrigin: '0% 50%' }}
               className="skeuo-gauge-bar h-full w-full"
             />
           </div>
@@ -236,10 +247,10 @@ export const FloatingNavbar: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Full Site Navigation"
-            className="fixed inset-0 z-[70] flex flex-col text-[#FFFFFF] backdrop-blur-2xl"
+            className="fixed inset-0 z-[70] flex flex-col text-[#FFFFFF]"
             style={{
               background:
-                'radial-gradient(circle at 84% 16%, rgba(23, 63, 53, 0.48) 0%, transparent 45%), linear-gradient(165deg, #0a1410 0%, #0e2821 55%, #101613 100%)',
+                'radial-gradient(circle at 84% 16%, rgba(23, 63, 53, 0.56) 0%, transparent 45%), linear-gradient(165deg, #0a1410 0%, #0e2821 55%, #101613 100%)',
             }}
           >
             <div
@@ -399,6 +410,8 @@ export const FloatingNavbar: React.FC = () => {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0.35 }}
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     </AnimatePresence>
