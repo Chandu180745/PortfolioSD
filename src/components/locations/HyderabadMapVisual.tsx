@@ -78,7 +78,7 @@ export const HyderabadMapVisual: React.FC = () => {
       {/* Stylized Botanical Drafting Schematic + Light Frosted Locality Inspector */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Multi-Shade Green Drafting Map Canvas */}
-        <div className="liquid-glass-forest relative min-h-[300px] aspect-[4/3] overflow-hidden p-4 sm:aspect-[16/11] lg:col-span-7">
+        <div className="liquid-glass-forest relative aspect-[4/3] min-h-[280px] overflow-hidden p-4 sm:aspect-[16/11] sm:min-h-[360px] lg:col-span-7">
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
@@ -159,10 +159,10 @@ export const HyderabadMapVisual: React.FC = () => {
             />
           </svg>
 
-          <div className="pointer-events-none absolute top-4 left-4 font-mono-tech text-[9px] tracking-[0.22em] text-[#D8E7E0] uppercase">
+          <div className="pointer-events-none absolute top-3 left-3 font-mono-tech text-[8px] tracking-[0.18em] text-[#D8E7E0] uppercase sm:top-4 sm:left-4 sm:text-[9px] sm:tracking-[0.22em]">
             HYDERABAD METROPOLITAN SCHEMATIC · ORR CORRIDORS
           </div>
-          <div className="pointer-events-none absolute right-4 bottom-4 font-mono-tech text-[9px] tracking-[0.2em] text-[#C2D6CD] uppercase">
+          <div className="pointer-events-none absolute right-3 bottom-3 font-mono-tech text-[8px] tracking-[0.16em] text-[#C2D6CD] uppercase sm:right-4 sm:bottom-4 sm:text-[9px] sm:tracking-[0.2em]">
             17.3850° N · 78.4867° E
           </div>
 

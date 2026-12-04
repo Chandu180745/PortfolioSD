@@ -77,7 +77,7 @@ export const OwnerReportPreview: React.FC = () => {
       </div>
 
       {/* Key Metric Strip */}
-      <div className="grid grid-cols-2 border-b border-[#173F35]/15 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 border-b border-[#173F35]/15 sm:grid-cols-3 xl:grid-cols-6">
         {[
           { label: 'Rent Received', value: formatINR(summary.rentReceived), accent: false },
           { label: 'Rent Pending', value: formatINR(summary.rentPending), accent: false },
@@ -101,7 +101,7 @@ export const OwnerReportPreview: React.FC = () => {
           <div
             key={metric.label}
             className={cn(
-              'border-r border-b border-[#173F35]/15 p-4 last:border-r-0 lg:border-b-0',
+              'border-r border-b border-[#173F35]/15 p-4 last:border-r-0 xl:border-b-0',
               metric.accent
                 ? 'bg-[#173F35] text-[#FFFFFF]'
                 : idx % 2 === 0
@@ -176,7 +176,7 @@ export const OwnerReportPreview: React.FC = () => {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.24 }}
             >
-              <div className="space-y-3 sm:hidden">
+              <div className="space-y-3 md:hidden">
                 {lineItems.map((item) => (
                   <div
                     key={item.description}
@@ -203,7 +203,7 @@ export const OwnerReportPreview: React.FC = () => {
                 ))}
               </div>
 
-              <div className="hidden overflow-x-auto sm:block">
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[600px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-[#173F35]/20 font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">

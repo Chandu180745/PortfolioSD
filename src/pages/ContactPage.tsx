@@ -119,7 +119,7 @@ export const ContactPage: React.FC = () => {
     <div className="bg-[#FFFFFF] text-[#0E2821]">
       {/* BESPOKE OPENING 06: Minimal Frost-Mint Concierge Header + Live Instant Path Bar */}
       <section className="border-b border-[#173F35]/15 bg-gradient-to-br from-[#EBF2EE] via-[#FFFFFF] to-[#F4F8F6] pt-28 pb-14 sm:pt-36 sm:pb-18">
-        <div className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/20 pb-3 font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
             <div className="flex items-center gap-2">
               <Link to="/" className="hover:text-[#0E2821]">
@@ -238,7 +238,7 @@ export const ContactPage: React.FC = () => {
         id="journey-switchboard"
         className="border-b border-[#173F35]/15 bg-[#F4F8F6] py-16 sm:py-22"
       >
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="01"
             title="SELECT YOUR VISITOR JOURNEY."
@@ -400,7 +400,7 @@ export const ContactPage: React.FC = () => {
 
       {/* 2. Advisory Enquiry Studio + Live Green Telemetry Sidebar */}
       <section id="enquiry-form" className="bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="COMPOSE YOUR ENQUIRY BRIEF."

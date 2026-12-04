@@ -99,7 +99,7 @@ export const AboutPage: React.FC = () => {
             backgroundSize: '84px 84px',
           }}
         />
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/20 pb-3 font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
             <div className="flex items-center gap-2">
               <Link to="/" className="hover:text-[#0E2821]">
@@ -134,7 +134,7 @@ export const AboutPage: React.FC = () => {
 
         {/* Full-Bleed Panoramic Architectural Aperture */}
         <div className="relative border-t border-[#173F35]/20 bg-[#0E2821]">
-          <div className="relative mx-auto max-w-[1600px]">
+          <div className="relative mx-auto max-w-[100rem]">
             <div className="relative aspect-[16/9] max-h-[430px] w-full overflow-hidden sm:aspect-[21/7]">
               <motion.img
                 initial={{ scale: 1.08, opacity: 0.7 }}
@@ -147,7 +147,7 @@ export const AboutPage: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821] via-[#0E2821]/45 to-transparent" />
             </div>
 
-            <div className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 pb-10 sm:px-8">
+            <div className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 pb-10 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 items-center gap-6 border border-[#FFFFFF]/25 bg-[#173F35] p-6 text-[#FFFFFF] sm:p-8 lg:-mt-16 lg:grid-cols-12 lg:relative lg:z-10">
                 <p className="text-base leading-relaxed text-[#EBF2EE] lg:col-span-7">
                   {BRAND_DATA.about.positioningSummary}
@@ -176,7 +176,7 @@ export const AboutPage: React.FC = () => {
 
       {/* 1. Sticky Manifesto Split + Dynamic Pillar Aperture */}
       <section className="relative border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left Sticky Governance Thesis */}
             <div className="lg:sticky lg:top-28 lg:col-span-5">
@@ -331,7 +331,7 @@ export const AboutPage: React.FC = () => {
             backgroundSize: '88px 88px',
           }}
         />
-        <KineticScrollBand className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="EIGHT PRINCIPLES GUIDING EVERY ENGAGEMENT."
@@ -341,7 +341,7 @@ export const AboutPage: React.FC = () => {
           />
 
           {/* Top Horizontal Interactive Dial Tabs */}
-          <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+          <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
             {BRAND_DATA.differentiators.map((diff, idx) => {
               const active = idx === activeDiffIdx;
               return (
@@ -470,7 +470,7 @@ export const AboutPage: React.FC = () => {
         id="approach"
         className="bg-canvas-botanical-sage border-b border-[#173F35]/15 py-16 text-[#0E2821] sm:py-22"
       >
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="03"
             title="SUPERVISED MANAGEMENT. DOCUMENTED AT EVERY STEP."
@@ -540,7 +540,7 @@ export const AboutPage: React.FC = () => {
 
       {/* 4. Dual Maintenance & Settlement Workflow Sequencers */}
       <section className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 text-[#0E2821] sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] space-y-8 px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] space-y-8 px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="04"
             title="HOW MAINTENANCE & OWNER SETTLEMENTS ARE COORDINATED."
@@ -566,7 +566,7 @@ export const AboutPage: React.FC = () => {
 
       {/* 5. 8-Stage Property Lifecycle Conduit */}
       <section className="bg-canvas-botanical-mint border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 text-[#0E2821] sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="05"
             title="STRUCTURED STATUS TRACKING FROM ONBOARDING TO ARCHIVAL."
@@ -665,7 +665,7 @@ export const AboutPage: React.FC = () => {
         id="sample-report"
         className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 text-[#0E2821] sm:py-22"
       >
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] space-y-8 px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] space-y-8 px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="06"
             title="DOCUMENTATION OWNERS CAN EXPECT TO RECEIVE."
@@ -710,7 +710,7 @@ export const AboutPage: React.FC = () => {
 
       {/* 7. Brand Mark Aperture & Pre-Launch Disclosures */}
       <section className="bg-[#EBF2EE] py-16 text-[#0E2821] sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="font-display text-3xl font-medium text-[#0E2821] sm:text-4xl">

@@ -35,7 +35,7 @@ export const SiteFooter: React.FC = () => {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 py-8 sm:px-8 sm:py-10">
+      <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {/* Top Monumental Split Masthead (Compact, Zero Void Space) */}
         <div className="grid grid-cols-1 border border-[#FFFFFF]/20 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-4 bg-[#173F35] p-6 sm:p-7 lg:col-span-7">

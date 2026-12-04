@@ -54,7 +54,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
               'radial-gradient(circle at 50% 0%, rgba(23, 63, 53, 0.08) 0%, transparent 58%)',
           }}
         />
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/15 pb-3 font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
             <div className="flex items-center gap-2">
               <Link to="/" className="hover:text-[#0E2821]">
@@ -146,7 +146,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
         id="advisory-stage"
         className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22"
       >
-        <KineticScrollBand className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="01"
             title="BUYING, SELLING & RENTAL CONSULTANCY."
@@ -163,7 +163,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
 
       {/* 2. Kinetic Expanding Architectural Sector Blades */}
       <section className="border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 sm:py-22">
-        <KineticScrollBand className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="RESIDENTIAL, COMMERCIAL, INDUSTRIAL & LAND CONSULTANCY."
@@ -278,7 +278,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
 
       {/* 3. Real Estate Investment Guidance Interactive Lens */}
       <section id="investment" className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
               <SectionHeader
@@ -411,7 +411,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
 
       {/* 4. Asymmetric Execution Triptych + Shortlist Comparator */}
       <section className="border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] space-y-10 px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] space-y-10 px-4 sm:px-6 lg:px-8">
           <div>
             <SectionHeader
               index="04"
@@ -496,7 +496,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
 
       {/* 5. Six-Stage Consultancy Process */}
       <section className="bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="05"
             title="SIX METHODICAL STAGES FROM REQUIREMENT TO COORDINATION."

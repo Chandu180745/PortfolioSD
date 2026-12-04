@@ -43,7 +43,7 @@ export const LocationsPage: React.FC = () => {
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
       {/* BESPOKE OPENING 05: Skyline Telemetry Crosshair Header & 5-Corridor Rail */}
-      <section className="relative overflow-hidden border-b border-[#173F35] bg-[#101613] pt-24 pb-12 text-[#FFFFFF] sm:pt-32 sm:pb-16">
+      <section className="relative overflow-hidden border-b border-[#173F35] bg-[#101613] pt-28 pb-12 text-[#FFFFFF] sm:pt-34 sm:pb-16">
         <div className="pointer-events-none absolute inset-0">
           <img
             src={ARCHITECTURAL_IMAGES.hyderabadSkyline.src}
@@ -54,7 +54,7 @@ export const LocationsPage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0E2821]/95 via-[#0E2821]/80 to-[#101613]/75" />
         </div>
 
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3 font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
             <div className="flex items-center gap-2">
               <Link to="/" className="hover:text-[#FFFFFF]">
@@ -135,7 +135,7 @@ export const LocationsPage: React.FC = () => {
         id="corridor-map"
         className="border-b border-[#173F35]/15 bg-[#F4F8F6] py-16 sm:py-22"
       >
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="01"
             title="EXPLORE INTENDED HYDERABAD SERVICE CORRIDORS."
@@ -152,7 +152,7 @@ export const LocationsPage: React.FC = () => {
 
       {/* Interlocking 5-Corridor White & Green Slats */}
       <section className="bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="SINGLE PRACTICE. CITY-WIDE COORDINATION."
@@ -171,7 +171,7 @@ export const LocationsPage: React.FC = () => {
                 {HYDERABAD_LOCATIONS_DATA.localities.length} Total Reference Localities
               </span>
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-5">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
               {CORRIDOR_LIST.map((corridor) => {
                 const count = HYDERABAD_LOCATIONS_DATA.localities.filter(
                   (l) => l.corridor === corridor

@@ -50,7 +50,7 @@ export const HomePage: React.FC = () => {
           className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 bg-[#173F35]/10 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <RevealText
@@ -135,7 +135,7 @@ export const HomePage: React.FC = () => {
           className="pointer-events-none absolute top-10 left-1/3 h-96 w-96 bg-[#173F35]/35 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="PROPERTY MANAGEMENT FIRST. REAL ESTATE CONSULTANCY ALONGSIDE."
@@ -231,7 +231,7 @@ export const HomePage: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 bg-[#A77B4F]/15 blur-3xl"
         />
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="03"
             title="PROPERTY CATEGORIES WE INTEND TO SERVE."
@@ -253,7 +253,7 @@ export const HomePage: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 right-16 h-96 w-96 bg-[#173F35]/40 blur-3xl"
         />
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <RevealText
@@ -342,7 +342,7 @@ export const HomePage: React.FC = () => {
           className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 bg-[#173F35]/12 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="05"
             title={BRAND_DATA.conversionSection.headline}

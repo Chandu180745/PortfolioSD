@@ -85,7 +85,7 @@ export const PropertyManagementPage: React.FC = () => {
             backgroundSize: '72px 72px',
           }}
         />
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3 font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
             <div className="flex items-center gap-2">
               <Link to="/" className="hover:text-[#FFFFFF]">
@@ -193,7 +193,7 @@ export const PropertyManagementPage: React.FC = () => {
         id="capabilities"
         className="relative border-b border-[#173F35]/15 bg-[#F4F8F6] py-16 sm:py-22"
       >
-        <KineticScrollBand className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="01"
             title="FIFTEEN STRUCTURED CAPABILITIES. ONE COHESIVE SYSTEM."
@@ -210,7 +210,7 @@ export const PropertyManagementPage: React.FC = () => {
 
       {/* 2. Split-Viewport NRI Meridian Bridge (Half Deep Evergreen / Half Crisp White) */}
       <section id="nri" className="border-b border-[#173F35]/20 bg-[#FFFFFF]">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[100rem] grid-cols-1 lg:grid-cols-12">
           {/* Deep Forest Left Chamber */}
           <div className="flex flex-col justify-between bg-gradient-to-br from-[#0E2821] via-[#173F35] to-[#101613] px-6 py-16 text-[#FFFFFF] sm:px-10 lg:col-span-5 lg:py-20">
             <div>
@@ -382,7 +382,7 @@ export const PropertyManagementPage: React.FC = () => {
 
       {/* 3. Staggered Architectural Onboarding Staircase & Green Spectrum Maintenance Track */}
       <section className="border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="ONBOARDING, MAINTENANCE & FINANCIAL SAFEGUARDS."
@@ -405,8 +405,10 @@ export const PropertyManagementPage: React.FC = () => {
                     key={step}
                     whileHover={{ x: 6 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    style={{ marginLeft: `${Math.min(idx * 6, 30)}px` }}
-                    className="flex items-center justify-between border border-[#173F35]/20 bg-[#F4F8F6] px-4 py-3"
+                    className={cn(
+                      'flex items-center justify-between border border-[#173F35]/20 bg-[#F4F8F6] px-4 py-3',
+                      ['sm:ml-0', 'sm:ml-2', 'sm:ml-4', 'sm:ml-6', 'sm:ml-6'][Math.min(idx, 4)]
+                    )}
                   >
                     <span className="font-mono-tech text-[11px] font-semibold tracking-wider text-[#0E2821] uppercase">
                       {step}
@@ -496,7 +498,7 @@ export const PropertyManagementPage: React.FC = () => {
 
       {/* 4. Interactive Reporting Previews */}
       <section id="reports" className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] space-y-10 px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] space-y-10 px-4 sm:px-6 lg:px-8">
           <div>
             <SectionHeader
               index="03"
@@ -518,7 +520,7 @@ export const PropertyManagementPage: React.FC = () => {
 
       {/* 5. Architectural Tier Podium (Interactive Scope Composer + Staggered White/Green Tiers) */}
       <section id="packages" className="bg-[#F4F8F6] py-16 sm:py-24">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="04"
             title="STRUCTURED PACKAGES TAILORED TO YOUR PROPERTY."

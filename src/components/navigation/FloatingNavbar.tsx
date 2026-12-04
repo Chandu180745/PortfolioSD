@@ -110,7 +110,7 @@ export const FloatingNavbar: React.FC = () => {
         <nav
           aria-label="Primary Navigation"
           className={cn(
-            'neu-nav-dark relative mx-auto flex max-w-[1440px] 2xl:max-w-[1600px] items-center justify-between gap-2 overflow-hidden text-[#FFFFFF] transition-all duration-500 sm:gap-4',
+            'neu-nav-dark relative mx-auto flex max-w-[90rem] 2xl:max-w-[100rem] items-center justify-between gap-2 overflow-hidden text-[#FFFFFF] transition-all duration-500 sm:gap-3 lg:gap-4',
             scrolled ? 'px-3.5 py-2.5 sm:px-6' : 'px-3.5 py-3 sm:px-6 sm:py-3.5'
           )}
         >
@@ -124,7 +124,7 @@ export const FloatingNavbar: React.FC = () => {
           </Link>
 
           {/* Desktop Center Debossed Link Tray + Extruded Active Pill */}
-          <div className="neu-well-dark hidden items-center gap-1 p-1.5 xl:flex 2xl:gap-1.5">
+          <div className="neu-well-dark hidden items-center gap-0.5 p-1.5 xl:flex 2xl:gap-1.5">
             {SITE_CONFIG.headerLinks.map((item) => {
               const active = location.pathname === item.to;
               return (
@@ -132,7 +132,7 @@ export const FloatingNavbar: React.FC = () => {
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    'group relative px-3 py-2 text-[10px] tracking-[0.12em] whitespace-nowrap uppercase transition-colors duration-200 2xl:px-3.5 2xl:text-[11px] 2xl:tracking-[0.14em]',
+                    'group relative px-2.5 py-2 text-[10px] tracking-[0.1em] whitespace-nowrap uppercase transition-colors duration-200 2xl:px-3.5 2xl:text-[11px] 2xl:tracking-[0.14em]',
                     active
                       ? 'font-bold text-[#FFFFFF]'
                       : 'font-medium text-[#C2D6CD]/85 hover:text-[#FFFFFF]'
@@ -166,7 +166,7 @@ export const FloatingNavbar: React.FC = () => {
                     location: 'navbar',
                   })
                 }
-                className="neu-chip-dark hidden items-center gap-1.5 border border-[#C2D6CD]/30 px-4 py-2.5 text-[10px] font-semibold tracking-[0.16em] whitespace-nowrap text-[#FFFFFF] uppercase transition-all hover:border-[#FFFFFF]/65 md:inline-flex"
+                className="neu-chip-dark hidden items-center gap-1.5 border border-[#C2D6CD]/30 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-[#FFFFFF] uppercase transition-all hover:border-[#FFFFFF]/65 md:inline-flex xl:px-3.5 2xl:px-4 2xl:py-2.5 2xl:tracking-[0.16em]"
               >
                 <span>Manage Your Property</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -182,7 +182,7 @@ export const FloatingNavbar: React.FC = () => {
                       fallbackToEnquiry: true,
                     })
                   }
-                  className="neu-chip-dark inline-flex items-center gap-1.5 border border-[#C2D6CD]/30 px-4 py-2.5 text-[10px] font-semibold tracking-[0.16em] whitespace-nowrap text-[#FFFFFF] uppercase transition-all hover:border-[#FFFFFF]/65"
+                  className="neu-chip-dark inline-flex items-center gap-1.5 border border-[#C2D6CD]/30 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-[#FFFFFF] uppercase transition-all hover:border-[#FFFFFF]/65 xl:px-3.5 2xl:px-4 2xl:py-2.5 2xl:tracking-[0.16em]"
                 >
                   <span>Manage Your Property</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -245,7 +245,7 @@ export const FloatingNavbar: React.FC = () => {
             />
 
             {/* Overlay Header */}
-            <div className="relative z-10 mx-auto w-full max-w-[1440px] 2xl:max-w-[1600px] px-4 pt-4 sm:px-8 sm:pt-5">
+            <div className="relative z-10 mx-auto w-full max-w-[90rem] 2xl:max-w-[100rem] px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8">
               <div className="flex items-stretch justify-between border border-[#FFFFFF]/20 bg-[#0E2821]">
                 <Link
                   to="/"
@@ -272,7 +272,7 @@ export const FloatingNavbar: React.FC = () => {
             </div>
 
             {/* Overlay Body */}
-            <div className="relative z-10 mx-auto grid w-full max-w-[1440px] 2xl:max-w-[1600px] flex-1 grid-cols-1 gap-6 overflow-y-auto px-4 py-6 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-8">
+            <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-[90rem] 2xl:max-w-[100rem] flex-1 grid-cols-1 gap-6 overflow-y-auto px-4 py-6 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-8">
               {/* Left 7 Columns */}
               <div className="flex flex-col justify-between lg:col-span-7">
                 <div className="border border-[#FFFFFF]/15 bg-[#101613]/85 p-3 sm:p-4">

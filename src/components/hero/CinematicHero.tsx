@@ -119,7 +119,7 @@ export const CinematicHero: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#101613] pt-24 pb-8 text-[#F4F0E6] sm:pt-28 sm:pb-14"
+      className="relative flex min-h-[min(100svh,60rem)] items-end overflow-hidden bg-[#101613] pt-28 pb-10 text-[#F4F0E6] sm:pt-32 sm:pb-14 lg:pb-16"
     >
       {/* Multi-Plate Architectural Background with Ken Burns + Scroll Parallax */}
       <div ref={parallaxWrapRef} className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -159,7 +159,7 @@ export const CinematicHero: React.FC = () => {
         />
       </svg>
 
-      <div ref={contentRef} className="relative z-10 mx-auto w-full max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+      <div ref={contentRef} className="relative z-10 mx-auto w-full max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-8">
             <div className="liquid-glass-dark mb-5 inline-flex max-w-full items-center gap-2.5 px-3 py-1.5 sm:mb-6 sm:gap-3 sm:px-3.5">

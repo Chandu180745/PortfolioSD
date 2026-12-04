@@ -137,7 +137,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-[#173F35]/20 bg-[#FFFFFF] pt-26 pb-12 text-[#0E2821] sm:pt-34 sm:pb-16"
+      className="relative overflow-hidden border-b border-[#173F35]/20 bg-[#FFFFFF] pt-28 pb-12 text-[#0E2821] sm:pt-34 sm:pb-16"
     >
       {/* Dynamic Dual-Layer Background: White Left + Deep Forest Right Wing */}
       <div
@@ -173,7 +173,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
         />
       </svg>
 
-      <div ref={contentRef} className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+      <div ref={contentRef} className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
         {/* Crisp Pure White & Green Breadcrumb Datum Bar */}
         <div className="liquid-glass-white mb-7 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.16em] text-[#265E50] uppercase sm:px-5 sm:py-3 sm:text-[11px] sm:tracking-[0.2em]">
           <div className="flex items-center gap-2">

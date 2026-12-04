@@ -80,7 +80,7 @@ export const PropertyCategoriesPage: React.FC = () => {
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
       {/* BESPOKE OPENING 04: 4-Slice Vertical Photographic Strip + Extruded White Exhibition Card */}
-      <section className="relative overflow-hidden border-b border-[#173F35]/20 bg-[#0E2821] pt-24 pb-12 sm:pt-32 sm:pb-16">
+      <section className="relative overflow-hidden border-b border-[#173F35]/20 bg-[#0E2821] pt-28 pb-12 sm:pt-34 sm:pb-16">
         {/* Background 4-Strip Architectural Collage */}
         <div
           aria-hidden="true"
@@ -111,7 +111,7 @@ export const PropertyCategoriesPage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0E2821]/92 via-[#0E2821]/65 to-[#173F35]/55" />
         </div>
 
-        <div className="relative mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/20 pb-3 font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
             <div className="flex items-center gap-2">
               <Link to="/" className="hover:text-[#FFFFFF]">
@@ -178,7 +178,7 @@ export const PropertyCategoriesPage: React.FC = () => {
         id="typology-gallery"
         className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22"
       >
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="01"
             title="SELECT A PROPERTY CATEGORY TO INSPECT SERVICE SCOPE."
@@ -195,7 +195,7 @@ export const PropertyCategoriesPage: React.FC = () => {
 
       {/* 2. Asymmetric 12-Column Architectural Bento Showcase */}
       <section className="bg-[#F4F8F6] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[1440px] 2xl:max-w-[1600px] px-4 sm:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="COVERAGE ACROSS EVERY STAGE OF PROPERTY OWNERSHIP."
