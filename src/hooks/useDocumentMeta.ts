@@ -33,7 +33,8 @@ export function useDocumentMeta({ title, description, canonicalPath }: DocumentM
         link.setAttribute('rel', 'canonical');
         document.head.appendChild(link);
       }
-      link.setAttribute('href', `${window.location.origin}${canonicalPath}`);
+      const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+      link.setAttribute('href', `${window.location.origin}${basePath}${canonicalPath}`);
     }
   }, [title, description, canonicalPath]);
 }
