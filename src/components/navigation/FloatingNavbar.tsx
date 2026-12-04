@@ -110,21 +110,31 @@ export const FloatingNavbar: React.FC = () => {
         <nav
           aria-label="Primary Navigation"
           className={cn(
-            'neu-nav-dark relative mx-auto flex max-w-[90rem] 2xl:max-w-[100rem] items-center justify-between gap-2 overflow-hidden text-[#FFFFFF] transition-all duration-500 sm:gap-3 lg:gap-4',
-            scrolled ? 'px-3.5 py-2.5 sm:px-6' : 'px-3.5 py-3 sm:px-6 sm:py-3.5'
+            'skeuo-nav-bar relative mx-auto flex max-w-[90rem] 2xl:max-w-[100rem] items-center justify-between gap-2 overflow-hidden rounded-[6px] text-[#FFFFFF] transition-all duration-500 sm:gap-3 lg:gap-4',
+            scrolled ? 'px-3 py-2 sm:px-5' : 'px-3.5 py-2.5 sm:px-5 sm:py-3'
           )}
         >
-          {/* Extruded Dark Neumorphic Brand Crest */}
+          {/* Skeuomorphic Corner Brass Rivet Accents */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1.5 left-1.5 hidden h-1.5 w-1.5 rounded-full bg-gradient-to-br from-[#d9b284] to-[#5e4225] opacity-75 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_1px_1px_rgba(0,0,0,0.8)] sm:block"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1.5 right-1.5 hidden h-1.5 w-1.5 rounded-full bg-gradient-to-br from-[#d9b284] to-[#5e4225] opacity-75 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_1px_1px_rgba(0,0,0,0.8)] sm:block"
+          />
+
+          {/* Tactile Physical Brand Crest Plaque */}
           <Link
             to="/"
-            className="neu-btn-dark shrink-0 px-2.5 py-1.5 transition-all duration-200 hover:opacity-95"
+            className="skeuo-key shrink-0 rounded-[4px] px-2.5 py-1.5 transition-all duration-150"
             aria-label="SD Consulting Home"
           >
             <BrandLogo variant="wordmark" tone="light" size="sm" />
           </Link>
 
-          {/* Desktop Center Debossed Link Tray + Extruded Active Pill */}
-          <div className="neu-well-dark hidden items-center gap-0.5 p-1.5 xl:flex 2xl:gap-1.5">
+          {/* Recessed Machined Link Well + Illuminated Tactile Keys */}
+          <div className="skeuo-well hidden items-center gap-1 rounded-[5px] p-1 xl:flex 2xl:gap-1.5">
             {SITE_CONFIG.headerLinks.map((item) => {
               const active = location.pathname === item.to;
               return (
@@ -132,17 +142,17 @@ export const FloatingNavbar: React.FC = () => {
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    'group relative px-2.5 py-2 text-[10px] tracking-[0.1em] whitespace-nowrap uppercase transition-colors duration-200 2xl:px-3.5 2xl:text-[11px] 2xl:tracking-[0.14em]',
+                    'group relative rounded-[3px] px-2.5 py-2 text-[10px] tracking-[0.1em] whitespace-nowrap uppercase transition-all duration-150 2xl:px-3.5 2xl:text-[11px] 2xl:tracking-[0.14em]',
                     active
                       ? 'font-bold text-[#FFFFFF]'
-                      : 'font-medium text-[#C2D6CD]/85 hover:text-[#FFFFFF]'
+                      : 'font-medium text-[#C2D6CD]/85 hover:bg-white/[0.04] hover:text-[#FFFFFF]'
                   )}
                 >
                   {active && (
                     <motion.span
-                      layoutId="sd-nav-neu-pill"
+                      layoutId="sd-nav-skeuo-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="neu-chip-dark absolute inset-0"
+                      className="skeuo-key-active absolute inset-0 rounded-[3px]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -152,11 +162,10 @@ export const FloatingNavbar: React.FC = () => {
           </div>
 
           {/* Right Tactile Action Cluster */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {mainSiteReady ? (
               <motion.a
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.97 }}
+                whileTap={{ y: 1 }}
                 href={SITE_CONFIG.mainWebsiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -166,13 +175,13 @@ export const FloatingNavbar: React.FC = () => {
                     location: 'navbar',
                   })
                 }
-                className="neu-chip-dark hidden items-center gap-1.5 border border-[#C2D6CD]/30 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-[#FFFFFF] uppercase transition-all hover:border-[#FFFFFF]/65 md:inline-flex xl:px-3.5 2xl:px-4 2xl:py-2.5 2xl:tracking-[0.16em]"
+                className="skeuo-cta hidden items-center gap-1.5 rounded-[4px] px-3 py-2 text-[10px] font-bold tracking-[0.14em] whitespace-nowrap uppercase transition-all md:inline-flex xl:px-3.5 2xl:px-4 2xl:py-2.5 2xl:tracking-[0.16em]"
               >
                 <span>Manage Your Property</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </motion.a>
             ) : (
-              <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }} className="hidden md:block">
+              <motion.div whileTap={{ y: 1 }} className="hidden md:block">
                 <Link
                   to="/contact?tab=property-management&source=navbar-manage"
                   onClick={() =>
@@ -182,7 +191,7 @@ export const FloatingNavbar: React.FC = () => {
                       fallbackToEnquiry: true,
                     })
                   }
-                  className="neu-chip-dark inline-flex items-center gap-1.5 border border-[#C2D6CD]/30 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-[#FFFFFF] uppercase transition-all hover:border-[#FFFFFF]/65 xl:px-3.5 2xl:px-4 2xl:py-2.5 2xl:tracking-[0.16em]"
+                  className="skeuo-cta inline-flex items-center gap-1.5 rounded-[4px] px-3 py-2 text-[10px] font-bold tracking-[0.14em] whitespace-nowrap uppercase transition-all xl:px-3.5 2xl:px-4 2xl:py-2.5 2xl:tracking-[0.16em]"
                 >
                   <span>Manage Your Property</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -191,27 +200,26 @@ export const FloatingNavbar: React.FC = () => {
             )}
 
             <motion.button
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.96 }}
+              whileTap={{ y: 1 }}
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open full navigation menu"
               aria-expanded={menuOpen}
-              className="neu-btn-dark inline-flex items-center gap-2 px-3.5 py-2.5 text-[10px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:text-[#C2D6CD]"
+              className="skeuo-key inline-flex items-center gap-2 rounded-[4px] px-3.5 py-2 text-[10px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:text-[#F4F0E6] xl:py-2.5"
             >
               <Menu className="h-4 w-4" />
               <span className="hidden sm:inline xl:hidden 2xl:inline">Menu</span>
             </motion.button>
           </div>
 
-          {/* Recessed Scroll Progress Hairline Channel */}
+          {/* Recessed Physical Scroll Progress Gauge Channel */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-[#070E0B]"
+            className="skeuo-gauge-track pointer-events-none absolute right-0 bottom-0 left-0 h-[3px]"
           >
             <motion.div
               style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-              className="h-full w-full bg-[#C2D6CD]"
+              className="skeuo-gauge-bar h-full w-full"
             />
           </div>
         </nav>

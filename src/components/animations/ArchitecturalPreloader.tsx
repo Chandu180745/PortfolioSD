@@ -24,9 +24,14 @@ export const ArchitecturalPreloader: React.FC<ArchitecturalPreloaderProps> = ({ 
       return;
     }
 
+    const safetyTimer = window.setTimeout(() => {
+      onComplete();
+    }, 1150);
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         onComplete: () => {
+          window.clearTimeout(safetyTimer);
           onComplete();
         },
       });
@@ -36,7 +41,7 @@ export const ArchitecturalPreloader: React.FC<ArchitecturalPreloaderProps> = ({ 
         gsap.set(frameRef.current, { strokeDasharray: len, strokeDashoffset: len });
         tl.to(frameRef.current, {
           strokeDashoffset: 0,
-          duration: 0.65,
+          duration: 0.32,
           ease: 'power3.inOut',
         });
       }
@@ -48,40 +53,43 @@ export const ArchitecturalPreloader: React.FC<ArchitecturalPreloaderProps> = ({ 
           pillarsRef.current,
           {
             strokeDashoffset: 0,
-            duration: 0.45,
+            duration: 0.25,
             ease: 'power2.out',
           },
-          '-=0.35'
+          '-=0.18'
         );
       }
 
       if (monogramRef.current) {
         tl.fromTo(
           monogramRef.current,
-          { opacity: 0, y: 8 },
-          { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' },
-          '-=0.25'
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' },
+          '-=0.15'
         );
       }
 
       if (wordmarkRef.current) {
         tl.fromTo(
           wordmarkRef.current,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' },
-          '-=0.25'
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' },
+          '-=0.15'
         );
       }
 
       tl.to(containerRef.current, {
         clipPath: 'inset(0 0 100% 0)',
-        duration: 0.7,
-        delay: 0.25,
+        duration: 0.36,
+        delay: 0.1,
         ease: 'power4.inOut',
       });
     }, containerRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(safetyTimer);
+      ctx.revert();
+    };
   }, [onComplete, reducedMotion]);
 
   if (reducedMotion) return null;
