@@ -18,7 +18,6 @@ import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
 import { InteractiveWorkflowDiagram } from '@/components/process/InteractiveWorkflowDiagram';
 import { ApprovalThresholdDemo } from '@/components/process/ApprovalThresholdDemo';
-import { OwnerReportPreview } from '@/components/services/OwnerReportPreview';
 import { InspectionReportPreview } from '@/components/services/InspectionReportPreview';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { BRAND_DATA } from '@/data/brand';
@@ -703,7 +702,6 @@ export const AboutPage: React.FC = () => {
             ))}
           </StaggerGrid>
 
-          <OwnerReportPreview />
           <InspectionReportPreview />
         </KineticScrollBand>
       </section>
