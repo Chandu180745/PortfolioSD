@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
@@ -49,7 +49,6 @@ export const FloatingNavbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredRoute, setHoveredRoute] = useState<string>('/');
-  const progressRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -61,11 +60,6 @@ export const FloatingNavbar: React.FC = () => {
         const next = y > 36;
         return prev === next ? prev : next;
       });
-      if (progressRef.current) {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
     };
 
     const onScroll = () => {
@@ -76,11 +70,9 @@ export const FloatingNavbar: React.FC = () => {
 
     updateScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
     };
   }, [location.pathname]);
 
@@ -207,18 +199,6 @@ export const FloatingNavbar: React.FC = () => {
                 <span className="hidden sm:inline xl:hidden 2xl:inline">Menu</span>
               </button>
             </div>
-
-            {/* Flat Scroll Progress Bar */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] overflow-hidden bg-[#FFFFFF]/10"
-            >
-              <div
-                ref={progressRef}
-                style={{ transform: 'scaleX(0)', transformOrigin: '0% 50%' }}
-                className="h-full w-full bg-[#A77B4F]"
-              />
-            </div>
           </nav>
         </div>
       </header>
@@ -251,8 +231,8 @@ export const FloatingNavbar: React.FC = () => {
             />
 
             {/* Sleek Flat Top Header Bar */}
-            <div className="relative z-10 mx-auto w-full max-w-[96rem] px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8">
-              <div className="flex items-center justify-between border border-[#FFFFFF]/18 bg-[#0B1E18]/90 px-4 py-3 backdrop-blur-md sm:px-6">
+            <div className="relative z-10 mx-auto w-full max-w-[96rem] shrink-0 px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8">
+              <div className="flex items-center justify-between border border-[#FFFFFF]/18 bg-[#0B1E18]/90 px-4 py-2.5 backdrop-blur-md sm:px-5">
                 <Link
                   to="/"
                   onClick={() => setMenuOpen(false)}
@@ -278,10 +258,10 @@ export const FloatingNavbar: React.FC = () => {
               </div>
             </div>
 
-            {/* Editorial Index + Live Architectural Preview */}
-            <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-[96rem] flex-1 grid-cols-1 gap-8 overflow-y-auto px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:gap-10 lg:px-8 lg:py-8">
+            {/* Viewport-Fitted Editorial Index + Live Architectural Preview */}
+            <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-[96rem] flex-1 grid-cols-1 gap-4 overflow-hidden px-4 py-3 sm:px-6 sm:py-4 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:px-8 lg:py-5">
               {/* Left 7 Columns: Clean Hairline Index with Sliding White Plate */}
-              <div className="flex flex-col justify-between lg:col-span-7">
+              <div className="flex min-h-0 flex-col justify-center lg:col-span-7">
                 <div className="divide-y divide-[#FFFFFF]/12 border-y border-[#FFFFFF]/18">
                   {SITE_CONFIG.navLinks.map((item, idx) => {
                     const isCurrentRoute = location.pathname === item.to;
@@ -294,8 +274,8 @@ export const FloatingNavbar: React.FC = () => {
                         initial={{ opacity: 0, x: -16 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{
-                          delay: 0.035 * idx,
-                          duration: 0.38,
+                          delay: 0.03 * idx,
+                          duration: 0.35,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                       >
@@ -305,7 +285,7 @@ export const FloatingNavbar: React.FC = () => {
                           onFocus={() => setHoveredRoute(item.to)}
                           onClick={() => setMenuOpen(false)}
                           className={cn(
-                            'group relative flex items-center justify-between gap-4 overflow-hidden px-4 py-4 transition-colors duration-200 sm:px-6 sm:py-5',
+                            'group relative flex items-center justify-between gap-3 overflow-hidden px-3.5 py-[clamp(0.5rem,1.25vh,1.05rem)] transition-colors duration-200 sm:px-5',
                             isFocused ? 'text-[#0E2821]' : 'text-[#FFFFFF]'
                           )}
                         >
@@ -317,7 +297,7 @@ export const FloatingNavbar: React.FC = () => {
                             />
                           )}
 
-                          <div className="relative z-10 flex min-w-0 items-baseline gap-4 sm:gap-6">
+                          <div className="relative z-10 flex min-w-0 items-baseline gap-3.5 sm:gap-5">
                             <span
                               className={cn(
                                 'shrink-0 font-mono-tech text-xs font-semibold transition-colors',
@@ -328,8 +308,8 @@ export const FloatingNavbar: React.FC = () => {
                             </span>
 
                             <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-3">
-                                <span className="font-display text-2xl leading-none font-medium tracking-tight sm:text-3xl lg:text-4xl">
+                              <div className="flex flex-wrap items-center gap-2.5">
+                                <span className="font-display text-xl leading-none font-medium tracking-tight sm:text-2xl lg:text-[clamp(1.35rem,2.7vh,2.2rem)]">
                                   {item.label}
                                 </span>
                                 {isCurrentRoute && (
@@ -347,7 +327,7 @@ export const FloatingNavbar: React.FC = () => {
                               </div>
                               <p
                                 className={cn(
-                                  'mt-1.5 truncate text-xs sm:text-sm',
+                                  'mt-1 hidden truncate text-xs sm:block',
                                   isFocused ? 'text-[#173F35]' : 'text-[#C2D6CD]'
                                 )}
                               >
@@ -358,7 +338,7 @@ export const FloatingNavbar: React.FC = () => {
 
                           <ArrowUpRight
                             className={cn(
-                              'relative z-10 h-5 w-5 shrink-0 transition-transform duration-200',
+                              'relative z-10 h-4 w-4 shrink-0 transition-transform duration-200 sm:h-5 sm:w-5',
                               isFocused
                                 ? 'translate-x-0.5 -translate-y-0.5 text-[#0E2821]'
                                 : 'text-[#C2D6CD]/70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
@@ -370,11 +350,11 @@ export const FloatingNavbar: React.FC = () => {
                   })}
                 </div>
 
-                <div className="mt-6 lg:hidden">
+                <div className="mt-4 shrink-0 lg:hidden">
                   <Link
                     to="/contact?tab=property-management"
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex w-full items-center justify-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                    className="inline-flex w-full items-center justify-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
                   >
                     <span>Manage Your Property</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -382,10 +362,10 @@ export const FloatingNavbar: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right 5 Columns: Live Architectural Showcase Plate */}
-              <div className="hidden flex-col justify-between gap-5 lg:col-span-5 lg:flex">
-                <div className="flex flex-1 flex-col justify-between border border-[#A77B4F]/35 bg-[#0C201A] p-4">
-                  <div className="relative min-h-[280px] flex-1 overflow-hidden bg-[#081511]">
+              {/* Right 5 Columns: Flex-Fitted Live Architectural Showcase Plate */}
+              <div className="hidden min-h-0 flex-col justify-between gap-3.5 lg:col-span-5 lg:flex">
+                <div className="flex min-h-0 flex-1 flex-col border border-[#A77B4F]/35 bg-[#0C201A] p-3">
+                  <div className="relative h-full min-h-0 w-full flex-1 overflow-hidden bg-[#081511]">
                     <AnimatePresence mode="wait">
                       <motion.img
                         key={previewKey}
@@ -401,7 +381,7 @@ export const FloatingNavbar: React.FC = () => {
                       />
                     </AnimatePresence>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#081511]/95 via-[#081511]/25 to-transparent" />
-                    <div className="absolute right-4 bottom-4 left-4 border border-[#FFFFFF]/15 bg-[#0E2821]/90 p-5 backdrop-blur-md">
+                    <div className="absolute right-3.5 bottom-3.5 left-3.5 border border-[#FFFFFF]/15 bg-[#0E2821]/90 p-4 backdrop-blur-md">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono-tech text-[0.6875rem] tracking-[0.2em] text-[#D9B68C] uppercase">
                           {activeOverlayMeta.tag}
@@ -410,33 +390,33 @@ export const FloatingNavbar: React.FC = () => {
                           SD Consulting
                         </span>
                       </div>
-                      <p className="mt-1.5 font-display text-2xl text-[#FFFFFF]">
+                      <p className="mt-1 font-display text-xl text-[#FFFFFF] xl:text-2xl">
                         {previewImage.label}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#EBF2EE]">
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#EBF2EE]">
                         {activeOverlayMeta.summary}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="border border-[#FFFFFF]/15 bg-[#0C201A] p-4">
-                      <p className="font-mono-tech text-[0.6875rem] font-medium tracking-[0.16em] text-[#D9B68C] uppercase">
+                <div className="shrink-0 space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="border border-[#FFFFFF]/15 bg-[#0C201A] p-3">
+                      <p className="font-mono-tech text-[0.625rem] font-medium tracking-[0.16em] text-[#D9B68C] uppercase">
                         Base of Operations
                       </p>
-                      <p className="mt-1.5 text-xs font-medium text-[#FFFFFF] sm:text-sm">
+                      <p className="mt-1 text-xs font-medium text-[#FFFFFF]">
                         {SITE_CONFIG.location}
                       </p>
                     </div>
-                    <div className="border border-[#173F35] bg-[#173F35] p-4">
-                      <p className="font-mono-tech text-[0.6875rem] font-medium tracking-[0.16em] text-[#E8CFA9] uppercase">
+                    <div className="border border-[#173F35] bg-[#173F35] p-3">
+                      <p className="font-mono-tech text-[0.625rem] font-medium tracking-[0.16em] text-[#E8CFA9] uppercase">
                         Official Enquiries
                       </p>
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
-                        className="mt-1.5 block break-all text-xs font-medium text-[#FFFFFF] underline decoration-[#A77B4F]/60 underline-offset-4 hover:text-[#E8CFA9] sm:text-sm"
+                        className="mt-1 block break-all text-xs font-medium text-[#FFFFFF] underline decoration-[#A77B4F]/60 underline-offset-4 hover:text-[#E8CFA9]"
                       >
                         {SITE_CONFIG.email}
                       </a>
@@ -449,7 +429,7 @@ export const FloatingNavbar: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMenuOpen(false)}
-                      className="flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-6 py-4 text-xs font-semibold tracking-[0.2em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                      className="flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
                     >
                       <span>Manage Your Property</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -458,7 +438,7 @@ export const FloatingNavbar: React.FC = () => {
                     <Link
                       to="/contact?tab=property-management"
                       onClick={() => setMenuOpen(false)}
-                      className="flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-6 py-4 text-xs font-semibold tracking-[0.2em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                      className="flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
                     >
                       <span>Manage Your Property</span>
                       <ArrowUpRight className="h-4 w-4" />
