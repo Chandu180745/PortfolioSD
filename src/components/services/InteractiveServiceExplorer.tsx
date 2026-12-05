@@ -117,7 +117,7 @@ export const InteractiveServiceExplorer: React.FC = () => {
             type="button"
             onClick={() => stepModule(-1)}
             aria-label="Previous service module"
-            className="liquid-glass-white flex h-8 w-8 items-center justify-center text-[#173F35] transition-colors hover:bg-[#EBF2EE]"
+            className="flex h-8 w-8 items-center justify-center border border-[#173F35]/25 bg-[#FFFFFF] text-[#173F35] transition-colors hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
           </button>
@@ -129,7 +129,7 @@ export const InteractiveServiceExplorer: React.FC = () => {
             type="button"
             onClick={() => stepModule(1)}
             aria-label="Next service module"
-            className="liquid-glass-white flex h-8 w-8 items-center justify-center text-[#173F35] transition-colors hover:bg-[#EBF2EE]"
+            className="flex h-8 w-8 items-center justify-center border border-[#173F35]/25 bg-[#FFFFFF] text-[#173F35] transition-colors hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]"
           >
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
@@ -321,7 +321,7 @@ export const InteractiveServiceExplorer: React.FC = () => {
                     {activeService.ctaTo.startsWith('#') ? (
                       <a
                         href={activeService.ctaTo}
-                        className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-2.5 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#0E2821] active:scale-[0.98]"
+                        className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-2.5 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#FFFFFF] hover:text-[#173F35] active:scale-[0.98]"
                       >
                         <span>{activeService.ctaLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -329,7 +329,7 @@ export const InteractiveServiceExplorer: React.FC = () => {
                     ) : (
                       <Link
                         to={activeService.ctaTo}
-                        className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-2.5 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#0E2821] active:scale-[0.98]"
+                        className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-2.5 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#FFFFFF] hover:text-[#173F35] active:scale-[0.98]"
                       >
                         <span>{activeService.ctaLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5" />

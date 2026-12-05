@@ -55,7 +55,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   }[size];
 
   return (
-    <span className={cn('inline-flex items-center gap-3.5 select-none', className)}>
+    <span className={cn('inline-flex items-center gap-3 select-none', className)}>
       <svg
         viewBox="0 0 48 48"
         fill="none"
@@ -107,7 +107,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             SD CONSULTING
           </span>
           <span
-            className="mt-1 font-mono-tech text-[9px] uppercase tracking-[0.26em] opacity-80"
+            className="mt-1 font-mono-tech text-[0.625rem] uppercase tracking-[0.22em] opacity-85"
             style={{ color: palette.sub }}
           >
             HYDERABAD

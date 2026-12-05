@@ -17,7 +17,6 @@ export const SITE_CONFIG = {
     { label: 'About & Approach', to: '/about' },
     { label: 'Property Management', to: '/property-management' },
     { label: 'Real Estate Consultancy', to: '/real-estate-consultancy' },
-    { label: 'Property Categories', to: '/property-categories' },
     { label: 'Hyderabad', to: '/locations' },
     { label: 'Contact', to: '/contact' },
   ],
@@ -26,7 +25,6 @@ export const SITE_CONFIG = {
     { label: 'About', to: '/about' },
     { label: 'Property Management', to: '/property-management' },
     { label: 'Real Estate Consultancy', to: '/real-estate-consultancy' },
-    { label: 'Property Categories', to: '/property-categories' },
     { label: 'Contact', to: '/contact' },
   ],
 } as const;

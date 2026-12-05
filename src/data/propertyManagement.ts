@@ -5,7 +5,7 @@ export const PROPERTY_MANAGEMENT_HERO = {
   headline: 'COMPLETE PROPERTY MANAGEMENT. ONE RESPONSIBLE APPROACH.',
   introduction:
     'Managing a property involves multiple responsibilities, from tenant coordination and rental tracking to inspections, maintenance, documentation and reporting. SD Consulting aims to bring these activities together through a structured management arrangement that keeps property owners informed and involved.',
-  ctaLabel: 'Request a Property Management Proposal',
+  ctaLabel: 'Request a Proposal',
 };
 
 export const ONBOARDING_JOURNEY = [
@@ -501,7 +501,7 @@ export const PROPERTY_MANAGEMENT_PACKAGES: PropertyManagementPackage[] = [
       'Documentation organisation',
     ],
     scopeNote: 'Proposed scope; final inclusions depend on property category and agreed service scope.',
-    ctaLabel: 'REQUEST A PROPERTY MANAGEMENT PROPOSAL',
+    ctaLabel: 'REQUEST A PROPOSAL',
   },
   {
     id: 'professional',
@@ -520,7 +520,7 @@ export const PROPERTY_MANAGEMENT_PACKAGES: PropertyManagementPackage[] = [
       'Monthly financial reporting',
     ],
     scopeNote: 'Proposed scope; customisable by unit count, tenancy terms, and approval thresholds.',
-    ctaLabel: 'REQUEST A PROPERTY MANAGEMENT PROPOSAL',
+    ctaLabel: 'REQUEST A PROPOSAL',
   },
   {
     id: 'premium',
@@ -539,7 +539,7 @@ export const PROPERTY_MANAGEMENT_PACKAGES: PropertyManagementPackage[] = [
       'Property lifecycle coordination',
     ],
     scopeNote: 'Proposed scope; tailored during onboarding assessment without fixed preset pricing.',
-    ctaLabel: 'REQUEST A PROPERTY MANAGEMENT PROPOSAL',
+    ctaLabel: 'REQUEST A PROPOSAL',
   },
 ];
 

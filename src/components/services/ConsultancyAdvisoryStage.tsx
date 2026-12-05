@@ -141,7 +141,7 @@ export const ConsultancyAdvisoryStage: React.FC = () => {
               <div className="pt-2">
                 <Link
                   to={`/contact?tab=consultancy&purpose=${encodeURIComponent(current.title)}`}
-                  className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#0E2821]"
+                  className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
                 >
                   <span>Enquire for {current.title}</span>
                   <ArrowRight className="h-4 w-4" />

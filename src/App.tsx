@@ -7,7 +7,6 @@ import { HomePage } from '@/pages/HomePage';
 import { AboutPage } from '@/pages/AboutPage';
 import { PropertyManagementPage } from '@/pages/PropertyManagementPage';
 import { RealEstateConsultancyPage } from '@/pages/RealEstateConsultancyPage';
-import { PropertyCategoriesPage } from '@/pages/PropertyCategoriesPage';
 import { LocationsPage } from '@/pages/LocationsPage';
 import { ContactPage } from '@/pages/ContactPage';
 
@@ -22,7 +21,10 @@ const AppRoutes: React.FC = () => {
         <Route path="/our-approach" element={<Navigate to="/about#approach" replace />} />
         <Route path="/property-management" element={<PropertyManagementPage />} />
         <Route path="/real-estate-consultancy" element={<RealEstateConsultancyPage />} />
-        <Route path="/property-categories" element={<PropertyCategoriesPage />} />
+        <Route
+          path="/property-categories"
+          element={<Navigate to="/property-management#ownership-coverage" replace />}
+        />
         <Route path="/locations" element={<LocationsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<HomePage />} />

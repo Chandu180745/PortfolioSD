@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Globe2, ShieldAlert, ArrowRight, Clock } from 'lucide-react';
+import { Check, ShieldAlert, ArrowRight, Clock } from 'lucide-react';
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { RevealText } from '@/components/animations/RevealText';
 import { InteractiveServiceExplorer } from '@/components/services/InteractiveServiceExplorer';
@@ -60,6 +60,62 @@ const MAINTENANCE_SHADES = [
   'bg-[#FFFFFF] text-[#0E2821]',
 ] as const;
 
+const BENTO_PILLARS = [
+  {
+    title: 'Residential',
+    imageKey: 'residentialApartments' as const,
+    spanClass: 'lg:col-span-7',
+    baseSurface: 'bg-[#FFFFFF] text-[#0E2821] border-[#173F35]/20',
+    isDarkBase: false,
+    items: [
+      'Apartments',
+      'Independent houses',
+      'Villas',
+      'Gated communities',
+      'Entire residential buildings',
+    ],
+    note: 'Tailored for local homeowners, portfolio landlords, and NRI property owners.',
+  },
+  {
+    title: 'Commercial',
+    imageKey: 'commercialTower' as const,
+    spanClass: 'lg:col-span-5',
+    baseSurface: 'bg-[#173F35] text-[#FFFFFF] border-[#173F35]',
+    isDarkBase: true,
+    items: [
+      'Office spaces',
+      'Retail properties',
+      'Commercial complexes',
+      'Business premises',
+      'Entire commercial buildings',
+    ],
+    note: 'Structured around occupancy continuity, lease tracking, and common-area oversight.',
+  },
+  {
+    title: 'Industrial',
+    imageKey: 'industrialWarehouse' as const,
+    spanClass: 'lg:col-span-5',
+    baseSurface: 'bg-[#EBF2EE] text-[#0E2821] border-[#173F35]/25',
+    isDarkBase: false,
+    items: [
+      'Warehouses',
+      'Industrial buildings',
+      'Industrial plots',
+      'Manufacturing premises',
+    ],
+    note: 'Specialist safety certification and engineering audits require qualified professionals.',
+  },
+  {
+    title: 'Land',
+    imageKey: 'landPlots' as const,
+    spanClass: 'lg:col-span-7',
+    baseSurface: 'bg-[#0E2821] text-[#FFFFFF] border-[#0E2821]',
+    isDarkBase: true,
+    items: ['Residential plots', 'Commercial plots', 'Other land requirements'],
+    note: 'Periodic boundary observation, document organisation, and shortlisting coordination.',
+  },
+] as const;
+
 export const PropertyManagementPage: React.FC = () => {
   useDocumentMeta({
     title: 'Property Management Services in Hyderabad | SD Consulting',
@@ -70,6 +126,7 @@ export const PropertyManagementPage: React.FC = () => {
 
   const [nriRegionIdx, setNriRegionIdx] = useState(0);
   const [hoveredPackageId, setHoveredPackageId] = useState<string | null>(null);
+  const [focusedPillar, setFocusedPillar] = useState<string>('Residential');
   const activeRegion = NRI_CORRIDORS[nriRegionIdx];
 
   return (
@@ -115,8 +172,7 @@ export const PropertyManagementPage: React.FC = () => {
                 <ActionButton
                   label={PROPERTY_MANAGEMENT_HERO.ctaLabel}
                   to="/contact?tab=property-management"
-                  variant="secondary"
-                  className="border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] hover:bg-[#EBF2EE]"
+                  variant="white"
                   trackingLocation="hero-pm"
                 />
                 <ActionButton
@@ -214,12 +270,7 @@ export const PropertyManagementPage: React.FC = () => {
           {/* Deep Forest Left Chamber */}
           <div className="flex flex-col justify-between bg-gradient-to-br from-[#0E2821] via-[#173F35] to-[#101613] px-6 py-16 text-[#FFFFFF] sm:px-10 lg:col-span-5 lg:py-20">
             <div>
-              <div className="inline-flex items-center gap-2 border border-[#FFFFFF]/25 bg-[#0E2821] px-3.5 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] text-[#C2D6CD] uppercase">
-                <Globe2 className="h-3.5 w-3.5" />
-                <span>NRI Property Management</span>
-              </div>
-
-              <h2 className="mt-6 font-display text-4xl leading-[1.04] font-medium text-[#FFFFFF] sm:text-5xl">
+              <h2 className="font-display text-4xl leading-[1.04] font-medium text-[#FFFFFF] sm:text-5xl">
                 {NRI_PROPERTY_MANAGEMENT.headline}
               </h2>
 
@@ -318,7 +369,7 @@ export const PropertyManagementPage: React.FC = () => {
             <div className="mt-8">
               <Link
                 to="/contact?tab=property-management&source=nri"
-                className="inline-flex items-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-6 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#EBF2EE]"
+                className="inline-flex items-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-6 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
               >
                 <span>{NRI_PROPERTY_MANAGEMENT.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -632,8 +683,8 @@ export const PropertyManagementPage: React.FC = () => {
                         className={cn(
                           'inline-flex w-full items-center justify-between border px-5 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase transition-colors',
                           pkg.featured
-                            ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] hover:bg-[#EBF2EE]'
-                            : 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#0E2821]'
+                            ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] hover:bg-[#173F35] hover:text-[#FFFFFF]'
+                            : 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35]'
                         )}
                       >
                         <span>{pkg.ctaLabel}</span>
@@ -644,15 +695,179 @@ export const PropertyManagementPage: React.FC = () => {
                 );
               })}
             </div>
+          </div>
+        </KineticScrollBand>
+      </section>
 
-            <div className="flex justify-end pt-2">
-              <ActionButton
-                label="Explore Hyderabad Locations"
-                to="/locations"
-                variant="outline-sage"
-                trackingLocation="pm-footer"
-              />
+      {/* 6. Coverage Across Every Stage of Property Ownership */}
+      <section id="ownership-coverage" className="border-t border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
+        <KineticScrollBand className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            index="05"
+            title="COVERAGE ACROSS EVERY STAGE OF PROPERTY OWNERSHIP."
+            description="Asymmetric architectural composition presenting covered asset classes across white and deep green surfaces."
+            theme="botanical"
+            align="split"
+          />
+
+          {/* Interactive Scope Emphasis Comparison Matrix */}
+          <div className="mt-8 border border-[#173F35]/20 bg-[#FFFFFF] p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/15 pb-3">
+              <span className="font-mono-tech text-[0.6875rem] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
+                Asset Coordination Focus Visualization
+              </span>
+              <span className="font-mono-tech text-[0.6875rem] text-[#265E50] uppercase">
+                Management Operations vs Advisory Shortlisting
+              </span>
             </div>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { label: 'Residential', mgmt: 85, consult: 70 },
+                { label: 'Commercial', mgmt: 78, consult: 82 },
+                { label: 'Industrial', mgmt: 68, consult: 75 },
+                { label: 'Land & Plots', mgmt: 62, consult: 88 },
+              ].map((stat) => (
+                <button
+                  key={stat.label}
+                  type="button"
+                  onClick={() =>
+                    setFocusedPillar(stat.label === 'Land & Plots' ? 'Land' : stat.label)
+                  }
+                  className="border border-[#173F35]/15 bg-[#F4F8F6] p-4 text-left transition-colors hover:border-[#173F35]"
+                >
+                  <p className="font-display text-lg font-medium text-[#0E2821]">{stat.label}</p>
+                  <div className="mt-2.5 space-y-1.5">
+                    <div className="flex items-center justify-between font-mono-tech text-[0.625rem] text-[#173F35] uppercase">
+                      <span>Management</span>
+                      <span>Primary</span>
+                    </div>
+                    <div className="h-1.5 w-full bg-[#D8E7E0]">
+                      <div className="h-full bg-[#173F35]" style={{ width: `${stat.mgmt}%` }} />
+                    </div>
+                    <div className="flex items-center justify-between pt-1 font-mono-tech text-[0.625rem] text-[#265E50] uppercase">
+                      <span>Consultancy</span>
+                      <span>Support</span>
+                    </div>
+                    <div className="h-1.5 w-full bg-[#D8E7E0]">
+                      <div className="h-full bg-[#265E50]" style={{ width: `${stat.consult}%` }} />
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {BENTO_PILLARS.map((group, idx) => {
+              const active = focusedPillar === group.title;
+              const img = ARCHITECTURAL_IMAGES[group.imageKey];
+              const isDark = group.isDarkBase || active;
+
+              return (
+                <motion.div
+                  key={group.title}
+                  layout
+                  whileHover={{ y: -4 }}
+                  onMouseEnter={() => setFocusedPillar(group.title)}
+                  onClick={() => setFocusedPillar(group.title)}
+                  transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                  className={cn(
+                    'flex cursor-pointer flex-col justify-between overflow-hidden border transition-all duration-300',
+                    group.spanClass,
+                    active
+                      ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF] shadow-[0_24px_54px_rgba(14,40,33,0.22)]'
+                      : group.baseSurface
+                  )}
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-12">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0E2821] sm:col-span-5 sm:aspect-auto sm:min-h-[240px]">
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        loading="lazy"
+                        className={cn(
+                          'h-full w-full object-cover transition-transform duration-700',
+                          active ? 'scale-105' : 'opacity-90'
+                        )}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821]/75 via-transparent to-transparent" />
+                      <span className="absolute top-3 left-3 bg-[#FFFFFF] px-2.5 py-1 font-mono-tech text-[0.6875rem] font-semibold tracking-[0.18em] text-[#0E2821] uppercase">
+                        0{idx + 1} · {group.title}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
+                      <div>
+                        <h3 className="font-display text-3xl font-medium">{group.title}</h3>
+                        <ul
+                          className={cn(
+                            'mt-4 flex flex-wrap gap-2 border-t pt-4 text-xs',
+                            isDark ? 'border-[#FFFFFF]/20' : 'border-[#173F35]/15'
+                          )}
+                        >
+                          {group.items.map((item) => (
+                            <li
+                              key={item}
+                              className={cn(
+                                'border px-2.5 py-1',
+                                isDark
+                                  ? 'border-[#FFFFFF]/25 bg-[#173F35]/70 text-[#FFFFFF]'
+                                  : 'border-[#173F35]/20 bg-[#F4F8F6] text-[#0E2821]'
+                              )}
+                            >
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div
+                        className={cn(
+                          'mt-6 border-t pt-4',
+                          isDark ? 'border-[#FFFFFF]/20' : 'border-[#173F35]/15'
+                        )}
+                      >
+                        <p
+                          className={cn(
+                            'text-xs leading-relaxed',
+                            isDark ? 'text-[#EBF2EE]' : 'text-[#173F35]'
+                          )}
+                        >
+                          {group.note}
+                        </p>
+                        <Link
+                          to={`/contact?category=${encodeURIComponent(group.title)}`}
+                          className={cn(
+                            'mt-4 inline-flex items-center gap-2 font-mono-tech text-[0.6875rem] font-semibold tracking-[0.18em] uppercase',
+                            isDark
+                              ? 'text-[#FFFFFF] hover:text-[#C2D6CD]'
+                              : 'text-[#173F35] hover:text-[#0E2821]'
+                          )}
+                        >
+                          <span>Enquire {group.title}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 flex flex-wrap justify-between gap-4">
+            <ActionButton
+              label="Manage Your Property"
+              externalMainSite
+              variant="forest"
+              trackingLocation="pm-coverage-footer"
+            />
+            <ActionButton
+              label="Explore Hyderabad Locations"
+              to="/locations"
+              variant="outline-sage"
+              trackingLocation="pm-footer"
+            />
           </div>
         </KineticScrollBand>
       </section>

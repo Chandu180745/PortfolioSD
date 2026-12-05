@@ -101,7 +101,7 @@ export const VISITOR_JOURNEYS: VisitorJourney[] = [
     description: 'Explore structured property management, inspection routines, packages, and onboarding.',
     destinations: [
       { label: 'Property Management Overview', to: '/property-management' },
-      { label: 'Property Categories', to: '/property-categories' },
+      { label: 'Ownership Stage Coverage', to: '/property-management#ownership-coverage' },
       { label: 'Management Packages', to: '/property-management#packages' },
     ],
     enquiryPreset: 'property-management',
@@ -125,7 +125,7 @@ export const VISITOR_JOURNEYS: VisitorJourney[] = [
     description: 'Clarify budget and locality priorities with requirement-based shortlisting and site visits.',
     destinations: [
       { label: 'Buying Consultancy', to: '/real-estate-consultancy#buying' },
-      { label: 'Property Categories', to: '/property-categories' },
+      { label: 'Ownership Stage Coverage', to: '/property-management#ownership-coverage' },
       { label: 'Hyderabad Locations', to: '/locations' },
     ],
     enquiryPreset: 'consultancy',

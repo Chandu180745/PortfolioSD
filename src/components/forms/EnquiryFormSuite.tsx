@@ -356,10 +356,10 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
 
   const inputClass =
     'w-full border border-[#173F35]/20 bg-[#FFFFFF] px-4 py-3 text-sm text-[#0E2821] placeholder:text-[#265E50]/55 focus:border-[#173F35] focus:outline-none';
-  const labelClass = 'mb-1.5 block font-mono-tech text-[10px] tracking-[0.18em] text-[#173F35] uppercase';
+  const labelClass = 'mb-1.5 block font-mono-tech text-[0.6875rem] tracking-[0.16em] text-[#173F35] uppercase';
 
   return (
-    <div className="liquid-glass-white overflow-hidden text-[#0E2821]">
+    <div className="bg-[#FFFFFF] overflow-hidden text-[#0E2821]">
       {/* Mode Selector Tabs */}
       <div className="grid grid-cols-2 border-b border-[#173F35]/20 sm:grid-cols-4">
         {(Object.keys(TAB_CONFIG) as EnquiryTab[]).map((tabKey) => {
@@ -371,10 +371,10 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
               whileTap={{ scale: 0.985 }}
               onClick={() => handleTabChange(tabKey)}
               className={cn(
-                'relative border-r border-b border-[#173F35]/15 px-3 py-3 text-left transition-colors last:border-r-0 sm:border-b-0 sm:px-4 sm:py-4',
+                'group relative border-r border-b border-[#173F35]/15 px-3 py-3 text-left transition-colors last:border-r-0 sm:border-b-0 sm:px-4 sm:py-4',
                 active
                   ? 'text-[#FFFFFF]'
-                  : 'bg-[#FFFFFF] text-[#0E2821] hover:bg-[#EBF2EE]'
+                  : 'bg-[#FFFFFF] text-[#0E2821] hover:bg-[#173F35] hover:text-[#FFFFFF]'
               )}
             >
               {active && (
@@ -386,8 +386,8 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
               )}
               <span
                 className={cn(
-                  'relative z-10 block font-mono-tech text-[9px] tracking-[0.16em] uppercase sm:tracking-[0.2em]',
-                  active ? 'text-[#C2D6CD]' : 'text-[#265E50]'
+                  'relative z-10 block font-mono-tech text-[0.625rem] tracking-[0.16em] uppercase sm:tracking-[0.2em]',
+                  active ? 'text-[#C2D6CD]' : 'text-[#265E50] group-hover:text-[#C2D6CD]'
                 )}
               >
                 Enquiry Path
@@ -762,7 +762,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
             <button
               type="submit"
               disabled={submitState.status === 'submitting'}
-              className="inline-flex items-center gap-2.5 border border-[#173F35] bg-[#173F35] px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-all hover:bg-[#0E2821] active:scale-[0.98] disabled:opacity-60"
+              className="inline-flex items-center gap-2.5 border border-[#173F35] bg-[#173F35] px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-all hover:bg-[#FFFFFF] hover:text-[#173F35] active:scale-[0.98] disabled:opacity-60"
             >
               {submitState.status === 'submitting' ? (
                 <>
@@ -840,7 +840,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href={submitState.mailtoHref}
-                className="inline-flex items-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#EBF2EE]"
+                className="inline-flex items-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
               >
                 <Mail className="h-4 w-4" />
                 <span>Open in Email Client</span>

@@ -62,9 +62,9 @@ export const PageHero: React.FC<PageHeroProps> = ({
         />
       </svg>
 
-      <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
         {/* Crisp Pure White & Green Breadcrumb Datum Bar */}
-        <div className="liquid-glass-white mb-7 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.16em] text-[#265E50] uppercase sm:px-5 sm:py-3 sm:text-[11px] sm:tracking-[0.2em]">
+        <div className="liquid-glass-white mb-7 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 font-mono-tech text-[0.6875rem] tracking-[0.16em] text-[#265E50] uppercase sm:px-5 sm:py-3 sm:text-xs sm:tracking-[0.18em]">
           <div className="flex items-center gap-2">
             <Link to="/" className="transition-colors hover:text-[#0E2821]">
               Home
@@ -72,7 +72,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
             <span className="text-[#173F35]">/</span>
             <span className="font-semibold text-[#0E2821]">{breadcrumbLabel}</span>
           </div>
-          <span className="bg-[#173F35] px-2.5 py-1 text-[9px] font-medium tracking-[0.2em] text-[#FFFFFF]">
+          <span className="bg-[#173F35] px-2.5 py-1 text-[0.6875rem] font-medium tracking-[0.18em] text-[#FFFFFF]">
             HYDERABAD · TELANGANA
           </span>
         </div>
@@ -140,10 +140,10 @@ export const PageHero: React.FC<PageHeroProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821]/75 via-transparent to-transparent" />
                 <div className="liquid-glass-forest absolute right-3 bottom-3 left-3 flex items-center justify-between gap-3 px-4 py-2.5 text-[#FFFFFF]">
-                  <span className="font-mono-tech text-[10px] tracking-[0.2em] uppercase">
+                  <span className="font-mono-tech text-[0.6875rem] tracking-[0.18em] uppercase">
                     {breadcrumbLabel}
                   </span>
-                  <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
+                  <span className="font-mono-tech text-[0.6875rem] tracking-[0.16em] text-[#C2D6CD] uppercase">
                     SD Consulting
                   </span>
                 </div>

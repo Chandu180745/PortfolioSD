@@ -340,8 +340,10 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                     className={cn(
                       'inline-flex items-center gap-2 border px-5 py-3 text-xs font-semibold tracking-[0.18em] uppercase transition-all active:scale-[0.98]',
                       isBotanical
-                        ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#0E2821]'
-                        : 'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-[#c39a6e]'
+                        ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35]'
+                        : isLight
+                          ? 'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-transparent hover:text-[#101613]'
+                          : 'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-transparent hover:text-[#F4F0E6]'
                     )}
                   >
                     <span>Discuss {activeCategory.title}</span>
@@ -352,9 +354,9 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                     className={cn(
                       'inline-flex items-center gap-2 border px-4 py-3 text-xs font-medium tracking-[0.18em] uppercase transition-all active:scale-[0.98]',
                       isBotanical
-                        ? 'liquid-glass-white border-[#173F35]/30 text-[#173F35] hover:bg-[#EBF2EE]'
+                        ? 'border-[#173F35]/35 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]'
                         : isLight
-                          ? 'border-[#173F35]/30 text-[#173F35] hover:bg-[#173F35] hover:text-[#F4F0E6]'
+                          ? 'border-[#173F35]/35 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]'
                           : 'border-[#B8AD9B]/30 text-[#F4F0E6] hover:border-[#A77B4F]'
                     )}
                   >

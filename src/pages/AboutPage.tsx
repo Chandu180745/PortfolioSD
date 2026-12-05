@@ -155,8 +155,7 @@ export const AboutPage: React.FC = () => {
                   <ActionButton
                     label="Explore Our Approach"
                     to="#approach"
-                    variant="secondary"
-                    className="border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] hover:bg-[#EBF2EE]"
+                    variant="white"
                     trackingLocation="hero-about"
                   />
                   <ActionButton
@@ -410,7 +409,7 @@ export const AboutPage: React.FC = () => {
                     type="button"
                     onClick={() => stepPrinciple(-1)}
                     aria-label="Previous principle"
-                    className="flex h-10 w-10 items-center justify-center border border-[#173F35]/25 text-[#0E2821] transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                    className="flex h-10 w-10 items-center justify-center border border-[#173F35]/25 bg-[#FFFFFF] text-[#0E2821] transition-colors hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -418,7 +417,7 @@ export const AboutPage: React.FC = () => {
                     type="button"
                     onClick={() => stepPrinciple(1)}
                     aria-label="Next principle"
-                    className="flex h-10 w-10 items-center justify-center border border-[#173F35]/25 text-[#0E2821] transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                    className="flex h-10 w-10 items-center justify-center border border-[#173F35]/25 bg-[#FFFFFF] text-[#0E2821] transition-colors hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>

@@ -52,7 +52,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
               {eyebrow && (
                 <span
                   className={cn(
-                    'font-mono-tech text-[11px] tracking-[0.24em] uppercase',
+                    'font-mono-tech text-[0.6875rem] tracking-[0.22em] uppercase',
                     isBotanical
                       ? 'text-[#265E50]'
                       : isLight

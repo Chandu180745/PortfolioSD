@@ -10,7 +10,14 @@ interface ActionButtonProps {
   label: string;
   to?: string;
   externalMainSite?: boolean;
-  variant?: 'primary' | 'secondary' | 'light' | 'outline-dark' | 'forest' | 'outline-sage';
+  variant?:
+    | 'primary'
+    | 'secondary'
+    | 'light'
+    | 'outline-dark'
+    | 'forest'
+    | 'outline-sage'
+    | 'white';
   className?: string;
   trackingLocation?: string;
   onClick?: () => void;
@@ -26,21 +33,23 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   onClick,
 }) => {
   const baseStyles =
-    'group relative inline-flex items-center justify-center gap-3 overflow-hidden px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-300 border active:scale-[0.98]';
+    'group relative inline-flex items-center justify-center gap-3 overflow-hidden px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300 border active:scale-[0.98]';
 
   const variantStyles = {
     primary:
-      'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-[#c39a6e] hover:border-[#c39a6e] hover:shadow-[0_10px_28px_rgba(167,123,79,0.28)]',
+      'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-transparent hover:text-[#F4F0E6] hover:border-[#A77B4F]',
     secondary:
       'liquid-glass-dark border-[#F4F0E6]/35 text-[#F4F0E6] hover:border-[#A77B4F]',
     light:
-      'border-[#173F35] bg-[#173F35] text-[#F4F0E6] hover:bg-[#101613] hover:border-[#101613] hover:shadow-[0_10px_28px_rgba(16,22,19,0.2)]',
+      'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35] hover:border-[#173F35] hover:shadow-[0_10px_28px_rgba(16,22,19,0.12)]',
     'outline-dark':
-      'liquid-glass-light border-[#173F35]/40 text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#F4F0E6]',
+      'border-[#173F35]/40 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]',
     forest:
-      'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#0E2821] hover:border-[#0E2821] hover:shadow-[0_12px_28px_rgba(14,40,33,0.25)]',
+      'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35] hover:border-[#173F35] hover:shadow-[0_12px_28px_rgba(14,40,33,0.15)]',
     'outline-sage':
-      'liquid-glass-white border-[#173F35]/35 text-[#0E2821] hover:border-[#173F35] hover:bg-[#EBF2EE] hover:text-[#173F35]',
+      'border-[#173F35]/35 bg-[#FFFFFF] text-[#0E2821] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]',
+    white:
+      'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] hover:border-[#FFFFFF] hover:bg-[#173F35] hover:text-[#FFFFFF] hover:shadow-[0_12px_28px_rgba(14,40,33,0.22)]',
   }[variant];
 
   const wrapInteractive = (node: React.ReactNode) => (

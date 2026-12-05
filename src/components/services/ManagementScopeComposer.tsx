@@ -230,7 +230,7 @@ export const ManagementScopeComposer: React.FC = () => {
           <div className="mt-6 border-t border-[#C2D6CD]/20 pt-4">
             <Link
               to={`/contact?tab=property-management&package=${encodeURIComponent(matchedPackage.name)}&category=${encodeURIComponent(asset)}&services=${queryServices}`}
-              className="group inline-flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#0E2821] uppercase transition-all hover:bg-[#EBF2EE] active:scale-[0.98]"
+              className="group inline-flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#0E2821] uppercase transition-all hover:bg-[#173F35] hover:text-[#FFFFFF] active:scale-[0.98]"
             >
               <span>Proceed with This Scope</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

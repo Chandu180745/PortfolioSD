@@ -248,7 +248,7 @@ export const HyderabadMapVisual: React.FC = () => {
               <div className="mt-5">
                 <Link
                   to={`/contact?locality=${encodeURIComponent(activeLocality.name)}`}
-                  className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-4 py-2.5 text-xs font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#0E2821] active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-4 py-2.5 text-xs font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#FFFFFF] hover:text-[#173F35] active:scale-[0.98]"
                 >
                   <span>Enquire for {activeLocality.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" />

@@ -10,7 +10,6 @@ import { ActionButton } from '@/components/animations/ActionButton';
 import { RevealText } from '@/components/animations/RevealText';
 import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { ScrollRule } from '@/components/animations/ScrollRule';
-import { PropertyCategoryGallery } from '@/components/property-categories/PropertyCategoryGallery';
 import { BRAND_DATA } from '@/data/brand';
 import { NRI_PROPERTY_MANAGEMENT } from '@/data/propertyManagement';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
@@ -50,7 +49,7 @@ export const HomePage: React.FC = () => {
           }}
         />
 
-        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <RevealText
@@ -138,7 +137,7 @@ export const HomePage: React.FC = () => {
           }}
         />
 
-        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="PROPERTY MANAGEMENT FIRST. REAL ESTATE CONSULTANCY ALONGSIDE."
@@ -182,7 +181,7 @@ export const HomePage: React.FC = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#101613] via-[#101613]/40 to-transparent" />
                     <div className="absolute top-5 left-6 flex items-center gap-3">
-                      <span className="liquid-glass-dark px-3 py-1 font-mono-tech text-[10px] tracking-[0.22em] text-[#A77B4F] uppercase">
+                      <span className="liquid-glass-dark px-3 py-1 font-mono-tech text-[0.6875rem] tracking-[0.2em] text-[#A77B4F] uppercase">
                         {division.label}
                       </span>
                     </div>
@@ -229,31 +228,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. PROPERTY CATEGORY SHOWCASE (Light Editorial) */}
-      <section className="relative overflow-hidden border-b border-[#B8AD9B]/45 bg-[#F4F0E6] py-14 text-[#101613] sm:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: 'radial-gradient(circle at 88% 88%, rgba(167, 123, 79, 0.14) 0%, transparent 38%)',
-          }}
-        />
-        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="03"
-            title="PROPERTY CATEGORIES WE INTEND TO SERVE."
-            description="Explore the residential, commercial, industrial, and land categories covered under SD Consulting's intended management and consultancy scope."
-            theme="light"
-            align="split"
-          />
-
-          <div className="mt-8">
-            <PropertyCategoryGallery compact theme="light" />
-          </div>
-        </div>
-      </section>
-
-      {/* 5. WHY SD CONSULTING & NRI SPOTLIGHT (Dark Forest / Obsidian) */}
+      {/* 4. WHY SD CONSULTING & NRI SPOTLIGHT (Dark Forest / Obsidian) */}
       <section className="relative overflow-hidden border-b border-[#B8AD9B]/20 bg-[#101613] py-14 text-[#F4F0E6] sm:py-20">
         <div className="architectural-grid-lines pointer-events-none absolute inset-0 opacity-20" />
         <div
@@ -263,7 +238,7 @@ export const HomePage: React.FC = () => {
             background: 'radial-gradient(circle at 84% 12%, rgba(23, 63, 53, 0.36) 0%, transparent 42%)',
           }}
         />
-        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <RevealText
@@ -282,7 +257,7 @@ export const HomePage: React.FC = () => {
               </RevealText>
 
               <div className="liquid-glass-dark-elevated mt-8 p-6 transition-colors duration-300 hover:border-[#A77B4F]">
-                <p className="font-mono-tech text-[10px] tracking-[0.22em] text-[#A77B4F] uppercase">
+                <p className="font-mono-tech text-[0.6875rem] tracking-[0.2em] text-[#A77B4F] uppercase">
                   NRI Dedicated Focus
                 </p>
                 <h3 className="mt-2 font-display text-2xl text-[#F4F0E6]">
@@ -310,7 +285,7 @@ export const HomePage: React.FC = () => {
                     className="liquid-glass-dark flex flex-col justify-between p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A77B4F]"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-[11px] text-[#A77B4F]">
+                      <span className="font-mono-tech text-xs text-[#A77B4F]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <CheckCircle2 className="h-4 w-4 text-[#A77B4F]/80" />
@@ -324,7 +299,7 @@ export const HomePage: React.FC = () => {
 
               <div className="liquid-glass-dark mt-6 flex flex-wrap items-center justify-between gap-4 p-6 transition-colors hover:border-[#A77B4F]/60">
                 <div>
-                  <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#A77B4F] uppercase">
+                  <p className="font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#A77B4F] uppercase">
                     Hyderabad Coverage
                   </p>
                   <p className="mt-1 text-sm text-[#F4F0E6]/85">
@@ -334,7 +309,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to="/locations"
-                  className="group inline-flex items-center gap-2 border border-[#B8AD9B]/35 px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.18em] text-[#F4F0E6] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#A77B4F]"
+                  className="group inline-flex items-center gap-2 border border-[#B8AD9B]/35 px-4 py-2.5 font-mono-tech text-[0.6875rem] tracking-[0.16em] text-[#F4F0E6] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#A77B4F]"
                 >
                   <span>View Hyderabad Map</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -355,9 +330,9 @@ export const HomePage: React.FC = () => {
           }}
         />
 
-        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            index="05"
+            index="04"
             title={BRAND_DATA.conversionSection.headline}
             description={BRAND_DATA.conversionSection.subtitle}
             theme="light"
@@ -385,14 +360,14 @@ export const HomePage: React.FC = () => {
                 <div className="mt-8 flex flex-col gap-3 border-t border-[#B8AD9B]/40 pt-6">
                   <Link
                     to={opt.to}
-                    className="group inline-flex items-center justify-between border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#F4F0E6] uppercase transition-all hover:bg-[#101613] active:scale-[0.98]"
+                    className="group inline-flex items-center justify-between border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#FFFFFF] hover:text-[#173F35] active:scale-[0.98]"
                   >
                     <span>{opt.ctaLabel}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                   <Link
                     to={`/contact?tab=${opt.enquiryPreset}`}
-                    className="group inline-flex items-center justify-between border border-[#173F35]/25 px-5 py-2.5 text-[11px] font-medium tracking-[0.16em] text-[#173F35] uppercase transition-all hover:border-[#A77B4F] active:scale-[0.98]"
+                    className="group inline-flex items-center justify-between border border-[#173F35]/35 bg-[#FFFFFF] px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-[#173F35] uppercase transition-all hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF] active:scale-[0.98]"
                   >
                     <span>Start Direct Enquiry</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
