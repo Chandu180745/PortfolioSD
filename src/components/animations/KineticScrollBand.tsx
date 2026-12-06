@@ -9,7 +9,7 @@ interface KineticScrollBandProps {
 }
 
 /**
- * Lightweight IntersectionObserver reveal wrapper (zero GSAP ScrollTrigger overhead).
+ * GPU-composited IntersectionObserver scroll reveal band with smooth deceleration.
  */
 export const KineticScrollBand: React.FC<KineticScrollBandProps> = ({
   children,
@@ -20,10 +20,10 @@ export const KineticScrollBand: React.FC<KineticScrollBandProps> = ({
 
   const hiddenTransform =
     direction === 'left'
-      ? '-translate-x-4 opacity-0'
+      ? '-translate-x-6 scale-[0.99] opacity-0'
       : direction === 'right'
-        ? 'translate-x-4 opacity-0'
-        : 'translate-y-4 opacity-0';
+        ? 'translate-x-6 scale-[0.99] opacity-0'
+        : 'translate-y-7 scale-[0.99] opacity-0';
 
   return (
     <div
@@ -33,12 +33,15 @@ export const KineticScrollBand: React.FC<KineticScrollBandProps> = ({
           ? undefined
           : {
               transitionProperty: 'opacity, transform',
-              transitionDuration: '420ms',
-              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              transitionDuration: '620ms',
+              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              willChange: visible ? 'auto' : 'transform, opacity',
             }
       }
       className={cn(
-        visible || reducedMotion ? 'translate-x-0 translate-y-0 opacity-100' : hiddenTransform,
+        visible || reducedMotion
+          ? 'translate-x-0 translate-y-0 scale-100 opacity-100'
+          : hiddenTransform,
         className
       )}
     >

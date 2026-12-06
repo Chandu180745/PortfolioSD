@@ -7,9 +7,15 @@
     font-family: var(--font-sans);
     background-color: var(--sd-obsidian);
     color: var(--sd-ivory);
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #173f35;
+    color: #f4f0e6;
   }
 
   @media (min-width: 360px) {
@@ -338,6 +344,37 @@
 :focus-visible {
   outline: 2px solid var(--sd-bronze);
   outline-offset: 3px;
+}
+
+/* Custom Sleek Architectural Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c1713;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #173f35 0%, #a77b4f 100%);
+  border: 1px solid #0c1713;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1d4d41 0%, #d9b68c 100%);
+}
+
+/* Subtle Card Micro-Elevation Utility */
+.sd-surface-hover {
+  transition:
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease,
+    box-shadow 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sd-surface-hover:hover {
+  transform: translateY(-3px);
 }
 
 @media (prefers-reduced-motion: reduce) {

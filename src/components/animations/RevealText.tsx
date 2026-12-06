@@ -27,13 +27,14 @@ export const RevealText: React.FC<RevealTextProps> = ({
           ? undefined
           : {
               transitionProperty: 'opacity, transform',
-              transitionDuration: '420ms',
-              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-              transitionDelay: `${Math.min(delay, 0.25)}s`,
+              transitionDuration: '560ms',
+              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              transitionDelay: `${Math.min(delay, 0.28)}s`,
+              willChange: visible ? 'auto' : 'transform, opacity',
             }
       }
       className={cn(
-        visible || reducedMotion ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+        visible || reducedMotion ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0',
         className
       )}
     >

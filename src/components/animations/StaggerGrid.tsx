@@ -10,29 +10,43 @@ interface StaggerGridProps {
 }
 
 /**
- * Lightweight IntersectionObserver grid reveal container using CSS transitions.
+ * Lightweight IntersectionObserver grid reveal container applying genuine
+ * GPU-composited sequential CSS stagger delays to direct grid children.
  */
-export const StaggerGrid: React.FC<StaggerGridProps> = ({ children, className }) => {
+export const StaggerGrid: React.FC<StaggerGridProps> = ({
+  children,
+  className,
+  stagger = 0.06,
+}) => {
   const { ref, visible, reducedMotion } = useInViewReveal<HTMLDivElement>();
 
   return (
-    <div
-      ref={ref}
-      style={
-        reducedMotion
-          ? undefined
-          : {
-              transitionProperty: 'opacity, transform',
-              transitionDuration: '400ms',
-              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    <div ref={ref} className={className}>
+      {React.Children.map(children, (child, idx) => {
+        if (!React.isValidElement(child)) return child;
+
+        const delaySeconds = Math.min(idx * stagger, 0.42);
+        return (
+          <div
+            style={
+              reducedMotion
+                ? undefined
+                : {
+                    transitionProperty: 'opacity, transform',
+                    transitionDuration: '520ms',
+                    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    transitionDelay: `${delaySeconds}s`,
+                  }
             }
-      }
-      className={cn(
-        visible || reducedMotion ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
-        className
-      )}
-    >
-      {children}
+            className={cn(
+              'h-full',
+              visible || reducedMotion ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+            )}
+          >
+            {child}
+          </div>
+        );
+      })}
     </div>
   );
 };
