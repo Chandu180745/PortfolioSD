@@ -15,8 +15,8 @@ import {
   Wrench,
 } from 'lucide-react';
 import { SectionHeader } from '@/components/sections/SectionHeader';
-import { RevealText } from '@/components/animations/RevealText';
 import { ArchitecturalFrameImage } from '@/components/animations/ArchitecturalFrameImage';
+import { ArchitecturalTicker } from '@/components/animations/ArchitecturalTicker';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
 import { ApprovalThresholdDemo } from '@/components/process/ApprovalThresholdDemo';
@@ -80,6 +80,33 @@ const PRINCIPLE_GROUPS = [
   { id: 'records', label: 'Cost & Records' },
 ] as const;
 
+const ABOUT_LENSES = [
+  {
+    id: 'identity',
+    code: '01',
+    label: 'Identity',
+    title: 'Sole Proprietorship · Hyderabad',
+    body: BRAND_DATA.about.positioningSummary,
+    highlight: 'Single point of accountability from onboarding through monthly reporting.',
+  },
+  {
+    id: 'management',
+    code: '02',
+    label: 'Primary Practice',
+    title: 'Supervised Property Management',
+    body: 'End-to-end residential, commercial, and industrial oversight covering inspections, tenant administration, maintenance approvals, and NRI remote coordination.',
+    highlight: 'Owner retains 100% authority over deposits and major expenditure.',
+  },
+  {
+    id: 'consultancy',
+    code: '03',
+    label: 'Advisory Scope',
+    title: 'Real Estate Consultancy',
+    body: 'Requirement-based property shortlisting, site visits, buying/selling coordination, and transparent market evaluation across 20 Hyderabad localities.',
+    highlight: 'Practical asset guidance without exaggerated return claims.',
+  },
+] as const;
+
 export const AboutPage: React.FC = () => {
   useDocumentMeta({
     title: 'About & Our Approach | SD Consulting — Hyderabad',
@@ -90,6 +117,7 @@ export const AboutPage: React.FC = () => {
 
   const reducedMotion = useReducedMotion();
   const [selectedPillar, setSelectedPillar] = useState<string>(BRAND_DATA.about.pillars[0]);
+  const [activeLensIdx, setActiveLensIdx] = useState<number>(0);
   const [activeDiffIdx, setActiveDiffIdx] = useState<number>(0);
   const [activeMethodIdx, setActiveMethodIdx] = useState<number>(0);
   const [principleFilter, setPrincipleFilter] = useState<'all' | 'authority' | 'records'>('all');
@@ -98,6 +126,7 @@ export const AboutPage: React.FC = () => {
   const [finStepIdx, setFinStepIdx] = useState<number>(0);
   const [autoCycleDeck, setAutoCycleDeck] = useState<boolean>(true);
 
+  const activeLens = ABOUT_LENSES[activeLensIdx] ?? ABOUT_LENSES[0];
   const activeDiff = BRAND_DATA.differentiators[activeDiffIdx] ?? BRAND_DATA.differentiators[0];
   const activeMethodStep = APPROACH_DATA.methodologyFlow[activeMethodIdx] ?? APPROACH_DATA.methodologyFlow[0];
   const activeMethodMeta = METHODOLOGY_PROTOCOLS[activeMethodIdx] ?? METHODOLOGY_PROTOCOLS[0];
@@ -140,89 +169,179 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
-      {/* BESPOKE OPENING 01: Full-Width Architectural Broadsheet & Panoramic Ribbon */}
-      <section className="relative overflow-hidden border-b border-[#173F35]/20 bg-[#FFFFFF] pt-28 pb-0 sm:pt-36">
+      {/* BESPOKE ARCHITECTURAL OPENING: Dark Obsidian & Emerald Stewardship Dossier */}
+      <section className="relative overflow-hidden border-b border-[#A77B4F]/25 bg-[#0B1410] pt-30 pb-16 text-[#F4F0E6] sm:pt-36 sm:pb-22">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(23, 63, 53, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(23, 63, 53, 0.045) 1px, transparent 1px)',
-            backgroundSize: '84px 84px',
+            background:
+              'radial-gradient(circle at 18% 22%, rgba(23, 63, 53, 0.55) 0%, transparent 48%), radial-gradient(circle at 86% 78%, rgba(167, 123, 79, 0.16) 0%, transparent 44%)',
           }}
         />
+        <div className="architectural-grid-lines pointer-events-none absolute inset-0 opacity-25" />
+
         <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/20 pb-3 font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
+          {/* Crisp Cleared Breadcrumb & Practice Datum Bar */}
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-3.5 font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
             <div className="flex items-center gap-2">
-              <Link to="/" className="hover:text-[#0E2821]">
+              <Link to="/" className="transition-colors hover:text-[#FFFFFF]">
                 Home
               </Link>
-              <span>/</span>
-              <span className="font-semibold text-[#0E2821]">About &amp; Approach</span>
+              <span className="text-[#A77B4F]">/</span>
+              <span className="font-semibold text-[#FFFFFF]">About &amp; Approach</span>
             </div>
-            <span>HYDERABAD · SOLE PROPRIETORSHIP · ACTIVE PRACTICE</span>
+            <span className="text-[#E8CFA9]">HYDERABAD · SOLE PROPRIETORSHIP · ACTIVE PRACTICE</span>
           </div>
 
-          <div className="grid grid-cols-1 items-end gap-8 pb-10 lg:grid-cols-12">
-            <div className="lg:col-span-9">
-              <RevealText
-                as="h1"
-                className="text-hero-fluid font-display font-medium tracking-tight text-[#0E2821]"
-              >
-                {BRAND_DATA.about.headline}
-              </RevealText>
-            </div>
-            <div className="space-y-3 border-l-2 border-[#173F35] pl-5 lg:col-span-3">
-              <BrandLogo variant="wordmark" tone="dark" size="sm" />
-              <p className="text-sm leading-relaxed text-[#173F35]">
-                Owner-first operational visibility, documented approvals &amp; disciplined
-                stewardship.
-              </p>
-            </div>
-          </div>
-        </div>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Editorial Statement & Interactive Practice Lens */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-3 border border-[#A77B4F]/40 bg-[#101E18] px-3.5 py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#A77B4F]" />
+                <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#E8CFA9] uppercase">
+                  About SD Consulting
+                </span>
+              </div>
 
-        {/* Full-Bleed Panoramic Architectural Aperture */}
-        <div className="relative border-t border-[#173F35]/20 bg-[#0E2821]">
-          <div className="relative mx-auto max-w-[100rem]">
-            <div className="relative aspect-[16/9] max-h-[430px] w-full overflow-hidden sm:aspect-[21/7]">
-              <motion.img
-                initial={{ scale: 1.06, opacity: 0.75 }}
-                animate={{ scale: 1, opacity: 0.92 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                src={ARCHITECTURAL_IMAGES.interiorLiving.src}
-                alt={ARCHITECTURAL_IMAGES.interiorLiving.alt}
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821] via-[#0E2821]/45 to-transparent" />
+              <h1 className="text-hero-fluid mt-6 font-display font-medium tracking-tight text-[#F4F0E6]">
+                <span className="block">STRUCTURED STEWARDSHIP</span>
+                <span className="block text-[#A77B4F]">FOR MODERN OWNERSHIP.</span>
+              </h1>
+
+              {/* Interactive 3-Lens Identity Switcher */}
+              <div className="mt-8 border border-[#FFFFFF]/15 bg-[#101C17]">
+                <div className="grid grid-cols-3 border-b border-[#FFFFFF]/15">
+                  {ABOUT_LENSES.map((lens, idx) => {
+                    const active = idx === activeLensIdx;
+                    return (
+                      <button
+                        key={lens.id}
+                        type="button"
+                        onClick={() => setActiveLensIdx(idx)}
+                        className={cn(
+                          'flex items-center justify-between gap-2 border-r border-[#FFFFFF]/12 px-3 py-3 text-left transition-colors last:border-r-0 sm:px-4',
+                          active
+                            ? 'bg-[#173F35] text-[#FFFFFF]'
+                            : 'bg-[#0C1712] text-[#C2D6CD] hover:bg-[#13261E] hover:text-[#FFFFFF]'
+                        )}
+                      >
+                        <span className="font-mono-tech text-[10px] tracking-[0.14em] uppercase">
+                          <span className="mr-1.5 text-[#E8CFA9]">{lens.code}</span>
+                          <span className="hidden sm:inline">{lens.label}</span>
+                        </span>
+                        {active && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A77B4F]" />}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeLens.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                    className="p-5 sm:p-6"
+                  >
+                    <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
+                      {activeLens.title}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#EBF2EE] sm:text-base">
+                      {activeLens.body}
+                    </p>
+                    <p className="mt-3 border-l-2 border-[#A77B4F] pl-3 font-mono-tech text-[11px] text-[#C2D6CD]">
+                      {activeLens.highlight}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3.5">
+                <ActionButton
+                  label="Explore Our Approach"
+                  to="#approach"
+                  variant="primary"
+                  trackingLocation="hero-about"
+                />
+                <ActionButton
+                  label="Governance Charter"
+                  to="#disclosures"
+                  variant="secondary"
+                  trackingLocation="hero-about"
+                />
+              </div>
             </div>
 
-            <div className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 pb-10 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 items-center gap-6 border border-[#FFFFFF]/25 bg-[#173F35] p-6 text-[#FFFFFF] sm:p-8 lg:relative lg:z-10 lg:-mt-16 lg:grid-cols-12">
-                <p className="text-base leading-relaxed text-[#EBF2EE] lg:col-span-7">
-                  {BRAND_DATA.about.positioningSummary}
-                </p>
-                <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-                  <ActionButton
-                    label="Explore Our Approach"
-                    to="#approach"
-                    variant="white"
-                    trackingLocation="hero-about"
+            {/* Right Layered Architectural Aperture & Practice Crest Medallion */}
+            <div className="relative lg:col-span-5">
+              <div className="relative border border-[#A77B4F]/35 bg-[#101C17] p-3 shadow-[0_28px_70px_rgba(0,0,0,0.5)]">
+                <div className="relative aspect-[4/4] overflow-hidden bg-[#0E2821] sm:aspect-[5/4] lg:aspect-[4/4]">
+                  <motion.img
+                    initial={reducedMotion ? false : { scale: 1.06, opacity: 0.8 }}
+                    animate={{ scale: 1, opacity: 0.92 }}
+                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                    src={ARCHITECTURAL_IMAGES.interiorLiving.src}
+                    alt={ARCHITECTURAL_IMAGES.interiorLiving.alt}
+                    decoding="async"
+                    className="h-full w-full object-cover"
                   />
-                  <ActionButton
-                    label="Governance Charter"
-                    to="#disclosures"
-                    variant="secondary"
-                    className="border-[#FFFFFF]/40 text-[#FFFFFF] hover:border-[#FFFFFF]"
-                    trackingLocation="hero-about"
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1410] via-[#0B1410]/25 to-transparent" />
+
+                  {/* Corner Registration Ticks */}
+                  <span className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t border-l border-[#A77B4F]" />
+                  <span className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t border-r border-[#A77B4F]" />
+                  <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#A77B4F]" />
+                  <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#A77B4F]" />
+
+                  {/* Top Coordinate Tag */}
+                  <div className="absolute top-5 right-5 left-5 flex items-center justify-between font-mono-tech text-[9px] tracking-[0.2em] text-[#E8CFA9] uppercase">
+                    <span>17.3850&deg; N · 78.4867&deg; E</span>
+                    <span>HYDERABAD</span>
+                  </div>
+
+                  {/* Docked Official Logo & Credential Medallion */}
+                  <div className="absolute right-4 bottom-4 left-4 border border-[#A77B4F]/45 bg-[#0B1410]/94 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <BrandLogo variant="wordmark" tone="light" size="sm" />
+                      <span className="border border-[#A77B4F]/50 bg-[#173F35]/60 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.18em] text-[#E8CFA9] uppercase">
+                        Owner Authority First
+                      </span>
+                    </div>
+                    <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[#FFFFFF]/12 pt-3 font-mono-tech text-[9px] uppercase">
+                      <div>
+                        <span className="block text-[#C2D6CD]">Divisions</span>
+                        <span className="mt-0.5 block font-semibold text-[#FFFFFF]">02 Active</span>
+                      </div>
+                      <div>
+                        <span className="block text-[#C2D6CD]">Corridors</span>
+                        <span className="mt-0.5 block font-semibold text-[#FFFFFF]">20 Localities</span>
+                      </div>
+                      <div>
+                        <span className="block text-[#C2D6CD]">Vendor Flow</span>
+                        <span className="mt-0.5 block font-semibold text-[#E8CFA9]">Staff-Led</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <ArchitecturalTicker
+        theme="dark"
+        items={[
+          'OWNER AUTHORITY PRESERVED',
+          'SUPERVISED MANAGEMENT',
+          'MANUAL VENDOR SELECTION',
+          'RECONCILED STATEMENTS',
+          'HYDERABAD ACTIVE PRACTICE',
+          'TRANSPARENT DOCUMENTATION',
+        ]}
+      />
 
       {/* 1. Sticky Manifesto Split + Dynamic Pillar Aperture */}
       <section className="relative border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
