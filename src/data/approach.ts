@@ -163,15 +163,4 @@ export const VISITOR_JOURNEYS: VisitorJourney[] = [
     ],
     enquiryPreset: 'consultancy',
   },
-  {
-    id: 'vendors',
-    audience: 'Vendors',
-    prompt: 'I provide property-related services.',
-    description: 'Register your trade or maintenance service profile for consideration in active Hyderabad work orders.',
-    destinations: [
-      { label: 'Vendor Registration Enquiry', to: '/contact?tab=vendor' },
-      { label: 'Vendor Coordination Model', to: '/property-management#vendor-coordination' },
-    ],
-    enquiryPreset: 'vendor',
-  },
 ];

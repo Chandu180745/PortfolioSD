@@ -252,8 +252,8 @@ export const PROPERTY_MANAGEMENT_SERVICES: ServiceCategoryItem[] = [
     ],
     relatedCategories: ['Residential', 'Commercial', 'Industrial'],
     imageKey: 'industrialWarehouse',
-    ctaLabel: 'Vendor Registration Enquiry',
-    ctaTo: '/contact?tab=vendor',
+    ctaLabel: 'Discuss Vendor & Upkeep Scope',
+    ctaTo: '/contact?tab=property-management',
   },
   {
     id: 'vacant-property-supervision',

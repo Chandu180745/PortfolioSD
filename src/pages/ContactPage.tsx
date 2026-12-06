@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import {
+  ArrowRight,
+  Building2,
   Check,
   Compass,
   Copy,
   FileText,
   Mail,
   MapPin,
+  MessageSquare,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -21,112 +24,133 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { cn } from '@/lib/utils';
 import type { ArchitecturalImageKey, EnquiryTab } from '@/types';
 
-const VALID_TABS: EnquiryTab[] = ['general', 'property-management', 'consultancy', 'vendor'];
+const VALID_TABS: EnquiryTab[] = ['general', 'property-management', 'consultancy'];
 
-const MODE_SPOTLIGHT: Record<
-  EnquiryTab,
+const DESK_PORTALS: {
+  id: EnquiryTab;
+  code: string;
+  title: string;
+  tag: string;
+  summary: string;
+  imageKey: ArchitecturalImageKey;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
   {
-    code: string;
-    label: string;
-    tagline: string;
-    imageKey: ArchitecturalImageKey;
-    focusNote: string;
-  }
-> = {
-  general: {
-    code: 'PATH // 01',
-    label: 'General Advisory',
-    tagline: 'Open Consultation & Scope Mapping',
+    id: 'general',
+    code: '01',
+    title: 'General Enquiry Desk',
+    tag: 'Open Consultation · NRI Scheduling',
+    summary: 'Broad property questions, time-zone sync, or combined management & advisory needs.',
     imageKey: 'heroVilla',
-    focusNote:
-      'Share your broad objectives in Hyderabad and we will route your brief to the right stewardship or advisory desk.',
+    icon: MessageSquare,
   },
-  'property-management': {
-    code: 'PATH // 02',
-    label: 'Property Management',
-    tagline: 'Stewardship, Leasing & NRI Oversight',
+  {
+    id: 'property-management',
+    code: '02',
+    title: 'Property Management Studio',
+    tag: '4 Sectors · Stewardship & Leasing',
+    summary: 'Sector-specific onboarding across Residential, Commercial, Industrial & Land assets.',
     imageKey: 'residentialApartments',
-    focusNote:
-      'Built for local landlords and overseas NRI owners seeking documented inspections, tenant coordination, and monthly reporting.',
+    icon: ShieldCheck,
   },
-  consultancy: {
-    code: 'PATH // 03',
-    label: 'Real Estate Consultancy',
-    tagline: 'Acquisition, Disposition & Leasing',
+  {
+    id: 'consultancy',
+    code: '03',
+    title: 'Real Estate Consultancy Desk',
+    tag: '5 Intents · Search, Sale & Evaluation',
+    summary: 'Dynamic brief for buying, selling, leasing, or qualitative portfolio comparison.',
     imageKey: 'commercialTower',
-    focusNote:
-      'Structured shortlisting, site visits, and balanced asset comparison across Hyderabad’s key growth corridors.',
+    icon: Building2,
   },
-  vendor: {
-    code: 'PATH // 04',
-    label: 'Vendor Network',
-    tagline: 'Maintenance & Specialist Trades',
-    imageKey: 'industrialWarehouse',
-    focusNote:
-      'Register your technical, civil, electrical, or property upkeep capabilities for supervised site assignments.',
-  },
+];
+
+const SECTOR_IMAGES: Record<EnquiryLivePreview['sector'], ArchitecturalImageKey> = {
+  residential: 'residentialApartments',
+  commercial: 'commercialTower',
+  industrial: 'industrialWarehouse',
+  land: 'landPlots',
 };
 
-const NEXT_STEPS = [
+const DISPATCH_STAGES = [
   {
     code: '01',
-    title: 'Brief Reviewed',
-    detail: 'Your submitted details and property context are logged for direct evaluation.',
+    title: 'Structured Intake Logged',
+    detail: 'Your desk selection, asset sector, and locality context arrive cleanly indexed.',
   },
   {
     code: '02',
-    title: 'Scope Alignment',
-    detail: 'We confirm locality coverage and clarify management or consultancy scope.',
+    title: 'Practice & Locality Check',
+    detail: 'SD Consulting verifies corridor coverage, occupancy status, or shortlist feasibility.',
   },
   {
     code: '03',
-    title: 'Structured Follow-Up',
-    detail: 'Receive next steps, inspection scheduling, or shortlist discussion via email or call.',
+    title: 'Direct Follow-Up',
+    detail: 'Written initial response, site inspection schedule, or call window aligned to you.',
+  },
+] as const;
+
+const COMMITMENT_CARDS = [
+  {
+    code: '01',
+    title: 'Direct Principal Review',
+    body: 'Enquiries are evaluated directly by SD Consulting—never routed to third-party aggregator panels or external broker pools.',
+  },
+  {
+    code: '02',
+    title: 'Clear Practice Boundaries',
+    body: 'Inspection observations, shortlisting, and stewardship are kept strictly distinct from legal title opinions or financial return promises.',
+  },
+  {
+    code: '03',
+    title: 'Built For Local & NRI Owners',
+    body: 'Whether walking in locally across Hyderabad or coordinating across US, UK, Gulf, or APAC time zones, every step stays documented.',
   },
 ] as const;
 
 export const ContactPage: React.FC = () => {
   useDocumentMeta({
-    title: 'Compose Your Enquiry Brief | SD Consulting Hyderabad',
+    title: 'Specialised Intake Desks | Contact SD Consulting Hyderabad',
     description:
-      'Compose a structured property management or real estate consultancy enquiry brief with SD Consulting in Hyderabad.',
+      'Choose General Enquiry, Property Management Studio, or Real Estate Consultancy Desk with sector-tuned dynamic forms for Hyderabad properties.',
     canonicalPath: '/contact',
   });
 
   const [searchParams] = useSearchParams();
-  const tabParam = searchParams.get('tab') as EnquiryTab | null;
+  const rawTab = searchParams.get('tab') as EnquiryTab | null;
+  const initialTab: EnquiryTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : 'general';
   const categoryParam = searchParams.get('category') || '';
   const localityParam = searchParams.get('locality') || '';
   const servicesParam = searchParams.get('services') || '';
   const packageParam = searchParams.get('package') || '';
 
-  const [selectedTab, setSelectedTab] = useState<EnquiryTab>(
-    tabParam && VALID_TABS.includes(tabParam) ? tabParam : 'general'
-  );
+  const [activeTab, setActiveTab] = useState<EnquiryTab>(initialTab);
   const [activeStage, setActiveStage] = useState<number>(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
   const [livePreview, setLivePreview] = useState<EnquiryLivePreview>({
-    enquiryMode: selectedTab,
+    enquiryMode: initialTab,
+    sector: 'residential',
     name: '',
     email: '',
     enquiryType: '',
     locality: localityParam,
-    category: categoryParam,
+    subDetail: '',
+    selectedScopes: [],
+    residency: 'Based in Hyderabad',
     readinessScore: 0,
   });
 
-  // GPU-composited ambient spotlight following pointer smoothly
   const pointerX = useMotionValue(50);
-  const pointerY = useMotionValue(25);
-  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24 });
-  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24 });
-  const spotlightBg = useMotionTemplate`radial-gradient(650px circle at ${smoothX}% ${smoothY}%, rgba(167, 123, 79, 0.16), transparent 65%)`;
+  const pointerY = useMotionValue(20);
+  const smoothX = useSpring(pointerX, { stiffness: 110, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 110, damping: 24 });
+  const spotlightBg = useMotionTemplate`radial-gradient(720px circle at ${smoothX}% ${smoothY}%, rgba(167, 123, 79, 0.16), transparent 65%)`;
 
   useEffect(() => {
-    if (tabParam && VALID_TABS.includes(tabParam)) {
-      setSelectedTab(tabParam);
+    if (rawTab && VALID_TABS.includes(rawTab)) {
+      setActiveTab(rawTab);
     }
-  }, [tabParam]);
+  }, [rawTab]);
 
   const handlePreviewChange = useCallback((preview: EnquiryLivePreview) => {
     setLivePreview(preview);
@@ -150,15 +174,17 @@ export const ContactPage: React.FC = () => {
     }
   };
 
-  const activeMode = MODE_SPOTLIGHT[livePreview.enquiryMode] ?? MODE_SPOTLIGHT.general;
-  const activePhoto = ARCHITECTURAL_IMAGES[activeMode.imageKey];
+  const activeDesk = DESK_PORTALS.find((d) => d.id === activeTab) ?? DESK_PORTALS[0];
+  const plateImageKey: ArchitecturalImageKey =
+    activeTab === 'general' ? activeDesk.imageKey : SECTOR_IMAGES[livePreview.sector];
+  const activePhoto = ARCHITECTURAL_IMAGES[plateImageKey];
 
   return (
     <div
       onMouseMove={handlePointerMove}
       className="relative min-h-screen overflow-hidden bg-[#081612] text-[#FFFFFF]"
     >
-      {/* Dynamic Interactive Spotlight & Architectural Blueprint Grid */}
+      {/* Interactive Atmospheric Spotlight & Elevation Grid */}
       <motion.div
         aria-hidden="true"
         style={{ background: spotlightBg }}
@@ -166,7 +192,7 @@ export const ContactPage: React.FC = () => {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-45"
+        className="pointer-events-none absolute inset-0 z-0 opacity-40"
         style={{
           backgroundImage:
             'linear-gradient(to right, rgba(244, 240, 230, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(244, 240, 230, 0.04) 1px, transparent 1px)',
@@ -174,321 +200,359 @@ export const ContactPage: React.FC = () => {
         }}
       />
 
-      {/* Slow Floating Ambient Botanical Glow */}
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.35, 0.52, 0.35],
-        }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -top-32 right-[8%] z-0 h-[32rem] w-[32rem] rounded-full bg-[#173F35]/50 blur-[120px]"
-      />
-
-      {/* Self-Drawing Architectural Elevation SVG Overlay */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-20 z-0 h-[28rem] w-full opacity-25"
-        viewBox="0 0 1440 420"
+        className="pointer-events-none absolute inset-x-0 top-16 z-0 h-[24rem] w-full opacity-25"
+        viewBox="0 0 1440 380"
         fill="none"
         preserveAspectRatio="none"
       >
         <motion.path
-          d="M 0 320 L 280 320 L 340 240 L 820 240 L 880 140 L 1440 140"
+          d="M 0 300 L 300 300 L 360 220 L 900 220 L 970 120 L 1440 120"
           stroke="#A77B4F"
           strokeWidth="1"
           strokeDasharray="1700"
           initial={{ strokeDashoffset: 1700, opacity: 0 }}
           animate={{ strokeDashoffset: 0, opacity: 1 }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <motion.path
-          d="M 0 380 L 520 380 L 590 290 L 1160 290 L 1220 200 L 1440 200"
-          stroke="#C2D6CD"
-          strokeWidth="0.75"
-          strokeDasharray="1700"
-          initial={{ strokeDashoffset: 1700, opacity: 0 }}
-          animate={{ strokeDashoffset: 0, opacity: 0.7 }}
-          transition={{ duration: 2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
 
-      {/* Main Studio Container */}
+      {/* Main Command Workspace */}
       <section
         id="enquiry-form"
-        className="relative z-10 mx-auto max-w-[96rem] px-4 pt-28 pb-20 sm:px-6 sm:pt-34 sm:pb-24 lg:px-8"
+        className="relative z-10 mx-auto max-w-[96rem] px-4 pt-28 pb-16 sm:px-6 sm:pt-34 sm:pb-20 lg:px-8"
       >
-        {/* Choreographed Editorial Header */}
-        <div className="mb-10 border-b border-[#FFFFFF]/15 pb-8">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="text-page-hero-fluid font-display font-medium tracking-tight text-[#FFFFFF]"
-              >
-                COMPOSE YOUR{' '}
-                <span className="relative inline-block text-[#D9B68C]">
-                  ENQUIRY BRIEF.
-                  <motion.span
-                    aria-hidden="true"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    style={{ transformOrigin: 'left center' }}
-                    className="absolute right-0 -bottom-1 left-0 h-[2px] bg-gradient-to-r from-[#A77B4F] via-[#E8CFA9] to-transparent"
-                  />
-                </span>
-              </motion.h1>
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm leading-relaxed text-[#D8E7E0] sm:text-base lg:col-span-4"
-            >
-              Only your name, email, topic, and a short note are required. Expand optional
-              parameters whenever you wish to share more property context.
-            </motion.p>
+        {/* Clean Breadcrumb Bar */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3 font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#C2D6CD] uppercase">
+          <div className="flex items-center gap-2">
+            <Link to="/" className="transition-colors hover:text-[#FFFFFF]">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="font-semibold text-[#FFFFFF]">Contact &amp; Specialised Desks</span>
           </div>
+          <span>HYDERABAD · TELANGANA</span>
         </div>
 
-        {/* Interactive Dual-Canvas Workbench */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* LEFT 5 COLUMNS: Morphing Architectural Dossier & Live Telemetry */}
-          <motion.aside
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-6 lg:sticky lg:top-24 lg:col-span-5"
-          >
-            {/* Morphing Mode Plate + Live Telemetry Dossier */}
-            <div className="relative overflow-hidden border border-[#A77B4F]/40 bg-[#0C211B]/95 backdrop-blur-md">
-              {/* Dynamic Architectural Photo Header synced to active Enquiry Path */}
-              <div className="relative aspect-[16/8] overflow-hidden bg-[#071410]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activePhoto.src}
-                    initial={{ clipPath: 'inset(0 0 100% 0)', scale: 1.08, opacity: 0.4 }}
-                    animate={{ clipPath: 'inset(0 0 0% 0)', scale: 1, opacity: 1 }}
-                    exit={{ opacity: 0.35 }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0"
-                  >
-                    <img
-                      src={activePhoto.src}
-                      alt={activePhoto.alt}
-                      className="h-full w-full object-cover opacity-80"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0C211B] via-[#0C211B]/45 to-transparent" />
+        {/* Asymmetric Editorial Opening Header (No Small Eyebrow Above Main H1) */}
+        <div className="grid grid-cols-1 items-end gap-6 pb-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="text-page-hero-fluid font-display font-medium tracking-tight text-[#FFFFFF]"
+            >
+              DIRECT DISPATCH.{' '}
+              <span className="relative inline-block text-[#D9B68C]">
+                THREE SPECIALISED DESKS.
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ transformOrigin: 'left center' }}
+                  className="absolute right-0 -bottom-1 left-0 h-[2px] bg-gradient-to-r from-[#A77B4F] via-[#E8CFA9] to-transparent"
+                />
+              </span>
+            </motion.h1>
+          </div>
 
-                <div className="absolute top-3.5 right-4 left-4 flex items-center justify-between">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={activeMode.code}
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.25 }}
-                      className="border border-[#A77B4F]/50 bg-[#081612]/85 px-2.5 py-1 font-mono-tech text-[0.6875rem] tracking-[0.16em] text-[#E8CFA9] uppercase backdrop-blur-sm"
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="text-sm leading-relaxed text-[#D8E7E0] sm:text-base lg:col-span-4"
+          >
+            Select the dedicated intake desk below. Each path opens a tailored, dynamic brief tuned
+            to your exact sector and objective in Hyderabad.
+          </motion.p>
+        </div>
+
+        {/* Architectural 3-Desk Interactive Selector Dock */}
+        <div
+          role="tablist"
+          aria-label="Specialised Enquiry Desks"
+          className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-3"
+        >
+          {DESK_PORTALS.map((desk) => {
+            const Icon = desk.icon;
+            const selected = activeTab === desk.id;
+            return (
+              <button
+                key={desk.id}
+                role="tab"
+                aria-selected={selected}
+                type="button"
+                onClick={() => setActiveTab(desk.id)}
+                className={cn(
+                  'group relative flex flex-col justify-between border p-5 text-left transition-all duration-200 sm:p-6',
+                  selected
+                    ? 'border-[#D9B68C] bg-[#FFFFFF] text-[#0E2821] shadow-[0_22px_54px_-18px_rgba(217,182,140,0.35)]'
+                    : 'border-[#FFFFFF]/15 bg-[#0D231C]/90 text-[#FFFFFF] hover:border-[#A77B4F]/70 hover:bg-[#112C24]'
+                )}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        'font-mono-tech text-[10px] font-semibold tracking-[0.2em] uppercase',
+                        selected ? 'text-[#A77B4F]' : 'text-[#D9B68C]'
+                      )}
                     >
-                      {activeMode.code}
-                    </motion.span>
-                  </AnimatePresence>
+                      DESK {desk.code}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <Icon
+                        className={cn(
+                          'h-4 w-4 transition-transform group-hover:scale-110',
+                          selected ? 'text-[#173F35]' : 'text-[#C2D6CD]'
+                        )}
+                      />
+                      <ArrowRight
+                        className={cn(
+                          'h-3.5 w-3.5 transition-transform',
+                          selected
+                            ? 'translate-x-0.5 text-[#0E2821]'
+                            : 'text-[#FFFFFF]/40 group-hover:translate-x-0.5'
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  <h2 className="mt-3 font-display text-2xl font-medium sm:text-3xl">
+                    {desk.title}
+                  </h2>
+                  <p
+                    className={cn(
+                      'mt-1.5 text-xs leading-relaxed',
+                      selected ? 'text-[#173F35]' : 'text-[#D8E7E0]/85'
+                    )}
+                  >
+                    {desk.summary}
+                  </p>
+                </div>
+
+                <div
+                  className={cn(
+                    'mt-4 border-t pt-3 font-mono-tech text-[9px] font-semibold tracking-[0.16em] uppercase',
+                    selected
+                      ? 'border-[#173F35]/15 text-[#265E50]'
+                      : 'border-[#FFFFFF]/12 text-[#C2D6CD]'
+                  )}
+                >
+                  {desk.tag}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Balanced 12-Col Form Canvas + Synchronized Right Telemetry Dossier */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* LEFT 8 COLS: Pure Ivory Dynamic Multi-Form Canvas */}
+          <div className="relative lg:col-span-8">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1.5 -left-1.5 z-20 h-4 w-4 border-t-2 border-l-2 border-[#D9B68C]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1.5 -right-1.5 z-20 h-4 w-4 border-t-2 border-r-2 border-[#D9B68C]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 h-4 w-4 border-b-2 border-l-2 border-[#D9B68C]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-1.5 -bottom-1.5 z-20 h-4 w-4 border-r-2 border-b-2 border-[#D9B68C]"
+            />
+
+            <div className="border border-[#A77B4F]/40 bg-[#FFFFFF] shadow-[0_32px_90px_rgba(3,10,8,0.55)]">
+              <EnquiryFormSuite
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                initialCategory={categoryParam}
+                initialLocality={localityParam}
+                initialServices={servicesParam}
+                initialPackage={packageParam}
+                onPreviewChange={handlePreviewChange}
+              />
+            </div>
+          </div>
+
+          {/* RIGHT 4 COLS: Sticky Synchronized Live Telemetry & Direct Dispatch Rail */}
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
+            {/* Morphing Sector Plate + Live Telemetry Readout */}
+            <div className="overflow-hidden border border-[#A77B4F]/35 bg-[#0D231C]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#071410]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activePhoto.src}
+                    src={activePhoto.src}
+                    alt={activePhoto.alt}
+                    initial={{ opacity: 0.35, scale: 1.06 }}
+                    animate={{ opacity: 0.85, scale: 1 }}
+                    exit={{ opacity: 0.35 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full w-full object-cover"
+                  />
+                </AnimatePresence>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D231C] via-[#0D231C]/45 to-transparent" />
+
+                <div className="absolute top-3 right-4 left-4 flex items-center justify-between">
+                  <span className="border border-[#A77B4F]/60 bg-[#081612]/90 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.18em] text-[#E8CFA9] uppercase">
+                    {activeTab === 'general'
+                      ? 'GENERAL DESK'
+                      : `${livePreview.sector.toUpperCase()} SECTOR`}
+                  </span>
                   <Compass className="h-4 w-4 text-[#D9B68C]" />
                 </div>
 
-                <div className="absolute right-5 bottom-4 left-5">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeMode.label}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <p className="font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#C2D6CD] uppercase">
-                        {activeMode.tagline}
-                      </p>
-                      <h2 className="mt-1 font-display text-2xl font-medium text-[#FFFFFF] sm:text-3xl">
-                        {activeMode.label}
-                      </h2>
-                    </motion.div>
-                  </AnimatePresence>
+                <div className="absolute right-4 bottom-3 left-4">
+                  <h3 className="font-display text-2xl font-medium text-[#FFFFFF]">
+                    {activeDesk.title}
+                  </h3>
                 </div>
               </div>
 
-              {/* Dossier Body */}
-              <div className="p-6 sm:p-7">
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={activeMode.focusNote}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="border-l-2 border-[#A77B4F] pl-3.5 text-xs leading-relaxed text-[#D8E7E0] sm:text-sm"
-                  >
-                    {activeMode.focusNote}
-                  </motion.p>
-                </AnimatePresence>
-
-                {/* Live Readiness Dial & Specification Sheet */}
-                <div className="mt-6 border border-[#FFFFFF]/12 bg-[#081612]/80 p-5">
-                  <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-3.5">
-                    <div className="flex items-center gap-2 font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#D9B68C] uppercase">
-                      <FileText className="h-4 w-4" />
-                      <span>Live Brief Dossier</span>
-                    </div>
-
-                    <div className="flex items-center gap-2.5">
-                      <svg className="h-9 w-9 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                        <circle
-                          cx="18"
-                          cy="18"
-                          r="14"
-                          fill="none"
-                          stroke="rgba(255,255,255,0.14)"
-                          strokeWidth="3"
-                        />
-                        <motion.circle
-                          cx="18"
-                          cy="18"
-                          r="14"
-                          fill="none"
-                          stroke="#A77B4F"
-                          strokeWidth="3"
-                          strokeDasharray="88"
-                          initial={false}
-                          animate={{
-                            strokeDashoffset: 88 - (livePreview.readinessScore / 4) * 88,
-                          }}
-                          transition={{ type: 'spring', stiffness: 160, damping: 24 }}
-                        />
-                      </svg>
-                      <span className="bg-[#173F35] px-2.5 py-1 font-mono-tech text-[0.6875rem] font-semibold text-[#FFFFFF]">
-                        {livePreview.readinessScore}/4 READY
-                      </span>
-                    </div>
+              {/* Live Brief Readiness Gauge */}
+              <div className="p-5 sm:p-6">
+                <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-3.5">
+                  <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-[#D9B68C] uppercase">
+                    <FileText className="h-4 w-4" />
+                    <span>Live Brief Dossier</span>
                   </div>
-
-                  {/* Animated 4-pip milestone bar */}
-                  <div className="mt-3.5 grid grid-cols-4 gap-1.5">
-                    {[0, 1, 2, 3].map((pip) => {
-                      const filled = pip < livePreview.readinessScore;
-                      return (
-                        <motion.div
-                          key={pip}
-                          animate={{
-                            backgroundColor: filled ? '#A77B4F' : 'rgba(255,255,255,0.12)',
-                            scaleY: filled ? 1 : 0.75,
-                          }}
-                          transition={{ duration: 0.3 }}
-                          className="h-1.5 w-full"
-                        />
-                      );
-                    })}
+                  <div className="flex items-center gap-2">
+                    <svg className="h-8 w-8 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle
+                        cx="18"
+                        cy="18"
+                        r="14"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.14)"
+                        strokeWidth="3"
+                      />
+                      <motion.circle
+                        cx="18"
+                        cy="18"
+                        r="14"
+                        fill="none"
+                        stroke="#D9B68C"
+                        strokeWidth="3"
+                        strokeDasharray="88"
+                        initial={false}
+                        animate={{
+                          strokeDashoffset: 88 - (livePreview.readinessScore / 4) * 88,
+                        }}
+                        transition={{ type: 'spring', stiffness: 160, damping: 24 }}
+                      />
+                    </svg>
+                    <span className="bg-[#173F35] px-2 py-1 font-mono-tech text-[10px] font-semibold text-[#FFFFFF]">
+                      {livePreview.readinessScore}/4
+                    </span>
                   </div>
-
-                  <dl className="mt-4 space-y-2.5 text-xs sm:text-sm">
-                    <div className="flex items-baseline justify-between gap-4 border-b border-[#FFFFFF]/10 pb-2">
-                      <dt className="text-[#C2D6CD]">Selected Path</dt>
-                      <dd className="font-mono-tech text-xs font-semibold text-[#E8CFA9] uppercase">
-                        {livePreview.enquiryMode.replace('-', ' ')}
-                      </dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4 border-b border-[#FFFFFF]/10 pb-2">
-                      <dt className="text-[#C2D6CD]">Sender</dt>
-                      <dd className="truncate text-right font-medium text-[#FFFFFF]">
-                        {livePreview.name || 'Awaiting name...'}
-                      </dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4 border-b border-[#FFFFFF]/10 pb-2">
-                      <dt className="text-[#C2D6CD]">Locality</dt>
-                      <dd className="truncate text-right text-[#FFFFFF]">
-                        {livePreview.locality || 'Hyderabad (Optional)'}
-                      </dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="text-[#C2D6CD]">Asset Scope</dt>
-                      <dd className="truncate text-right text-[#FFFFFF]">
-                        {livePreview.category || 'General / Optional'}
-                      </dd>
-                    </div>
-                  </dl>
                 </div>
 
-                {/* Direct Contact Actions */}
-                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#FFFFFF]/12 pt-5 sm:grid-cols-2">
-                  <div className="flex items-start gap-2.5">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D9B68C]" />
-                    <div className="min-w-0">
-                      <a
-                        href={`mailto:${SITE_CONFIG.email}`}
-                        className="block break-all text-xs font-medium text-[#FFFFFF] underline decoration-[#A77B4F]/60 underline-offset-4 hover:text-[#E8CFA9]"
-                      >
-                        {SITE_CONFIG.email}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        className="mt-2 inline-flex items-center gap-1.5 border border-[#173F35] bg-[#173F35] px-2.5 py-1 font-mono-tech text-[0.6875rem] font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35]"
-                      >
-                        <AnimatePresence mode="wait">
-                          {copiedEmail ? (
-                            <motion.span
-                              key="copied"
-                              initial={{ opacity: 0, y: 4 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -4 }}
-                              className="inline-flex items-center gap-1.5"
-                            >
-                              <Check className="h-3 w-3" />
-                              <span>Copied</span>
-                            </motion.span>
-                          ) : (
-                            <motion.span
-                              key="copy"
-                              initial={{ opacity: 0, y: 4 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -4 }}
-                              className="inline-flex items-center gap-1.5"
-                            >
-                              <Copy className="h-3 w-3" />
-                              <span>Copy Email</span>
-                            </motion.span>
-                          )}
-                        </AnimatePresence>
-                      </button>
+                <dl className="mt-4 space-y-2.5 text-xs">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-[#FFFFFF]/10 pb-2">
+                    <dt className="text-[#C2D6CD]">Focus / Sector</dt>
+                    <dd className="truncate text-right font-mono-tech font-semibold text-[#E8CFA9] uppercase">
+                      {livePreview.subDetail || livePreview.sector}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-[#FFFFFF]/10 pb-2">
+                    <dt className="text-[#C2D6CD]">Client / Owner</dt>
+                    <dd className="truncate text-right font-medium text-[#FFFFFF]">
+                      {livePreview.name || 'Awaiting name...'}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-[#FFFFFF]/10 pb-2">
+                    <dt className="text-[#C2D6CD]">Residency / Mode</dt>
+                    <dd className="truncate text-right text-[#FFFFFF]">
+                      {livePreview.residency}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-[#C2D6CD]">Locality Context</dt>
+                    <dd className="truncate text-right text-[#FFFFFF]">
+                      {livePreview.locality || 'Hyderabad (Optional)'}
+                    </dd>
+                  </div>
+                </dl>
+
+                {livePreview.selectedScopes.length > 0 && (
+                  <div className="mt-4 border-t border-[#FFFFFF]/12 pt-3.5">
+                    <span className="block font-mono-tech text-[9px] tracking-[0.16em] text-[#C2D6CD] uppercase">
+                      Active Scope Selections ({livePreview.selectedScopes.length})
+                    </span>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {livePreview.selectedScopes.map((sc) => (
+                        <span
+                          key={sc}
+                          className="border border-[#FFFFFF]/15 bg-[#081612] px-2 py-1 font-mono-tech text-[9px] text-[#E8CFA9]"
+                        >
+                          {sc}
+                        </span>
+                      ))}
                     </div>
                   </div>
+                )}
 
-                  <div className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D9B68C]" />
-                    <div className="text-xs">
-                      <p className="font-medium text-[#FFFFFF]">{SITE_CONFIG.location}</p>
-                      <p className="mt-0.5 text-[#C2D6CD]">{SITE_CONFIG.businessStructure}</p>
+                {/* Direct Contact Action Box */}
+                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#FFFFFF]/12 pt-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D9B68C]" />
+                      <div className="min-w-0">
+                        <a
+                          href={`mailto:${SITE_CONFIG.email}`}
+                          className="block break-all text-xs font-medium text-[#FFFFFF] underline decoration-[#A77B4F]/60 underline-offset-4 hover:text-[#E8CFA9]"
+                        >
+                          {SITE_CONFIG.email}
+                        </a>
+                        <div className="mt-1.5 flex items-center gap-2 text-[11px] text-[#C2D6CD]">
+                          <MapPin className="h-3 w-3 shrink-0 text-[#A77B4F]" />
+                          <span className="truncate">{SITE_CONFIG.location}</span>
+                        </div>
+                      </div>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="shrink-0 inline-flex items-center gap-1 border border-[#FFFFFF]/25 bg-[#173F35] px-2.5 py-1.5 font-mono-tech text-[9px] font-semibold tracking-wider text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#0E2821]"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="h-3 w-3" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Interactive 3-Stage Follow-Up Strip + Platform Button */}
-            <div className="border border-[#FFFFFF]/15 bg-[#0C211B]/90 p-6 backdrop-blur-md">
-              <div className="flex items-center justify-between">
-                <p className="font-mono-tech text-[0.6875rem] font-semibold tracking-[0.2em] text-[#D9B68C] uppercase">
-                  Dispatch Workflow
-                </p>
+            {/* Interactive 3-Stage Dispatch Roadmap + Platform Link */}
+            <div className="border border-[#FFFFFF]/15 bg-[#0D231C]/90 p-5 sm:p-6">
+              <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-3">
+                <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#D9B68C] uppercase">
+                  What Happens After Dispatch
+                </span>
                 <ShieldCheck className="h-4 w-4 text-[#A77B4F]" />
               </div>
 
-              <div className="mt-4 space-y-2">
-                {NEXT_STEPS.map((item, idx) => {
+              <div className="mt-3.5 space-y-2">
+                {DISPATCH_STAGES.map((item, idx) => {
                   const active = activeStage === idx;
                   return (
                     <button
@@ -497,31 +561,24 @@ export const ContactPage: React.FC = () => {
                       onMouseEnter={() => setActiveStage(idx)}
                       onClick={() => setActiveStage(idx)}
                       className={cn(
-                        'relative block w-full overflow-hidden border p-3.5 text-left transition-colors duration-200',
+                        'relative block w-full border p-3 text-left transition-colors',
                         active
-                          ? 'border-[#A77B4F]/65 text-[#FFFFFF]'
-                          : 'border-[#FFFFFF]/10 bg-[#081612]/60 text-[#C2D6CD] hover:border-[#FFFFFF]/25'
+                          ? 'border-[#A77B4F]/70 bg-[#173F35] text-[#FFFFFF]'
+                          : 'border-[#FFFFFF]/10 bg-[#081612]/70 text-[#C2D6CD] hover:border-[#FFFFFF]/25'
                       )}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="contact-dispatch-stage"
-                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 bg-[#173F35]"
-                        />
-                      )}
-                      <div className="relative z-10 flex items-start gap-3">
+                      <div className="flex items-start gap-2.5">
                         <span
                           className={cn(
-                            'font-mono-tech text-xs font-semibold',
+                            'font-mono-tech text-[10px] font-semibold',
                             active ? 'text-[#E8CFA9]' : 'text-[#A77B4F]'
                           )}
                         >
                           {item.code}
                         </span>
                         <div>
-                          <p className="text-sm font-medium text-[#FFFFFF]">{item.title}</p>
-                          <p className="mt-0.5 text-xs leading-relaxed text-[#D8E7E0]">
+                          <p className="text-xs font-semibold text-[#FFFFFF]">{item.title}</p>
+                          <p className="mt-0.5 text-[11px] leading-relaxed text-[#D8E7E0]">
                             {item.detail}
                           </p>
                         </div>
@@ -531,7 +588,7 @@ export const ContactPage: React.FC = () => {
                 })}
               </div>
 
-              <div className="mt-5 border-t border-[#FFFFFF]/12 pt-5">
+              <div className="mt-5 border-t border-[#FFFFFF]/12 pt-4">
                 <ActionButton
                   label="Manage Your Property"
                   externalMainSite
@@ -541,44 +598,30 @@ export const ContactPage: React.FC = () => {
                 />
               </div>
             </div>
-          </motion.aside>
+          </aside>
+        </div>
 
-          {/* RIGHT 7 COLUMNS: Kinetic Editorial Form Studio */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lg:col-span-7"
-          >
-            {/* Architectural Corner Registration Marks */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2 -left-2 z-20 h-5 w-5 border-t-2 border-l-2 border-[#A77B4F]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2 -right-2 z-20 h-5 w-5 border-t-2 border-r-2 border-[#A77B4F]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-2 -left-2 z-20 h-5 w-5 border-b-2 border-l-2 border-[#A77B4F]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -bottom-2 z-20 h-5 w-5 border-r-2 border-b-2 border-[#A77B4F]"
-            />
-
-            <div className="border border-[#A77B4F]/35 bg-[#FFFFFF] shadow-[0_32px_90px_rgba(3,10,8,0.55)]">
-              <EnquiryFormSuite
-                initialTab={selectedTab}
-                initialCategory={categoryParam}
-                initialLocality={localityParam}
-                initialServices={servicesParam}
-                initialPackage={packageParam}
-                onPreviewChange={handlePreviewChange}
-              />
+        {/* Bottom 3-Column Practice Assurance Strip (Zero Dead Space) */}
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
+          {COMMITMENT_CARDS.map((card) => (
+            <div
+              key={card.code}
+              className="flex flex-col justify-between border border-[#FFFFFF]/12 bg-[#0D231C]/80 p-6"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-2.5">
+                  <span className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#D9B68C] uppercase">
+                    Intake Standard {card.code}
+                  </span>
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#A77B4F]" />
+                </div>
+                <h3 className="mt-4 font-display text-2xl font-medium text-[#FFFFFF]">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#D8E7E0]">{card.body}</p>
+              </div>
             </div>
-          </motion.div>
+          ))}
         </div>
       </section>
     </div>
