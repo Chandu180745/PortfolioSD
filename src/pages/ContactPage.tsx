@@ -203,7 +203,7 @@ export const ContactPage: React.FC = () => {
       {/* Main Seamless Command Studio Container */}
       <section
         id="enquiry-form"
-        className="relative z-10 mx-auto max-w-[96rem] px-4 pt-28 pb-24 sm:px-6 sm:pt-34 sm:pb-20 lg:px-8"
+        className="relative z-10 mx-auto max-w-[96rem] px-4 pt-28 pb-16 sm:px-6 sm:pt-34 sm:pb-20 lg:px-8"
       >
         {/* Clean Breadcrumb Bar */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3 font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#C2D6CD] uppercase">
