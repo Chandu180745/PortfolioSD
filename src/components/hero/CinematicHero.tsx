@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { BRAND_DATA } from '@/data/brand';
 import { ActionButton } from '@/components/animations/ActionButton';
-import { BrandLogo } from '@/components/brand/BrandLogo';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type { ArchitecturalImageKey } from '@/types';
 
@@ -80,13 +79,6 @@ export const CinematicHero: React.FC = () => {
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-4xl"
         >
-          <div className="liquid-glass-dark mb-5 inline-flex max-w-full items-center gap-2.5 px-2.5 py-1.5 sm:mb-6 sm:gap-3 sm:px-3">
-            <BrandLogo variant="monogram" tone="light" size="sm" className="scale-90" />
-            <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[#F4F0E6] uppercase sm:text-[10px] sm:tracking-[0.24em]">
-              {BRAND_DATA.heroSubheading}
-            </span>
-          </div>
-
           <h1 className="text-hero-fluid font-display font-medium tracking-tight text-[#F4F0E6]">
             <span className="block">YOUR PROPERTY.</span>
             <span className="block text-[#A77B4F]">OUR RESPONSIBILITY.</span>

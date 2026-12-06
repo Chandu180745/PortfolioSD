@@ -257,10 +257,7 @@ export const HomePage: React.FC = () => {
               </RevealText>
 
               <div className="liquid-glass-dark-elevated mt-8 p-6 transition-colors duration-300 hover:border-[#A77B4F]">
-                <p className="font-mono-tech text-[0.6875rem] tracking-[0.2em] text-[#A77B4F] uppercase">
-                  NRI Dedicated Focus
-                </p>
-                <h3 className="mt-2 font-display text-2xl text-[#F4F0E6]">
+                <h3 className="font-display text-2xl text-[#F4F0E6]">
                   {NRI_PROPERTY_MANAGEMENT.headline}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#B8AD9B]">

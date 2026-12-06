@@ -6,7 +6,6 @@ import type { ThemeEnvironment } from '@/types';
 
 interface SectionHeaderProps {
   index?: string;
-  eyebrow?: string;
   title: string;
   description?: string;
   theme?: ThemeEnvironment | 'botanical';
@@ -16,7 +15,6 @@ interface SectionHeaderProps {
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   index,
-  eyebrow,
   title,
   description,
   theme = 'dark',
@@ -37,32 +35,16 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         )}
       >
         <div className={cn(align === 'split' && 'lg:col-span-7')}>
-          {(index || eyebrow) && (
+          {index && (
             <div className="mb-3 flex items-center gap-3">
-              {index && (
-                <span
-                  className={cn(
-                    'font-display text-3xl leading-none font-semibold sm:text-4xl',
-                    isBotanical ? 'text-[#173F35]' : 'text-[#A77B4F]'
-                  )}
-                >
-                  {index}
-                </span>
-              )}
-              {eyebrow && (
-                <span
-                  className={cn(
-                    'font-mono-tech text-[0.6875rem] tracking-[0.22em] uppercase',
-                    isBotanical
-                      ? 'text-[#265E50]'
-                      : isLight
-                        ? 'text-[#173F35]'
-                        : 'text-[#A77B4F]'
-                  )}
-                >
-                  {eyebrow}
-                </span>
-              )}
+              <span
+                className={cn(
+                  'font-display text-3xl leading-none font-semibold sm:text-4xl',
+                  isBotanical ? 'text-[#173F35]' : 'text-[#A77B4F]'
+                )}
+              >
+                {index}
+              </span>
             </div>
           )}
 

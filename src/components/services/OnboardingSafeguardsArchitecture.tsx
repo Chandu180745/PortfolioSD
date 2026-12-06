@@ -402,14 +402,9 @@ export const OnboardingSafeguardsArchitecture: React.FC = () => {
           <div className="flex flex-col justify-between border-b border-[#173F35]/15 p-5 sm:p-7 lg:col-span-7 lg:border-r lg:border-b-0">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                    {track.eyebrow}
-                  </span>
-                  <h3 className="mt-1 font-display text-2xl font-medium text-[#0E2821] sm:text-3xl">
-                    {track.label}
-                  </h3>
-                </div>
+                <h3 className="font-display text-2xl font-medium text-[#0E2821] sm:text-3xl">
+                  {track.label}
+                </h3>
                 <span className="border border-[#173F35]/20 bg-[#F4F8F6] px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#173F35] uppercase">
                   Active: Gate {activeGate.code} / 0{track.gates.length}
                 </span>

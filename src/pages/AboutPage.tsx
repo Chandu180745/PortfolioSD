@@ -196,14 +196,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Editorial Statement & Interactive Practice Lens */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-3 border border-[#A77B4F]/40 bg-[#101E18] px-3.5 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#A77B4F]" />
-                <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#E8CFA9] uppercase">
-                  About SD Consulting
-                </span>
-              </div>
-
-              <h1 className="text-hero-fluid mt-6 font-display font-medium tracking-tight text-[#F4F0E6]">
+              <h1 className="text-hero-fluid font-display font-medium tracking-tight text-[#F4F0E6]">
                 <span className="block">STRUCTURED STEWARDSHIP</span>
                 <span className="block text-[#A77B4F]">FOR MODERN OWNERSHIP.</span>
               </h1>
@@ -758,14 +751,9 @@ export const AboutPage: React.FC = () => {
             <div className="flex flex-col justify-between border border-[#173F35]/20 bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-7 lg:col-span-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4">
-                  <div>
-                    <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
-                      Nine-Point Authority Charter
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl font-medium">
-                      Owner Control Safeguards
-                    </h3>
-                  </div>
+                  <h3 className="font-display text-2xl font-medium">
+                    Owner Control Safeguards
+                  </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {PRINCIPLE_GROUPS.map((grp) => {
                       const active = principleFilter === grp.id;
@@ -1118,10 +1106,7 @@ export const AboutPage: React.FC = () => {
               <div>
                 <BrandLogo variant="wordmark" tone="light" size="md" />
                 <div className="mt-6 border-t border-[#FFFFFF]/15 pt-5">
-                  <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
-                    Governance &amp; Scope Charter
-                  </p>
-                  <h2 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF]">
+                  <h2 className="font-display text-3xl font-medium text-[#FFFFFF]">
                     Clear Expectations From Day One
                   </h2>
                   <p className="mt-3 text-xs leading-relaxed text-[#D8E7E0]">

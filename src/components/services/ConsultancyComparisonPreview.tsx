@@ -29,14 +29,9 @@ export const ConsultancyComparisonPreview: React.FC = () => {
 
       <div className="p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#173F35]/15 pb-4">
-          <div>
-            <p className="font-mono-tech text-[10px] font-medium tracking-[0.2em] text-[#265E50] uppercase">
-              Compare Shortlisted Options
-            </p>
-            <h3 className="mt-1 font-display text-2xl text-[#0E2821] sm:text-3xl">
-              Side-by-Side Characteristic Review
-            </h3>
-          </div>
+          <h3 className="font-display text-2xl text-[#0E2821] sm:text-3xl">
+            Side-by-Side Characteristic Review
+          </h3>
           <div className="flex flex-wrap gap-2">
             {ILLUSTRATIVE_COMPARISON_PROPERTIES.map((prop) => {
               const active = selectedIds.includes(prop.id);
