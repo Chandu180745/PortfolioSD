@@ -31,7 +31,7 @@ export const SiteFooter: React.FC = () => {
           'radial-gradient(circle at 14% 12%, rgba(23, 63, 53, 0.45) 0%, transparent 45%), radial-gradient(circle at 86% 88%, rgba(167, 123, 79, 0.12) 0%, transparent 42%), linear-gradient(165deg, #0E251E 0%, #091813 60%, #0C1E18 100%)',
       }}
     >
-      <div className="relative mx-auto max-w-[96rem] px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <div className="relative mx-auto max-w-[96rem] px-4 pt-10 pb-20 sm:px-6 sm:py-12 lg:px-8">
         {/* Minimal Brand & CTA Header Row */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#FFFFFF]/12 pb-8 lg:flex-row lg:items-center">
           <div className="space-y-2.5">

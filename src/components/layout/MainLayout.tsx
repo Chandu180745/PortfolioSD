@@ -90,20 +90,22 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       <main id="main-content">{children}</main>
       <SiteFooter />
 
-      {/* Floating Scroll-to-Top Architectural Lift Button */}
+      {/* Floating Back-to-Top Button: Horizontally Centered on Mobile, Bottom-Right on Desktop */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
             type="button"
-            initial={{ opacity: 0, y: 16, scale: 0.9 }}
+            initial={{ opacity: 0, y: 18, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.9 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 16, scale: 0.92 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="fixed right-5 bottom-5 z-[60] flex h-11 w-11 items-center justify-center border border-[#A77B4F]/60 bg-[#0D231C]/95 text-[#E8CFA9] shadow-[0_14px_30px_rgba(3,10,8,0.5)] backdrop-blur-md transition-colors hover:border-[#FFFFFF] hover:bg-[#173F35] hover:text-[#FFFFFF] active:scale-95"
+            className="fixed bottom-5 left-1/2 z-[60] flex h-10 -translate-x-1/2 items-center justify-center gap-2 border border-[#A77B4F]/75 bg-[#0D231C]/95 px-4 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#E8CFA9] uppercase shadow-[0_14px_30px_rgba(3,10,8,0.55)] backdrop-blur-md transition-colors hover:border-[#FFFFFF] hover:bg-[#173F35] hover:text-[#FFFFFF] sm:right-6 sm:bottom-6 sm:left-auto sm:h-11 sm:w-11 sm:translate-x-0 sm:px-0"
           >
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+            <span className="sm:hidden">Top</span>
           </motion.button>
         )}
       </AnimatePresence>

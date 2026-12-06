@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 /**
- * Lightweight IntersectionObserver-backed reveal hook.
- * Avoids ScrollTrigger synchronous layout recalculations on route switches.
+ * Lightweight IntersectionObserver-backed reveal hook tuned for both
+ * mobile tall sections and wide desktop grids with zero layout thrashing.
  */
 export function useInViewReveal<T extends HTMLElement = HTMLDivElement>(immediate = false) {
   const ref = useRef<T>(null);
@@ -22,6 +22,13 @@ export function useInViewReveal<T extends HTMLElement = HTMLDivElement>(immediat
       return;
     }
 
+    // Immediate above-the-fold check so mobile tall sections never stall
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -32,7 +39,7 @@ export function useInViewReveal<T extends HTMLElement = HTMLDivElement>(immediat
           }
         }
       },
-      { rootMargin: '0px 0px -48px 0px', threshold: 0.04 }
+      { rootMargin: '0px 0px -18px 0px', threshold: 0.01 }
     );
 
     observer.observe(el);
