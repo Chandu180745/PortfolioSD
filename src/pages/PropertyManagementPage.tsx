@@ -1,18 +1,17 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ShieldAlert, ArrowRight, Clock } from 'lucide-react';
+import { Check, ArrowRight, Clock } from 'lucide-react';
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { RevealText } from '@/components/animations/RevealText';
 import { InteractiveServiceExplorer } from '@/components/services/InteractiveServiceExplorer';
 import { AssetOversightCommand } from '@/components/services/AssetOversightCommand';
+import { OnboardingSafeguardsArchitecture } from '@/components/services/OnboardingSafeguardsArchitecture';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
 import {
-  MAINTENANCE_WORKFLOW,
   NRI_PROPERTY_MANAGEMENT,
-  ONBOARDING_JOURNEY,
   PROPERTY_MANAGEMENT_HERO,
   PROPERTY_MANAGEMENT_PACKAGES,
 } from '@/data/propertyManagement';
@@ -45,17 +44,6 @@ const NRI_CORRIDORS = [
     coordination:
       'Periodic property readiness visits, utility status checks, and move-in/move-out handover documentation.',
   },
-] as const;
-
-const MAINTENANCE_SHADES = [
-  'bg-[#101613] text-[#FFFFFF]',
-  'bg-[#0E2821] text-[#FFFFFF]',
-  'bg-[#173F35] text-[#FFFFFF]',
-  'bg-[#1D4D41] text-[#FFFFFF]',
-  'bg-[#265E50] text-[#FFFFFF]',
-  'bg-[#D8E7E0] text-[#0E2821]',
-  'bg-[#EBF2EE] text-[#0E2821]',
-  'bg-[#FFFFFF] text-[#0E2821]',
 ] as const;
 
 const BENTO_PILLARS = [
@@ -429,119 +417,20 @@ export const PropertyManagementPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Staggered Architectural Onboarding Staircase & Green Spectrum Maintenance Track */}
-      <section className="border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 sm:py-22">
+      {/* 3. Interactive Onboarding, Maintenance & Financial Safeguards Architecture */}
+      <section id="safeguards" className="border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 sm:py-22">
         <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="ONBOARDING, MAINTENANCE & FINANCIAL SAFEGUARDS."
+            description="Inspect how assets enter management, how repairs pass mandatory owner approval and manual staff vetting, and how owner deposits and credits remain protected."
             theme="botanical"
+            align="split"
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Staggered White Onboarding Staircase */}
-            <div className="border border-[#173F35]/20 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-5">
-              <p className="font-mono-tech text-[10px] font-semibold tracking-[0.22em] text-[#173F35] uppercase">
-                Property Onboarding Journey
-              </p>
-              <p className="mt-2 text-sm text-[#265E50]">
-                Each property receives a management scope aligned with its physical characteristics
-                and owner requirements.
-              </p>
-              <div className="mt-6 space-y-2.5">
-                {ONBOARDING_JOURNEY.map((step, idx) => (
-                  <motion.div
-                    key={step}
-                    whileHover={{ x: 6 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    className={cn(
-                      'flex items-center justify-between border border-[#173F35]/20 bg-[#F4F8F6] px-4 py-3',
-                      ['sm:ml-0', 'sm:ml-2', 'sm:ml-4', 'sm:ml-6', 'sm:ml-6'][Math.min(idx, 4)]
-                    )}
-                  >
-                    <span className="font-mono-tech text-[11px] font-semibold tracking-wider text-[#0E2821] uppercase">
-                      {step}
-                    </span>
-                    <span className="font-mono-tech text-[10px] text-[#173F35]">0{idx + 1}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Gradient Multi-Shade Green Maintenance Spectrum */}
-            <div className="border border-[#173F35]/20 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
-              <p className="font-mono-tech text-[10px] font-semibold tracking-[0.22em] text-[#173F35] uppercase">
-                Repairs &amp; Maintenance Workflow
-              </p>
-              <p className="mt-2 text-sm text-[#265E50]">
-                Significant expenditure and important decisions require owner approval. Vendor
-                selection is performed manually by SD Consulting staff—never automated.
-              </p>
-              <StaggerGrid stagger={0.05} className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {MAINTENANCE_WORKFLOW.map((step, idx) => (
-                  <motion.div
-                    key={step}
-                    whileHover={{ y: -3 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    className={cn(
-                      'flex flex-col justify-between border border-[#173F35]/25 p-4',
-                      MAINTENANCE_SHADES[idx % MAINTENANCE_SHADES.length]
-                    )}
-                  >
-                    <span className="font-mono-tech text-[10px] opacity-75">0{idx + 1}</span>
-                    <span className="mt-5 font-mono-tech text-[10px] font-semibold tracking-wider uppercase">
-                      {step}
-                    </span>
-                  </motion.div>
-                ))}
-              </StaggerGrid>
-            </div>
+          <div className="mt-10">
+            <OnboardingSafeguardsArchitecture />
           </div>
-
-          <StaggerGrid stagger={0.07} className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              {
-                title: 'Owner Holds Security Deposits',
-                body: 'Security deposits remain with the property owner according to the agreed arrangement—SD Consulting does not hold deposits.',
-                dark: false,
-              },
-              {
-                title: 'Reconciled Payment Verification',
-                body: 'No screenshot alone is treated as verified payment. Actual rental credits require appropriate reconciliation.',
-                dark: true,
-              },
-              {
-                title: 'No Automated Transfers Claimed',
-                body: 'SD Consulting provides transparent financial records and owner settlement statements, not automatic bank transfers or regulated payment services.',
-                dark: false,
-              },
-            ].map((rule) => (
-              <div
-                key={rule.title}
-                className={cn(
-                  'flex items-start gap-3 border p-6',
-                  rule.dark
-                    ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF]'
-                    : 'border-[#173F35]/20 bg-[#FFFFFF] text-[#0E2821]'
-                )}
-              >
-                <ShieldAlert
-                  className={cn('mt-0.5 h-5 w-5 shrink-0', rule.dark ? 'text-[#C2D6CD]' : 'text-[#173F35]')}
-                />
-                <div>
-                  <h3 className="font-display text-xl font-medium">{rule.title}</h3>
-                  <p
-                    className={cn(
-                      'mt-2 text-xs leading-relaxed',
-                      rule.dark ? 'text-[#EBF2EE]' : 'text-[#173F35]'
-                    )}
-                  >
-                    {rule.body}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </StaggerGrid>
         </KineticScrollBand>
       </section>
 
