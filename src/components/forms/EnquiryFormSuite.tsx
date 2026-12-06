@@ -568,9 +568,10 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   };
 
   return (
-    <div className="bg-[#FFFFFF] text-[#0E2821]">
-      {/* Desk Mode Sub-Navigation inside Form Frame (Mobile + Quick Switch Sync) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#173F35]/15 bg-[#F4F8F6] px-6 py-4 sm:px-8">
+    <div className="flex h-full flex-col justify-between bg-[#FFFFFF] text-[#0E2821]">
+      <div>
+        {/* Desk Mode Sub-Navigation inside Form Frame (Mobile + Quick Switch Sync) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#173F35]/15 bg-[#F4F8F6] px-6 py-4 sm:px-8">
         <div>
           <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
             {activeTab === 'general'
@@ -616,7 +617,8 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="p-6 sm:p-8 space-y-8">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-1 flex-col justify-between space-y-6 p-6 sm:p-8">
+        <div className="space-y-6">
         <AnimatePresence mode="wait">
           {/* =====================================================
               FORM 01: GENERAL ENQUIRY DESK
@@ -1454,6 +1456,8 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
           ))}
         </datalist>
 
+        </div>
+
         {/* Submit & Direct Dispatch Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#173F35]/15 pt-5">
           <div className="flex items-center gap-2 text-xs text-[#265E50]">
@@ -1482,9 +1486,11 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
           </button>
         </div>
       </form>
+      </div>
 
-      {/* Submission Result Feedback */}
-      <div className="px-6 pb-8 sm:px-8">
+      {/* Conditional Submission Result Feedback (No Dead Padding When Idle) */}
+      {submitState.status !== 'idle' && (
+        <div className="px-6 pb-6 sm:px-8">
         {submitState.status === 'submitted' && (
           <div
             role="status"
@@ -1554,6 +1560,38 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
             </div>
           </div>
         )}
+        </div>
+      )}
+
+      {/* Pinned Flush Bottom Practice Assurance Bar (Zero Void Underneath Short Forms) */}
+      <div className="grid grid-cols-1 gap-3 border-t border-[#173F35]/15 bg-[#F4F8F6] px-6 py-4 text-xs sm:grid-cols-3 sm:px-8">
+        <div className="flex items-start gap-2">
+          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+          <div>
+            <span className="block font-mono-tech text-[9px] font-semibold tracking-wider text-[#173F35] uppercase">
+              Direct Principal Review
+            </span>
+            <span className="text-[11px] text-[#265E50]">Zero automated broker blasts</span>
+          </div>
+        </div>
+        <div className="flex items-start gap-2">
+          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+          <div>
+            <span className="block font-mono-tech text-[9px] font-semibold tracking-wider text-[#173F35] uppercase">
+              Tailored Written Scope
+            </span>
+            <span className="text-[11px] text-[#265E50]">Matched per property category</span>
+          </div>
+        </div>
+        <div className="flex items-start gap-2">
+          <Globe2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+          <div>
+            <span className="block font-mono-tech text-[9px] font-semibold tracking-wider text-[#173F35] uppercase">
+              Hyderabad &amp; NRI Ready
+            </span>
+            <span className="text-[11px] text-[#265E50]">Async &amp; multi-timezone coordination</span>
+          </div>
+        </div>
       </div>
     </div>
   );
