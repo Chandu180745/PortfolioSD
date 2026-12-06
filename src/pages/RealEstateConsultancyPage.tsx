@@ -20,6 +20,7 @@ import { SectionHeader } from '@/components/sections/SectionHeader';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
 import { ConsultancyComparisonPreview } from '@/components/services/ConsultancyComparisonPreview';
+import { ConsultancyDecisionLab } from '@/components/services/ConsultancyDecisionLab';
 import {
   CONSULTANCY_ASSET_PRACTICES,
   CONSULTANCY_CORE_DIVISIONS,
@@ -77,40 +78,6 @@ const DIVISION_IMAGES: Record<string, ArchitecturalImageKey> = {
   'rental-tenants': 'commercialTower',
 };
 
-// 5-axis qualitative radar weights (0.35 -> 0.95) for each investment factor
-const RADAR_WEIGHTS: [number, number, number, number, number][] = [
-  [0.88, 0.72, 0.78, 0.75, 0.92],
-  [0.72, 0.68, 0.74, 0.82, 0.88],
-  [0.95, 0.92, 0.85, 0.7, 0.78],
-  [0.8, 0.78, 0.9, 0.76, 0.84],
-  [0.84, 0.75, 0.82, 0.84, 0.8],
-  [0.82, 0.84, 0.96, 0.72, 0.76],
-  [0.68, 0.66, 0.78, 0.9, 0.86],
-  [0.92, 0.86, 0.8, 0.78, 0.74],
-  [0.7, 0.65, 0.68, 0.96, 0.8],
-  [0.85, 0.74, 0.8, 0.82, 0.96],
-];
-
-const RADAR_AXES = [
-  { label: 'LOCATION FIT', angle: -90, anchor: 'middle' as const, lx: 130, ly: 14 },
-  { label: 'ACCESS', angle: -18, anchor: 'start' as const, lx: 214, ly: 76 },
-  { label: 'TENANTABILITY', angle: 54, anchor: 'start' as const, lx: 186, ly: 158 },
-  { label: 'DOCUMENTS', angle: 126, anchor: 'end' as const, lx: 74, ly: 158 },
-  { label: 'HORIZON', angle: 198, anchor: 'end' as const, lx: 46, ly: 76 },
-];
-
-function buildRadarPath(weights: [number, number, number, number, number]): string {
-  const cx = 130;
-  const cy = 88;
-  const maxR = 60;
-  const pts = RADAR_AXES.map((axis, i) => {
-    const rad = (axis.angle * Math.PI) / 180;
-    const r = maxR * weights[i];
-    return `${(cx + r * Math.cos(rad)).toFixed(1)},${(cy + r * Math.sin(rad)).toFixed(1)}`;
-  });
-  return `M ${pts[0]} L ${pts[1]} L ${pts[2]} L ${pts[3]} L ${pts[4]} Z`;
-}
-
 export const RealEstateConsultancyPage: React.FC = () => {
   useDocumentMeta({
     title: 'Real Estate Consultancy in Hyderabad | Buying, Selling & Leasing — SD Consulting',
@@ -124,7 +91,6 @@ export const RealEstateConsultancyPage: React.FC = () => {
   const [activeSectorId, setActiveSectorId] = useState<string>(
     CONSULTANCY_ASSET_PRACTICES[0].id
   );
-  const [activeInvestmentIdx, setActiveInvestmentIdx] = useState(0);
   const [activePillarIdx, setActivePillarIdx] = useState(0);
   const [activeProcessIdx, setActiveProcessIdx] = useState(0);
   const [autoPlayProcess, setAutoPlayProcess] = useState(true);
@@ -157,8 +123,6 @@ export const RealEstateConsultancyPage: React.FC = () => {
   const activeDivision = CONSULTANCY_CORE_DIVISIONS[activeDivisionIdx];
   const divisionImage =
     ARCHITECTURAL_IMAGES[DIVISION_IMAGES[activeDivision.id] ?? 'residentialApartments'];
-  const activeInvestmentFactor = INVESTMENT_GUIDANCE.services[activeInvestmentIdx];
-  const activeRadarPath = buildRadarPath(RADAR_WEIGHTS[activeInvestmentIdx % RADAR_WEIGHTS.length]);
   const activePillar = CONSULTANCY_EXECUTION_PILLARS[activePillarIdx];
   const activeStep = CONSULTANCY_PROCESS_STEPS[activeProcessIdx];
 
@@ -667,158 +631,19 @@ export const RealEstateConsultancyPage: React.FC = () => {
       </section>
 
       {/* =========================================================
-          3. LIVE MORPHING 5-AXIS INVESTMENT COMPASS (Crisp White)
+          3. INTERACTIVE DECISION INTELLIGENCE LAB (Crisp White)
          ========================================================= */}
       <section id="investment" className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-24">
         <KineticScrollBand className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Left Sticky Live Morphing Radar Stage */}
-            <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
-              <SectionHeader index="03" title={INVESTMENT_GUIDANCE.headline} theme="botanical" />
-
-              <div className="mt-6 border-l-2 border-[#173F35] bg-[#F4F8F6] p-5 text-sm leading-relaxed text-[#173F35]">
-                <p className="font-mono-tech text-[0.6875rem] font-semibold tracking-[0.18em] text-[#0E2821] uppercase">
-                  Important Advisory Boundary
-                </p>
-                <p className="mt-2">{INVESTMENT_GUIDANCE.disclaimer}</p>
-              </div>
-
-              <div className="mt-6 border border-[#0E2821] bg-[#0D231C] p-6 text-[#FFFFFF] shadow-[0_22px_54px_rgba(14,40,33,0.16)]">
-                <div className="flex items-center justify-between border-b border-[#FFFFFF]/15 pb-3">
-                  <span className="font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#D9B68C] uppercase">
-                    Qualitative Focus Compass
-                  </span>
-                  <span className="font-mono-tech text-[0.6875rem] text-[#C2D6CD] uppercase">
-                    Dimension {String(activeInvestmentIdx + 1).padStart(2, '0')} / 10
-                  </span>
-                </div>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeInvestmentFactor}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.24 }}
-                    className="mt-4"
-                  >
-                    <p className="font-display text-2xl text-[#FFFFFF] sm:text-3xl">
-                      {activeInvestmentFactor}
-                    </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#D8E7E0]">
-                      Evaluated strictly as property-related consultancy alongside your budget,
-                      holding horizon, and locality objectives—never as guaranteed return
-                      projections.
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Live Morphing 5-Axis SVG Polygon */}
-                <div className="mt-5 border-t border-[#FFFFFF]/15 pt-4">
-                  <svg viewBox="0 0 260 170" className="h-44 w-full" aria-hidden="true">
-                    {/* Concentric Pentagons */}
-                    {[0.95, 0.65, 0.35].map((scale) => (
-                      <path
-                        key={scale}
-                        d={buildRadarPath([scale, scale, scale, scale, scale])}
-                        fill="none"
-                        stroke="rgba(255,255,255,0.14)"
-                        strokeWidth="1"
-                      />
-                    ))}
-
-                    {/* Axis Spokes */}
-                    {RADAR_AXES.map((axis) => {
-                      const rad = (axis.angle * Math.PI) / 180;
-                      return (
-                        <line
-                          key={axis.label}
-                          x1="130"
-                          y1="88"
-                          x2={(130 + 60 * Math.cos(rad)).toFixed(1)}
-                          y2={(88 + 60 * Math.sin(rad)).toFixed(1)}
-                          stroke="rgba(167,123,79,0.28)"
-                          strokeWidth="1"
-                        />
-                      );
-                    })}
-
-                    {/* Morphing Data Polygon */}
-                    <motion.path
-                      animate={{ d: activeRadarPath }}
-                      transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-                      fill="rgba(167, 123, 79, 0.28)"
-                      stroke="#E8CFA9"
-                      strokeWidth="1.75"
-                    />
-
-                    {/* Axis Labels */}
-                    {RADAR_AXES.map((axis) => (
-                      <text
-                        key={axis.label}
-                        x={axis.lx}
-                        y={axis.ly}
-                        textAnchor={axis.anchor}
-                        fill="#C2D6CD"
-                        fontSize="7.5"
-                        fontFamily="monospace"
-                      >
-                        {axis.label}
-                      </text>
-                    ))}
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            {/* Right 7 Columns: 10 Interactive Dimension Cards */}
-            <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {INVESTMENT_GUIDANCE.services.map((item, idx) => {
-                  const active = activeInvestmentIdx === idx;
-                  return (
-                    <motion.button
-                      key={item}
-                      type="button"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.985 }}
-                      onClick={() => setActiveInvestmentIdx(idx)}
-                      className={cn(
-                        'relative flex items-center justify-between gap-3 overflow-hidden border px-5 py-4.5 text-left transition-colors',
-                        active
-                          ? 'border-[#173F35] text-[#FFFFFF]'
-                          : 'border-[#173F35]/20 bg-[#F4F8F6] text-[#0E2821] hover:border-[#173F35]'
-                      )}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="investment-factor-active"
-                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 bg-[#173F35]"
-                        />
-                      )}
-                      <div className="relative z-10 flex items-center gap-3.5">
-                        <span
-                          className={cn(
-                            'font-mono-tech text-xs font-semibold',
-                            active ? 'text-[#E8CFA9]' : 'text-[#A77B4F]'
-                          )}
-                        >
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-sm font-medium sm:text-base">{item}</span>
-                      </div>
-                      <ArrowRight
-                        className={cn(
-                          'relative z-10 h-4 w-4 shrink-0 transition-transform',
-                          active ? 'translate-x-0.5 text-[#E8CFA9]' : 'text-[#173F35]/40'
-                        )}
-                      />
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </div>
+          <SectionHeader
+            index="03"
+            title={INVESTMENT_GUIDANCE.headline}
+            description="Test buyer lenses, inspect qualitative trade-offs across all 10 evaluation criteria, and compare residential, commercial, and land holding realities before committing."
+            theme="botanical"
+            align="split"
+          />
+          <div className="mt-10">
+            <ConsultancyDecisionLab />
           </div>
         </KineticScrollBand>
       </section>
