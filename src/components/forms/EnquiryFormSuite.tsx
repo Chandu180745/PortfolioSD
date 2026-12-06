@@ -15,11 +15,10 @@ import {
   Home,
   Info,
   Landmark,
-  Loader2,
   Mail,
-  Send,
   ShieldCheck,
 } from 'lucide-react';
+import { SlideDispatchButton } from '@/components/forms/SlideDispatchButton';
 import { SITE_CONFIG } from '@/config/site';
 import { HYDERABAD_LOCATIONS_DATA } from '@/data/locations';
 import { trackEvent } from '@/lib/analytics';
@@ -244,9 +243,9 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   const [submitState, setSubmitState] = useState<
     | { status: 'idle' }
     | { status: 'submitting' }
-    | { status: 'submitted' }
+    | { status: 'submitted'; formattedSummary: string; mailtoHref: string }
     | { status: 'unconfigured'; formattedSummary: string; mailtoHref: string }
-    | { status: 'error'; errorMessage: string }
+    | { status: 'error'; errorMessage: string; formattedSummary: string; mailtoHref: string }
   >({ status: 'idle' });
   const [copied, setCopied] = useState(false);
 
@@ -496,35 +495,88 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
 
     setSubmitState({ status: 'submitting' });
     try {
+      const emailPayload: Record<string, string> = {
+        _subject: `[SD Consulting] ${data.enquiryType} — ${data.name}`,
+        _replyto: data.email,
+        _template: 'table',
+        Intake_Desk: data.enquiryMode,
+        Asset_Sector: data.sector,
+        Client_Name: data.name,
+        Client_Email: data.email,
+        Primary_Subject: data.enquiryType,
+        Message_And_Requirements: data.message,
+        Full_Structured_Brief: formattedSummary,
+      };
+
+      const appendIfSet = (key: string, val?: string) => {
+        if (val && val.trim().length > 0) {
+          emailPayload[key] = val.trim();
+        }
+      };
+
+      appendIfSet('Phone_WhatsApp', data.phone);
+      appendIfSet('Owner_Residency', data.residency);
+      appendIfSet('Overseas_Time_Zone', data.nriTimezone);
+
+      if (data.enquiryMode === 'general') {
+        appendIfSet('Caller_Profile', data.callerCapacity);
+        appendIfSet('Consultation_Topic', data.generalDepartment);
+        appendIfSet('Preferred_Response_Channel', data.preferredChannel);
+        appendIfSet('Referenced_Locality', data.generalLocalityHint);
+      } else if (data.enquiryMode === 'property-management') {
+        appendIfSet('Property_Format', data.pmSubType);
+        appendIfSet('Hyderabad_Locality', data.pmLocality);
+        appendIfSet('Portfolio_Units_Count', data.pmUnitsCount);
+        appendIfSet('Occupancy_Status', data.pmOccupancy);
+        appendIfSet('Condition_Or_Furnishing', data.pmCondition);
+        appendIfSet('Area_Or_Plot_Extent', data.pmAreaOrPlotSize);
+        appendIfSet('Boundary_Or_Premises', data.pmBoundaryOrPremises);
+        appendIfSet('Requested_Management_Scope', selectedPmScopes.join(', '));
+        appendIfSet('Selected_Tier_Reference', data.pmPriorityNote);
+      } else {
+        appendIfSet('Transaction_Intent', data.consultPurpose);
+        appendIfSet('Target_Configuration', data.consultSubType);
+        appendIfSet('Indicative_Budget_Ask', data.consultBudget);
+        appendIfSet('Timeline_Horizon', data.consultTimeline);
+        appendIfSet('Readiness_Or_Possession', data.consultPossessionOrDoc);
+        appendIfSet('Primary_Corridor', data.consultCorridor);
+        appendIfSet('Target_Micro_Markets', data.consultLocations);
+        appendIfSet('Advisory_Priorities', selectedConsultScopes.join(', '));
+      }
+
       const response = await fetch(SITE_CONFIG.enquiryEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          ...data,
-          selectedPmScopes,
-          selectedConsultScopes,
-          submittedAt: new Date().toISOString(),
-          source: 'sd-consulting-website',
-        }),
+        body: JSON.stringify(emailPayload),
       });
 
       if (!response.ok) {
         throw new Error(`Submission returned status ${response.status}`);
       }
 
+      const result = (await response.json().catch(() => null)) as {
+        success?: string | boolean;
+        message?: string;
+      } | null;
+      if (result && (result.success === false || result.success === 'false')) {
+        throw new Error(result.message || 'Activation or relay verification pending.');
+      }
+
       trackEvent('enquiry_submit_success', { label: data.enquiryMode });
-      setSubmitState({ status: 'submitted' });
+      setSubmitState({ status: 'submitted', formattedSummary, mailtoHref });
       reset();
     } catch (err) {
       setSubmitState({
         status: 'error',
+        formattedSummary,
+        mailtoHref,
         errorMessage:
           err instanceof Error
-            ? `${err.message}. You may send your brief directly to ${SITE_CONFIG.email}.`
-            : `Unable to reach enquiry endpoint. Please email ${SITE_CONFIG.email} directly.`,
+            ? `${err.message} You can dispatch directly to ${SITE_CONFIG.email} below.`
+            : `Unable to complete automatic relay. Send directly to ${SITE_CONFIG.email} below.`,
       });
     }
   };
@@ -1458,32 +1510,22 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
 
         </div>
 
-        {/* Submit & Direct Dispatch Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#173F35]/15 pt-5">
+        {/* Slide-to-Dispatch Bar */}
+        <div className="flex flex-col justify-between gap-4 border-t border-[#173F35]/15 pt-5 xl:flex-row xl:items-center">
           <div className="flex items-center gap-2 text-xs text-[#265E50]">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#173F35]" />
             <span>
-              Direct review by SD Consulting — no third-party broker blast or spam forwarding.
+              Delivered straight to{' '}
+              <strong className="font-semibold text-[#0E2821]">{SITE_CONFIG.email}</strong> — zero
+              broker forwarding.
             </span>
           </div>
 
-          <button
-            type="submit"
-            disabled={submitState.status === 'submitting'}
-            className="inline-flex items-center gap-2.5 border border-[#0E2821] bg-[#0E2821] px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-all hover:bg-[#173F35] active:scale-[0.98] disabled:opacity-60"
-          >
-            {submitState.status === 'submitting' ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Compiling &amp; Sending...</span>
-              </>
-            ) : (
-              <>
-                <span>Dispatch {activeTab.replace('-', ' ')} Brief</span>
-                <Send className="h-3.5 w-3.5" />
-              </>
-            )}
-          </button>
+          <SlideDispatchButton
+            label={`Dispatch ${activeTab.replace('-', ' ')} Brief`}
+            isSubmitting={submitState.status === 'submitting'}
+            onDispatch={() => void handleSubmit(onSubmit)()}
+          />
         </div>
       </form>
       </div>
@@ -1494,16 +1536,26 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
         {submitState.status === 'submitted' && (
           <div
             role="status"
-            className="border border-emerald-700/30 bg-emerald-50 p-5 text-emerald-950"
+            className="border border-[#173F35]/30 bg-[#EBF2EE] p-5 text-[#0E2821]"
           >
             <div className="flex items-center gap-2.5 font-medium">
-              <CheckCircle2 className="h-5 w-5 text-emerald-700" />
-              <span>Enquiry Dispatched</span>
+              <CheckCircle2 className="h-5 w-5 text-[#173F35]" />
+              <span>Brief Transmitted Successfully</span>
             </div>
-            <p className="mt-2 text-sm">
-              Thank you. Your sector-specific brief has been transmitted to SD Consulting&apos;s
-              intake desk.
+            <p className="mt-2 text-sm text-[#173F35]">
+              Thank you. All details from your brief have been dispatched to{' '}
+              <strong className="text-[#0E2821]">{SITE_CONFIG.email}</strong>.
             </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleCopyBrief(submitState.formattedSummary)}
+                className="inline-flex items-center gap-2 border border-[#173F35]/25 bg-[#FFFFFF] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] text-[#0E2821] uppercase transition-colors hover:border-[#0E2821]"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                <span>{copied ? 'Copied Copy' : 'Copy Sent Brief'}</span>
+              </button>
+            </div>
           </div>
         )}
 
@@ -1511,9 +1563,26 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
           <div role="alert" className="border border-red-700/30 bg-red-50 p-5 text-red-950">
             <div className="flex items-center gap-2.5 font-medium">
               <AlertCircle className="h-5 w-5 text-red-700" />
-              <span>Submission Could Not Be Completed</span>
+              <span>Direct Mail Dispatch Recommended</span>
             </div>
             <p className="mt-2 text-sm">{submitState.errorMessage}</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a
+                href={submitState.mailtoHref}
+                className="inline-flex items-center gap-2 border border-[#0E2821] bg-[#0E2821] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                <span>Send via Email Client</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopyBrief(submitState.formattedSummary)}
+                className="inline-flex items-center gap-2 border border-red-800/30 bg-[#FFFFFF] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] text-red-950 uppercase"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                <span>{copied ? 'Copied Brief' : 'Copy Full Brief'}</span>
+              </button>
+            </div>
           </div>
         )}
 

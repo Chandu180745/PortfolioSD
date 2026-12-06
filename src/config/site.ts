@@ -10,7 +10,9 @@ export const SITE_CONFIG = {
   businessStructure: 'Sole proprietorship',
   businessStage: 'Active Practice',
   mainWebsiteUrl: MAIN_WEBSITE_URL,
-  enquiryEndpoint: import.meta.env.VITE_ENQUIRY_ENDPOINT || '',
+  enquiryEndpoint:
+    import.meta.env.VITE_ENQUIRY_ENDPOINT ||
+    'https://formsubmit.co/ajax/sdconsultingadvisory@gmail.com',
   analyticsId: import.meta.env.VITE_ANALYTICS_ID || '',
   navLinks: [
     { label: 'Home', to: '/' },
