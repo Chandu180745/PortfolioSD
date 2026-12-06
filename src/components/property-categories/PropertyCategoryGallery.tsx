@@ -91,7 +91,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
             isBotanical ? 'text-[#265E50]' : isLight ? 'text-[#173F35]/75' : 'text-[#B8AD9B]'
           )}
         >
-          Intended Service Scope · Not Existing Managed Inventory
+          Active Practice Coverage · Scoped Per Property
         </p>
       </div>
 

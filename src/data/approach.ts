@@ -4,7 +4,7 @@ export const APPROACH_DATA = {
   eyebrow: 'OPERATING PHILOSOPHY & WORKFLOWS',
   headline: 'SUPERVISED MANAGEMENT. DOCUMENTED AT EVERY STEP.',
   introduction:
-    'SD Consulting is built around an intended supervised management model: coordinating day-to-day property requirements while preserving owner authority over significant expenditure, tenant selection, and key asset decisions.',
+    'SD Consulting operates on a supervised management model: coordinating day-to-day property requirements while preserving owner authority over significant expenditure, tenant selection, and key asset decisions.',
   supervisedPrinciples: [
     'SD Consulting coordinates agreed property management activities',
     'Owners remain informed through structured updates',
@@ -114,7 +114,7 @@ export const VISITOR_JOURNEYS: VisitorJourney[] = [
     destinations: [
       { label: 'NRI Property Management', to: '/property-management#nri' },
       { label: 'NRI Real Estate Consultancy', to: '/real-estate-consultancy#nri-consultancy' },
-      { label: 'Reporting & Accountability', to: '/about#sample-report' },
+      { label: 'Reporting & Accountability', to: '/property-management#reports' },
     ],
     enquiryPreset: 'property-management',
   },
@@ -167,7 +167,7 @@ export const VISITOR_JOURNEYS: VisitorJourney[] = [
     id: 'vendors',
     audience: 'Vendors',
     prompt: 'I provide property-related services.',
-    description: 'Register your trade or maintenance service profile for consideration in future Hyderabad work orders.',
+    description: 'Register your trade or maintenance service profile for consideration in active Hyderabad work orders.',
     destinations: [
       { label: 'Vendor Registration Enquiry', to: '/contact?tab=vendor' },
       { label: 'Vendor Coordination Model', to: '/property-management#vendor-coordination' },

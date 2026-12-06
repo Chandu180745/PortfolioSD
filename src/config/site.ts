@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   email: 'sdconsultingadvisory@gmail.com',
   location: 'Hyderabad, Telangana, India',
   businessStructure: 'Sole proprietorship',
-  businessStage: 'Pre-launch',
+  businessStage: 'Active Practice',
   mainWebsiteUrl: MAIN_WEBSITE_URL,
   enquiryEndpoint: import.meta.env.VITE_ENQUIRY_ENDPOINT || '',
   analyticsId: import.meta.env.VITE_ANALYTICS_ID || '',

@@ -237,11 +237,11 @@ export const HyderabadMapVisual: React.FC = () => {
 
               <div className="mt-4 border-t border-[#173F35]/15 pt-4">
                 <p className="font-mono-tech text-[10px] font-medium tracking-[0.18em] text-[#173F35] uppercase">
-                  Intended Support
+                  Available Support
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#265E50]">
                   Property management onboarding, periodic inspections, rental administration, and
-                  consultancy shortlisting subject to scope confirmation.
+                  consultancy shortlisting scoped to your property requirements.
                 </p>
               </div>
 
@@ -260,7 +260,7 @@ export const HyderabadMapVisual: React.FC = () => {
           {/* All Localities Quick Select */}
           <div className="liquid-glass-sage p-5 text-[#0E2821]">
             <p className="font-mono-tech text-[10px] font-medium tracking-[0.2em] text-[#173F35] uppercase">
-              Intended Coverage Directory
+              Service Coverage Directory
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {visibleLocalities.map((loc) => (

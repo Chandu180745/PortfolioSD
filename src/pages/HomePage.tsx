@@ -252,7 +252,7 @@ export const HomePage: React.FC = () => {
                 as="p"
                 className="mt-6 text-base leading-relaxed text-[#B8AD9B]"
               >
-                Every aspect of SD Consulting&apos;s intended practice is designed around owner
+                Every aspect of SD Consulting&apos;s practice is designed around owner
                 visibility, documented approvals, and disciplined local execution in Hyderabad.
               </RevealText>
 
@@ -303,7 +303,7 @@ export const HomePage: React.FC = () => {
                     Hyderabad Coverage
                   </p>
                   <p className="mt-1 text-sm text-[#F4F0E6]/85">
-                    20 intended Hyderabad localities across West, Central, North, East &amp; South
+                    20 Hyderabad localities across West, Central, North, East &amp; South
                     corridors.
                   </p>
                 </div>

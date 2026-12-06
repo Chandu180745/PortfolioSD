@@ -320,7 +320,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
         body: JSON.stringify({
           ...data,
           submittedAt: new Date().toISOString(),
-          source: 'sd-consulting-portfolio',
+          source: 'sd-consulting-website',
         }),
       });
 

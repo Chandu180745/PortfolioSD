@@ -32,7 +32,7 @@ export const LocationsPage: React.FC = () => {
   useDocumentMeta({
     title: 'Hyderabad Service Locations | SD Consulting',
     description:
-      'Explore SD Consulting’s intended property management and real estate consultancy service coverage across Hyderabad localities.',
+      'Explore SD Consulting’s property management and real estate consultancy service coverage across Hyderabad localities.',
     canonicalPath: '/locations',
   });
 
@@ -138,8 +138,8 @@ export const LocationsPage: React.FC = () => {
         <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="01"
-            title="EXPLORE INTENDED HYDERABAD SERVICE CORRIDORS."
-            description="Select any corridor or locality pin on the drafting blueprint to inspect intended property management and consultancy support."
+            title="EXPLORE HYDERABAD SERVICE CORRIDORS."
+            description="Select any corridor or locality pin on the drafting blueprint to inspect property management and consultancy support across Hyderabad."
             theme="botanical"
             align="split"
           />
@@ -165,7 +165,7 @@ export const LocationsPage: React.FC = () => {
           <div className="mt-8 border border-[#173F35]/20 bg-[#F4F8F6] p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/15 pb-3">
               <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                Intended Coverage Distribution Across Hyderabad Corridors
+                Service Coverage Distribution Across Hyderabad Corridors
               </span>
               <span className="font-mono-tech text-[10px] text-[#265E50] uppercase">
                 {HYDERABAD_LOCATIONS_DATA.localities.length} Total Reference Localities

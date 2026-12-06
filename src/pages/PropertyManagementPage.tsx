@@ -6,8 +6,6 @@ import { SectionHeader } from '@/components/sections/SectionHeader';
 import { RevealText } from '@/components/animations/RevealText';
 import { InteractiveServiceExplorer } from '@/components/services/InteractiveServiceExplorer';
 import { InspectionReportPreview } from '@/components/services/InspectionReportPreview';
-import { OwnerReportPreview } from '@/components/services/OwnerReportPreview';
-import { ManagementScopeComposer } from '@/components/services/ManagementScopeComposer';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
@@ -74,7 +72,7 @@ const BENTO_PILLARS = [
       'Gated communities',
       'Entire residential buildings',
     ],
-    note: 'Tailored for local homeowners, portfolio landlords, and NRI property owners.',
+    note: 'Tailored for local homeowners, multi-property owners, and NRI property owners.',
   },
   {
     title: 'Commercial',
@@ -212,8 +210,8 @@ export const PropertyManagementPage: React.FC = () => {
                   },
                   {
                     num: '04',
-                    title: 'Scope & Proposed Tiers',
-                    desc: 'Configure your unit profile across proposed packages.',
+                    title: 'Scope & Service Tiers',
+                    desc: 'Compare tailored packages for your property profile.',
                     href: '#packages',
                     tone: 'bg-[#EBF2EE] text-[#0E2821]',
                   },
@@ -554,7 +552,7 @@ export const PropertyManagementPage: React.FC = () => {
             <SectionHeader
               index="03"
               title="TRANSPARENT CONDITION & FINANCIAL REPORTING."
-              description="Interactive previews below use clearly labelled fictional demonstration data to illustrate intended reporting formats."
+              description="Interactive previews below use clearly labelled demonstration records to illustrate our standard reporting formats."
               theme="botanical"
               align="split"
             />
@@ -562,27 +560,21 @@ export const PropertyManagementPage: React.FC = () => {
               <InspectionReportPreview />
             </div>
           </div>
-
-          <div>
-            <OwnerReportPreview />
-          </div>
         </KineticScrollBand>
       </section>
 
-      {/* 5. Architectural Tier Podium (Interactive Scope Composer + Staggered White/Green Tiers) */}
+      {/* 5. Architectural Tier Podium (Staggered White/Green Tiers) */}
       <section id="packages" className="bg-[#F4F8F6] py-16 sm:py-24">
         <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="04"
             title="STRUCTURED PACKAGES TAILORED TO YOUR PROPERTY."
-            description="These are proposed service packages without fixed preset pricing. Actual scope and fee terms depend on property category, location, and agreed requirements."
+            description="Service packages are tailored to each property without rigid preset pricing. Actual scope and fee terms depend on property category, location, and agreed requirements."
             theme="botanical"
             align="split"
           />
 
-          <div className="mt-8 space-y-14">
-            <ManagementScopeComposer />
-
+          <div className="mt-10">
             <div
               onMouseLeave={() => setHoveredPackageId(null)}
               className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-3"
@@ -613,7 +605,7 @@ export const PropertyManagementPage: React.FC = () => {
                             pkg.featured ? 'text-[#C2D6CD]' : 'text-[#265E50]'
                           )}
                         >
-                          {pkg.code} · PROPOSED
+                          {pkg.code} · TAILORED
                         </span>
                         {pkg.featured && (
                           <span className="border border-[#FFFFFF]/50 bg-[#FFFFFF]/10 px-2.5 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">

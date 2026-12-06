@@ -4,7 +4,7 @@ export const HYDERABAD_LOCATIONS_DATA = {
   eyebrow: 'HYDERABAD SERVICE COVERAGE',
   headline: 'ROOTED IN HYDERABAD. CONNECTED TO YOUR PROPERTY.',
   introduction:
-    'SD Consulting intends to provide coordinated property management and real estate consultancy across Hyderabad’s residential, commercial, industrial, and emerging corridors.',
+    'SD Consulting provides coordinated property management and real estate consultancy across Hyderabad’s residential, commercial, industrial, and emerging corridors.',
   availabilityDisclaimer:
     'Service availability across listed localities is subject to confirmation based on property category, service scope, and onboarding assessment. SD Consulting operates as a single Hyderabad-based practice and does not claim physical branch offices in every locality.',
   localities: [

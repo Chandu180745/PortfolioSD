@@ -126,7 +126,7 @@ export const BRAND_DATA = {
       code: '08',
       title: 'RESPONSIBLE COMMUNICATION',
       description:
-        'Regular updates and clear communication are central to the intended management approach.',
+        'Regular updates and clear communication are central to our management approach.',
     },
   ],
   conversionSection: {
@@ -139,7 +139,7 @@ export const BRAND_DATA = {
         title: 'I Own a Property',
         description:
           'Explore structured property management, periodic inspections, tenant coordination, and NRI oversight.',
-        ctaLabel: 'Property Management & Onboarding',
+        ctaLabel: 'Property Onboarding',
         to: '/property-management',
         enquiryPreset: 'property-management' as const,
       },
@@ -154,7 +154,7 @@ export const BRAND_DATA = {
       {
         title: 'I Want to Know More',
         description:
-          'Review our supervised management framework, reporting standards, and intended service coverage.',
+          'Review our supervised management framework, reporting standards, and active service coverage.',
         ctaLabel: 'Explore Our Approach',
         to: '/about#approach',
         enquiryPreset: 'general' as const,
@@ -165,9 +165,9 @@ export const BRAND_DATA = {
     eyebrow: 'ABOUT SD CONSULTING',
     headline: 'STRUCTURED STEWARDSHIP FOR MODERN PROPERTY OWNERSHIP.',
     positioningSummary:
-      'SD Consulting is a pre-launch sole proprietorship based in Hyderabad, Telangana, dedicated to property management as its primary division and real estate consultancy as its secondary division.',
+      'SD Consulting is an operational sole proprietorship based in Hyderabad, Telangana, delivering structured property management as its primary practice and real estate consultancy as its secondary practice.',
     promise:
-      'Property ownership involves responsibilities beyond the initial purchase. It requires regular attention, proper documentation, tenant coordination, financial tracking, maintenance, communication and informed decisions. SD Consulting aims to bring these responsibilities together through an organised, owner-focused and transparent management approach.',
+      'Property ownership involves responsibilities beyond the initial purchase. It requires regular attention, proper documentation, tenant coordination, financial tracking, maintenance, communication and informed decisions. SD Consulting brings these responsibilities together through an organised, owner-focused and transparent management practice.',
     pillars: [
       'Responsibility',
       'Transparency',
@@ -179,8 +179,8 @@ export const BRAND_DATA = {
       'Long-term property care',
     ],
     disclosures: [
-      'SD Consulting is currently in its pre-launch stage in Hyderabad, Telangana, India, structured as a sole proprietorship.',
-      'All service descriptions represent intended capabilities and operational frameworks rather than historical portfolio counts or client testimonials.',
+      'SD Consulting operates in Hyderabad, Telangana, India as a dedicated sole proprietorship focused on property management and real estate consultancy.',
+      'Service scopes and fee terms are finalised individually after physical property assessment, ownership verification, and mutually agreed requirements.',
       'SD Consulting does not provide independent legal, tax, structural engineering, or regulated financial investment advice; qualified professionals should be engaged where statutory or legal verification is required.',
       'No guaranteed returns, rental yields, capital appreciation, automatic vendor selection, or automated bank payout claims are made.',
     ],

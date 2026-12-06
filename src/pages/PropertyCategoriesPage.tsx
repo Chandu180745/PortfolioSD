@@ -25,7 +25,7 @@ const BENTO_PILLARS = [
       'Gated communities',
       'Entire residential buildings',
     ],
-    note: 'Tailored for local homeowners, portfolio landlords, and NRI property owners.',
+    note: 'Tailored for local homeowners, multi-property owners, and NRI property owners.',
   },
   {
     title: 'Commercial',
@@ -120,7 +120,7 @@ export const PropertyCategoriesPage: React.FC = () => {
               <span>/</span>
               <span className="font-semibold text-[#FFFFFF]">Property Categories</span>
             </div>
-            <span>FOUR ASSET SECTORS · INTENDED SERVICE SCOPE</span>
+            <span>FOUR ASSET SECTORS · ACTIVE SERVICE COVERAGE</span>
           </div>
 
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
@@ -134,9 +134,9 @@ export const PropertyCategoriesPage: React.FC = () => {
               </RevealText>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#173F35] sm:text-lg">
-                SD Consulting structures its property management and real estate consultancy
-                capabilities across diverse asset types in Hyderabad. The categories below
-                illustrate our intended service scope, not existing managed inventory.
+                SD Consulting provides structured property management and real estate consultancy
+                across diverse asset types in Hyderabad. Explore the residential, commercial,
+                industrial, and land categories supported under our active practice.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3.5">

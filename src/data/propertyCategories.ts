@@ -92,7 +92,7 @@ export const PROPERTY_CATEGORIES_DATA: PropertyCategoryItem[] = [
     shortDescription: 'Multi-tenant commercial complexes, business premises, and standalone commercial buildings.',
     description:
       'Coordinated oversight of common-area maintenance, lift and equipment servicing coordination, vendor estimates, and multi-tenant documentation.',
-    managementAvailable: 'Common-area oversight, equipment maintenance coordination, and portfolio reporting.',
+    managementAvailable: 'Common-area oversight, equipment maintenance coordination, and consolidated reporting.',
     consultancyAvailable: 'Multi-unit commercial acquisition, leasing, and transaction coordination.',
     imageKey: 'hyderabadSkyline',
     enquiryType: 'property-management',

@@ -21,12 +21,12 @@ const OVERLAY_PREVIEWS: Record<
   '/about': {
     imageKey: 'landPlots',
     tag: 'Promise & Methodology',
-    summary: 'Governance principles, maintenance approvals, lifecycle & sample reports.',
+    summary: 'Governance principles, supervised maintenance approvals & scope disclosures.',
   },
   '/property-management': {
     imageKey: 'residentialApartments',
     tag: 'Primary Practice',
-    summary: '15 oversight modules, NRI remote coordination, coverage stages & proposed tiers.',
+    summary: '15 oversight modules, NRI remote coordination, coverage stages & tailored service tiers.',
   },
   '/real-estate-consultancy': {
     imageKey: 'commercialTower',

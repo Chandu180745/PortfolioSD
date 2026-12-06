@@ -1,16 +1,16 @@
 import React from 'react';
+import sdLogo from '@/assets/sd-logo.png';
 import { cn } from '@/lib/utils';
 
 export interface BrandLogoProps {
   variant?: 'wordmark' | 'monogram';
   tone?: 'dark' | 'light' | 'monochrome';
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
 }
 
 /**
- * Centralised temporary typographic & architectural brand mark for SD Consulting.
- * Replace this component's SVG / wordmark when final brand artwork is commissioned.
+ * Centralised official SD Consulting brand mark and dynamic wordmark component.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'wordmark',
@@ -20,23 +20,17 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 }) => {
   const palette = {
     light: {
-      frame: '#A77B4F',
-      pillar: '#173F35',
-      letters: '#F4F0E6',
+      badge: 'bg-[#FFFFFF] border border-[#A77B4F]/55 shadow-[0_2px_8px_rgba(0,0,0,0.28)]',
       wordmark: '#F4F0E6',
-      sub: '#B8AD9B',
+      sub: '#C2D6CD',
     },
     dark: {
-      frame: '#A77B4F',
-      pillar: '#173F35',
-      letters: '#173F35',
+      badge: 'bg-[#FFFFFF] border border-[#173F35]/20 shadow-[0_2px_8px_rgba(14,40,33,0.08)]',
       wordmark: '#101613',
       sub: '#173F35',
     },
     monochrome: {
-      frame: 'currentColor',
-      pillar: 'currentColor',
-      letters: 'currentColor',
+      badge: 'bg-[#FFFFFF] border border-current/20',
       wordmark: 'currentColor',
       sub: 'currentColor',
     },
@@ -46,57 +40,32 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     sm: 'h-8 w-8',
     md: 'h-10 w-10',
     lg: 'h-14 w-14',
+    xl: 'h-16 w-16',
   }[size];
 
   const wordmarkSizes = {
     sm: 'text-sm tracking-[0.22em]',
     md: 'text-base tracking-[0.26em]',
     lg: 'text-xl tracking-[0.3em]',
+    xl: 'text-2xl tracking-[0.32em]',
   }[size];
 
   return (
-    <span className={cn('inline-flex items-center gap-3 select-none', className)}>
-      <svg
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={cn(markSizes, 'shrink-0')}
-        aria-hidden="true"
+    <span className={cn('group/brand inline-flex items-center gap-3 select-none', className)}>
+      <span
+        className={cn(
+          'relative flex shrink-0 items-center justify-center overflow-hidden p-0.5 transition-transform duration-300 group-hover/brand:scale-[1.03]',
+          markSizes,
+          palette.badge
+        )}
       >
-        {/* Outer architectural lintel frame */}
-        <rect
-          x="2"
-          y="2"
-          width="44"
-          height="44"
-          stroke={palette.frame}
-          strokeWidth="1.25"
+        <img
+          src={sdLogo}
+          alt="SD Consulting official monogram"
+          decoding="async"
+          className="h-full w-full object-contain"
         />
-        {/* Inner structural corner columns */}
-        <path
-          d="M9 7V41M39 7V41"
-          stroke={palette.pillar}
-          strokeWidth="1"
-          strokeOpacity="0.65"
-        />
-        {/* Architectural base plinth */}
-        <line x1="9" y1="41" x2="39" y2="41" stroke={palette.frame} strokeWidth="1" />
-        {/* Monogram letters */}
-        <text
-          x="24"
-          y="29.5"
-          textAnchor="middle"
-          fill={palette.letters}
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: '18.5px',
-            fontWeight: 600,
-            letterSpacing: '0.1em',
-          }}
-        >
-          SD
-        </text>
-      </svg>
+      </span>
 
       {variant === 'wordmark' && (
         <span className="flex flex-col leading-none">
@@ -107,7 +76,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             SD CONSULTING
           </span>
           <span
-            className="mt-1 font-mono-tech text-[0.625rem] uppercase tracking-[0.22em] opacity-85"
+            className="mt-1 font-mono-tech text-[9px] tracking-[0.26em] uppercase opacity-85"
             style={{ color: palette.sub }}
           >
             HYDERABAD

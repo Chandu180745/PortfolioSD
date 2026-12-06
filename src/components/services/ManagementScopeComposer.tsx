@@ -202,7 +202,7 @@ export const ManagementScopeComposer: React.FC = () => {
             transition={{ duration: 0.3 }}
           >
             <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#C2D6CD] uppercase">
-              Suggested Proposed Alignment · {matchedPackage.code}
+              Recommended Tier Alignment · {matchedPackage.code}
             </span>
             <h3 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF]">
               {matchedPackage.name}

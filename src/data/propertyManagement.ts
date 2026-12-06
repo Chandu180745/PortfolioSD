@@ -161,7 +161,7 @@ export const PROPERTY_MANAGEMENT_SERVICES: ServiceCategoryItem[] = [
     relatedCategories: ['Residential', 'Commercial', 'Multi-Unit Buildings'],
     imageKey: 'commercialTower',
     ctaLabel: 'View Reporting Standards',
-    ctaTo: '/about#sample-report',
+    ctaTo: '/property-management#reports',
   },
   {
     id: 'property-inspections',
@@ -340,7 +340,7 @@ export const PROPERTY_MANAGEMENT_SERVICES: ServiceCategoryItem[] = [
     id: 'commercial-property-management',
     number: '11',
     title: 'Commercial Property Management',
-    subtitle: 'Office buildings, retail premises, and multi-property portfolios',
+    subtitle: 'Office buildings, retail premises, and multi-property holdings',
     description:
       'Coordinated administration for office spaces, retail showrooms, commercial complexes, entire commercial buildings, business premises, and multi-property holdings.',
     services: [
@@ -355,7 +355,7 @@ export const PROPERTY_MANAGEMENT_SERVICES: ServiceCategoryItem[] = [
       'Documentation management',
       'Inspection reporting',
     ],
-    relatedCategories: ['Office Buildings', 'Retail Spaces', 'Commercial Complexes', 'Portfolios'],
+    relatedCategories: ['Office Buildings', 'Retail Spaces', 'Commercial Complexes', 'Multi-Asset Holdings'],
     imageKey: 'hyderabadSkyline',
     ctaLabel: 'Enquire for Commercial Assets',
     ctaTo: '/contact?tab=property-management',
@@ -500,7 +500,7 @@ export const PROPERTY_MANAGEMENT_PACKAGES: PropertyManagementPackage[] = [
       'Property updates',
       'Documentation organisation',
     ],
-    scopeNote: 'Proposed scope; final inclusions depend on property category and agreed service scope.',
+    scopeNote: 'Tailored scope; final inclusions depend on property category and agreed service terms.',
     ctaLabel: 'REQUEST A PROPOSAL',
   },
   {
@@ -519,7 +519,7 @@ export const PROPERTY_MANAGEMENT_PACKAGES: PropertyManagementPackage[] = [
       'Maintenance coordination',
       'Monthly financial reporting',
     ],
-    scopeNote: 'Proposed scope; customisable by unit count, tenancy terms, and approval thresholds.',
+    scopeNote: 'Tailored scope; customisable by unit count, tenancy terms, and approval thresholds.',
     ctaLabel: 'REQUEST A PROPOSAL',
   },
   {
@@ -527,7 +527,7 @@ export const PROPERTY_MANAGEMENT_PACKAGES: PropertyManagementPackage[] = [
     code: 'TIER 03',
     name: 'PREMIUM COMPLETE PROPERTY MANAGEMENT',
     tagline: 'For property owners seeking broader property oversight.',
-    targetOwner: 'NRI owners, villas, multi-unit buildings, and comprehensive portfolios',
+    targetOwner: 'NRI owners, villas, multi-unit buildings, and multi-property holdings',
     inclusions: [
       'All Professional Rental Management services',
       'More comprehensive inspection coordination',
@@ -538,13 +538,13 @@ export const PROPERTY_MANAGEMENT_PACKAGES: PropertyManagementPackage[] = [
       'Comprehensive owner reporting',
       'Property lifecycle coordination',
     ],
-    scopeNote: 'Proposed scope; tailored during onboarding assessment without fixed preset pricing.',
+    scopeNote: 'Tailored scope; configured during onboarding assessment without rigid preset pricing.',
     ctaLabel: 'REQUEST A PROPOSAL',
   },
 ];
 
 export const ILLUSTRATIVE_INSPECTION_REPORT = {
-  bannerNote: 'ILLUSTRATIVE SAMPLE ONLY — FICTIONAL DEMONSTRATION DATA (PRE-LAUNCH PREVIEW)',
+  bannerNote: 'SAMPLE INSPECTION FORMAT — ILLUSTRATIVE DEMONSTRATION RECORD',
   propertyRef: 'DEMO-HYD-RES-014',
   propertyType: '3 BHK Apartment (Illustrative Example)',
   locality: 'Gachibowli, Hyderabad (Example)',
