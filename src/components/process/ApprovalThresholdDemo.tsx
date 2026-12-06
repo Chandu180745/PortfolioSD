@@ -35,7 +35,7 @@ export const ApprovalThresholdDemo: React.FC = () => {
   const current = SCENARIOS[activeIdx];
 
   return (
-    <div className="liquid-glass-white p-6 text-[#0E2821] sm:p-7">
+    <div className="liquid-glass-white flex h-full flex-col justify-between p-6 text-[#0E2821] sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#173F35]/15 pb-4">
         <div className="flex items-center gap-2.5">
           <ShieldCheck className="h-4 w-4 text-[#173F35]" />

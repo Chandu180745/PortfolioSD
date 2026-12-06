@@ -10,7 +10,6 @@ import {
   Landmark,
   Pause,
   Play,
-  ShieldCheck,
   Sparkles,
   Wrench,
 } from 'lucide-react';
@@ -655,11 +654,12 @@ export const AboutPage: React.FC = () => {
               </span>
             </div>
 
-            {/* Horizontal / Grid Connected Node Track */}
-            <div className="grid grid-cols-2 divide-x divide-y divide-[#173F35]/12 border-b border-[#173F35]/15 sm:grid-cols-4 lg:grid-cols-7 lg:divide-y-0">
+            {/* Horizontal / Grid Connected Node Track (Zero Empty Grid Cells at All Breakpoints) */}
+            <div className="grid grid-cols-2 divide-x divide-y divide-[#173F35]/12 border-b border-[#173F35]/15 sm:grid-cols-3 lg:grid-cols-7 lg:divide-y-0">
               {APPROACH_DATA.methodologyFlow.map((step, idx) => {
                 const active = idx === activeMethodIdx;
                 const completed = idx < activeMethodIdx;
+                const isLast = idx === APPROACH_DATA.methodologyFlow.length - 1;
                 return (
                   <button
                     key={step}
@@ -667,6 +667,7 @@ export const AboutPage: React.FC = () => {
                     onClick={() => setActiveMethodIdx(idx)}
                     className={cn(
                       'group relative flex flex-col justify-between p-4 text-left transition-colors sm:p-5',
+                      isLast && 'col-span-2 sm:col-span-3 lg:col-span-1',
                       active
                         ? 'bg-[#173F35] text-[#FFFFFF]'
                         : completed
@@ -751,85 +752,98 @@ export const AboutPage: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          {/* Lower Asymmetric Governance Charter + Approval Threshold Lab */}
-          <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Lower Equal-Height Governance Charter + Approval Threshold Lab (Zero Void Space) */}
+          <div className="mt-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
             {/* Left: Interactive 9-Point Supervised Authority Charter */}
-            <div className="border border-[#173F35]/20 bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-7 lg:col-span-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4">
-                <div>
-                  <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
-                    Nine-Point Authority Charter
-                  </p>
-                  <h3 className="mt-1 font-display text-2xl font-medium">
-                    Owner Control Safeguards
-                  </h3>
-                </div>
-                <ShieldCheck className="h-5 w-5 text-[#A77B4F]" />
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {PRINCIPLE_GROUPS.map((grp) => {
-                  const active = principleFilter === grp.id;
-                  return (
-                    <button
-                      key={grp.id}
-                      type="button"
-                      onClick={() => setPrincipleFilter(grp.id)}
-                      className={cn(
-                        'border px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] uppercase transition-colors',
-                        active
-                          ? 'border-[#A77B4F] bg-[#A77B4F] font-semibold text-[#101613]'
-                          : 'border-[#FFFFFF]/20 bg-[#173F35]/50 text-[#D8E7E0] hover:border-[#FFFFFF]/45'
-                      )}
-                    >
-                      {grp.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-4 space-y-2.5">
-                {filteredPrinciples.map((item) => (
-                  <div
-                    key={item.num}
-                    className="flex items-start justify-between gap-3 border border-[#FFFFFF]/12 bg-[#173F35]/45 px-3.5 py-3 transition-colors hover:border-[#A77B4F]/60"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="mt-0.5 font-mono-tech text-[10px] font-semibold text-[#E8CFA9]">
-                        {item.num}
-                      </span>
-                      <p className="text-xs leading-relaxed text-[#F4F0E6]">{item.text}</p>
-                    </div>
-                    <span className="hidden shrink-0 border border-[#FFFFFF]/15 px-2 py-0.5 font-mono-tech text-[8px] tracking-[0.14em] text-[#C2D6CD] uppercase sm:inline">
-                      {item.tag}
-                    </span>
+            <div className="flex flex-col justify-between border border-[#173F35]/20 bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-7 lg:col-span-6">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4">
+                  <div>
+                    <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
+                      Nine-Point Authority Charter
+                    </p>
+                    <h3 className="mt-1 font-display text-2xl font-medium">
+                      Owner Control Safeguards
+                    </h3>
                   </div>
-                ))}
+                  <div className="flex flex-wrap gap-1.5">
+                    {PRINCIPLE_GROUPS.map((grp) => {
+                      const active = principleFilter === grp.id;
+                      return (
+                        <button
+                          key={grp.id}
+                          type="button"
+                          onClick={() => setPrincipleFilter(grp.id)}
+                          className={cn(
+                            'border px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.14em] uppercase transition-colors',
+                            active
+                              ? 'border-[#A77B4F] bg-[#A77B4F] font-semibold text-[#101613]'
+                              : 'border-[#FFFFFF]/20 bg-[#173F35]/50 text-[#D8E7E0] hover:border-[#FFFFFF]/45'
+                          )}
+                        >
+                          {grp.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div
+                  className={cn(
+                    'mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2',
+                    filteredPrinciples.length % 2 === 1 && 'sm:[&>*:last-child]:col-span-2'
+                  )}
+                >
+                  {filteredPrinciples.map((item) => (
+                    <div
+                      key={item.num}
+                      className="flex items-start justify-between gap-2.5 border border-[#FFFFFF]/12 bg-[#173F35]/45 px-3.5 py-3 transition-colors hover:border-[#A77B4F]/60"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <span className="mt-0.5 font-mono-tech text-[10px] font-semibold text-[#E8CFA9]">
+                          {item.num}
+                        </span>
+                        <p className="text-xs leading-relaxed text-[#F4F0E6]">{item.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#FFFFFF]/15 pt-4 font-mono-tech text-[10px] uppercase">
+                <div className="bg-[#173F35]/55 px-3 py-2.5">
+                  <span className="block text-[9px] text-[#C2D6CD]">Approval Rule</span>
+                  <span className="mt-0.5 block font-semibold text-[#E8CFA9]">100% Owner Sign-Off</span>
+                </div>
+                <div className="bg-[#173F35]/55 px-3 py-2.5">
+                  <span className="block text-[9px] text-[#C2D6CD]">Vendor Dispatch</span>
+                  <span className="mt-0.5 block font-semibold text-[#FFFFFF]">Staff-Verified Only</span>
+                </div>
               </div>
             </div>
 
-            {/* Right: Interactive Approval Threshold Simulator */}
-            <div className="space-y-4 lg:col-span-7">
-              <div className="border border-[#173F35]/20 bg-[#FFFFFF] p-1">
+            {/* Right: Interactive Approval Threshold Simulator + Safeguards */}
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+              <div className="flex-1 border border-[#173F35]/20 bg-[#FFFFFF] p-1">
                 <ApprovalThresholdDemo />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
                   {
                     code: 'SAFEGUARD 01',
                     title: 'No Unauthorised Spend',
-                    copy: 'Estimates are shared and approved before significant maintenance proceeds.',
+                    copy: 'Estimates shared and approved before significant work proceeds.',
                   },
                   {
                     code: 'SAFEGUARD 02',
                     title: 'Human Vendor Selection',
-                    copy: 'Every technician and contractor is vetted and assigned manually by staff.',
+                    copy: 'Every technician is vetted and assigned manually by staff.',
                   },
                   {
                     code: 'SAFEGUARD 03',
                     title: 'Evidence-Backed Logs',
-                    copy: 'Invoices, receipts, and condition photos accompany monthly reporting.',
+                    copy: 'Invoices, receipts, and condition photos accompany statements.',
                   },
                 ].map((card) => (
                   <div

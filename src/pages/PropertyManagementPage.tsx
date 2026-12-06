@@ -5,7 +5,7 @@ import { Check, ShieldAlert, ArrowRight, Clock } from 'lucide-react';
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { RevealText } from '@/components/animations/RevealText';
 import { InteractiveServiceExplorer } from '@/components/services/InteractiveServiceExplorer';
-import { InspectionReportPreview } from '@/components/services/InspectionReportPreview';
+import { AssetOversightCommand } from '@/components/services/AssetOversightCommand';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
@@ -203,8 +203,8 @@ export const PropertyManagementPage: React.FC = () => {
                   },
                   {
                     num: '03',
-                    title: 'Condition & Ledger Demos',
-                    desc: 'Inspect illustrative monthly & room-level records.',
+                    title: 'Live Oversight Studio',
+                    desc: 'Inspect asset-by-asset verification zones & custody rules.',
                     href: '#reports',
                     tone: 'bg-[#173F35] text-[#FFFFFF] border-[#FFFFFF]/25',
                   },
@@ -545,19 +545,19 @@ export const PropertyManagementPage: React.FC = () => {
         </KineticScrollBand>
       </section>
 
-      {/* 4. Interactive Reporting Previews */}
+      {/* 4. Interactive Active Asset Oversight Command */}
       <section id="reports" className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
         <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] space-y-10 px-4 sm:px-6 lg:px-8">
           <div>
             <SectionHeader
               index="03"
-              title="TRANSPARENT CONDITION & FINANCIAL REPORTING."
-              description="Interactive previews below use clearly labelled demonstration records to illustrate our standard reporting formats."
+              title="ACTIVE ASSET OVERSIGHT. VERIFIED AT EVERY TOUCHPOINT."
+              description="Select a property profile to inspect how SD Consulting structures physical zone checks, preventive escalations, and owner-controlled record keeping."
               theme="botanical"
               align="split"
             />
             <div className="mt-8">
-              <InspectionReportPreview />
+              <AssetOversightCommand />
             </div>
           </div>
         </KineticScrollBand>
