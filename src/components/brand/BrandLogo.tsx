@@ -1,5 +1,6 @@
 import React from 'react';
-import sdLogo from '@/assets/sd-logo.png';
+import sdLogoDark from '@/assets/sd-logo.png';
+import sdLogoLight from '@/assets/sd-logo-light.png';
 import { cn } from '@/lib/utils';
 
 export interface BrandLogoProps {
@@ -10,7 +11,7 @@ export interface BrandLogoProps {
 }
 
 /**
- * Centralised official SD Consulting brand mark and dynamic wordmark component.
+ * Centralised official SD Consulting brand mark (transparent background) and dynamic wordmark.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'wordmark',
@@ -18,19 +19,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   className,
 }) => {
+  const isLightInk = tone === 'light';
+  const logoSrc = isLightInk ? sdLogoLight : sdLogoDark;
+
   const palette = {
     light: {
-      badge: 'bg-[#FFFFFF] border border-[#A77B4F]/55 shadow-[0_2px_8px_rgba(0,0,0,0.28)]',
       wordmark: '#F4F0E6',
       sub: '#C2D6CD',
     },
     dark: {
-      badge: 'bg-[#FFFFFF] border border-[#173F35]/20 shadow-[0_2px_8px_rgba(14,40,33,0.08)]',
       wordmark: '#101613',
       sub: '#173F35',
     },
     monochrome: {
-      badge: 'bg-[#FFFFFF] border border-current/20',
       wordmark: 'currentColor',
       sub: 'currentColor',
     },
@@ -52,20 +53,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   return (
     <span className={cn('group/brand inline-flex items-center gap-3 select-none', className)}>
-      <span
+      <img
+        src={logoSrc}
+        alt="SD Consulting official monogram"
+        decoding="async"
         className={cn(
-          'relative flex shrink-0 items-center justify-center overflow-hidden p-0.5 transition-transform duration-300 group-hover/brand:scale-[1.03]',
-          markSizes,
-          palette.badge
+          'shrink-0 object-contain transition-transform duration-300 group-hover/brand:scale-[1.04]',
+          markSizes
         )}
-      >
-        <img
-          src={sdLogo}
-          alt="SD Consulting official monogram"
-          decoding="async"
-          className="h-full w-full object-contain"
-        />
-      </span>
+      />
 
       {variant === 'wordmark' && (
         <span className="flex flex-col leading-none">

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import sdLogo from '@/assets/sd-logo.png';
+import sdLogoLight from '@/assets/sd-logo-light.png';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { cn } from '@/lib/utils';
 
@@ -75,14 +75,11 @@ export const ArchitecturalPreloader: React.FC<ArchitecturalPreloaderProps> = ({ 
       <div className="architectural-grid-lines pointer-events-none absolute inset-0 opacity-35" />
 
       <div className="relative flex flex-col items-center gap-6 px-6 text-center">
-        <div
-          ref={logoWrapRef}
-          className="border border-[#A77B4F]/60 bg-[#FFFFFF] p-2.5 shadow-[0_18px_44px_rgba(0,0,0,0.45)] opacity-0"
-        >
+        <div ref={logoWrapRef} className="opacity-0">
           <img
-            src={sdLogo}
+            src={sdLogoLight}
             alt="SD Consulting official logo"
-            className="h-20 w-20 object-contain"
+            className="h-22 w-22 object-contain"
           />
         </div>
 
