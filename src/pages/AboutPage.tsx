@@ -52,10 +52,17 @@ const ABOUT_LENSES = [
 
 export const AboutPage: React.FC = () => {
   useDocumentMeta({
-    title: 'About & Our Approach | SD Consulting — Hyderabad',
+    title: 'About SD Consulting | Supervised Property Stewardship — Hyderabad',
     description:
-      'Learn about SD Consulting, our brand promise, differentiators, supervised property management approach, maintenance and financial workflows, and reporting standards.',
+      'Learn about SD Consulting in Hyderabad—an owner-first property management & consultancy sole proprietorship built on transparency, documentation, and owner control.',
     canonicalPath: '/about',
+    keywords:
+      'About SD Consulting Hyderabad, Property Management Philosophy, Owner Authority Property Management, Transparent Asset Stewardship Telangana',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'About SD Consulting', path: '/about' },
+    ],
+    schemaType: 'AboutPage',
   });
 
   const reducedMotion = useReducedMotion();

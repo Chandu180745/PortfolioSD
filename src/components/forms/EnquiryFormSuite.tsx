@@ -27,11 +27,23 @@ export type AssetSectorId = 'residential' | 'commercial' | 'industrial' | 'land'
 
 const enquirySchema = z.object({
   enquiryMode: z.enum(['general', 'property-management', 'consultancy']),
-  name: z.string().trim().min(2, 'Please enter your full name (at least 2 characters).'),
-  email: z.string().trim().email('Please provide a valid email address.'),
-  phone: z.string().trim().optional(),
-  enquiryType: z.string().trim().min(1, 'Please select a topic or sector.'),
-  message: z.string().trim().min(10, 'Please share a brief note (at least 10 characters).'),
+  name: z
+    .string()
+    .trim()
+    .min(2, 'Please enter your full name (at least 2 characters).')
+    .max(120, 'Name must be 120 characters or fewer.'),
+  email: z
+    .string()
+    .trim()
+    .email('Please provide a valid email address.')
+    .max(160, 'Email must be 160 characters or fewer.'),
+  phone: z.string().trim().max(40, 'Phone number is too long.').optional(),
+  enquiryType: z.string().trim().min(1, 'Please select a topic or sector.').max(160),
+  message: z
+    .string()
+    .trim()
+    .min(10, 'Please share a brief note (at least 10 characters).')
+    .max(4000, 'Message must be 4000 characters or fewer.'),
 
   // Shared context telemetry fields
   sector: z.enum(['residential', 'commercial', 'industrial', 'land']),

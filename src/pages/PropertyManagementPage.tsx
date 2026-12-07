@@ -18,10 +18,17 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export const PropertyManagementPage: React.FC = () => {
   useDocumentMeta({
-    title: 'Property Management Services in Hyderabad | SD Consulting',
+    title: 'Property Management Services in Hyderabad | NRI & Owner Care — SD Consulting',
     description:
-      'Complete property management services in Hyderabad covering tenant sourcing, lease administration, rent reconciliation, inspections, maintenance coordination, and full ownership coverage.',
+      'End-to-end property management in Hyderabad for apartments, villas, commercial spaces, industrial sheds, plots & NRI owners—inspections, tenants, and rent ledgers.',
     canonicalPath: '/property-management',
+    keywords:
+      'Property Management Services Hyderabad, NRI Property Care India, Villa Apartment Management Hyderabad, Tenant Screening Hyderabad, Rent Reconciliation Ledger',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Property Management', path: '/property-management' },
+    ],
+    schemaType: 'ServicePage',
   });
 
   const [hoveredPackageId, setHoveredPackageId] = useState<string | null>(null);

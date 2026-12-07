@@ -35,13 +35,8 @@ jobs:
           VITE_BASE_PATH: /PortfolioSD/
         run: npm run build
 
-      - name: Add SPA fallback and static route entries for GitHub Pages
-        run: |
-          cp dist/index.html dist/404.html
-          for route in about our-approach property-management real-estate-consultancy property-categories locations contact; do
-            mkdir -p "dist/$route"
-            cp dist/index.html "dist/$route/index.html"
-          done
+      - name: Add SPA fallback and static SEO route entries for GitHub Pages
+        run: node scripts/generate-seo-routes.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

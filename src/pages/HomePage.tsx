@@ -20,8 +20,12 @@ export const HomePage: React.FC = () => {
   useDocumentMeta({
     title: 'SD Consulting | Property Management & Real Estate Consultancy in Hyderabad',
     description:
-      "Discover SD Consulting's property management and real estate consultancy services in Hyderabad. Explore residential, commercial, industrial and NRI property solutions.",
+      "SD Consulting delivers supervised residential, commercial, industrial, land and NRI property management plus real estate consultancy in Hyderabad.",
     canonicalPath: '/',
+    keywords:
+      'SD Consulting, Property Management Hyderabad, NRI Property Management Hyderabad, Real Estate Consultancy Hyderabad, Residential Property Care, Commercial Property Stewardship',
+    breadcrumbs: [{ name: 'Home', path: '/' }],
+    schemaType: 'WebPage',
   });
 
   const [hoveredDivision, setHoveredDivision] = useState<string | null>(null);

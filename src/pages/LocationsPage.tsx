@@ -123,10 +123,17 @@ const CORE_CORRIDOR_KEYS = [
 
 export const LocationsPage: React.FC = () => {
   useDocumentMeta({
-    title: 'Hyderabad Service Locations & Corridors | SD Consulting',
+    title: 'Hyderabad Property Management Areas & 5 Growth Corridors | SD Consulting',
     description:
-      'Explore SD Consulting’s property management and real estate consultancy coverage across 20 key localities in Hyderabad’s 5 growth corridors.',
+      'On-ground property management and real estate advisory across 20 Hyderabad localities including Gachibowli, Financial District, Kokapet, Jubilee Hills, Banjara Hills & Kompally.',
     canonicalPath: '/locations',
+    keywords:
+      'Gachibowli Property Management, Kokapet Financial District Property Manager, Jubilee Hills Real Estate Advisor, Kompally Shamshabad Property Oversight',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Hyderabad Locations', path: '/locations' },
+    ],
+    schemaType: 'CollectionPage',
   });
 
   const [focusedCorridor, setFocusedCorridor] = useState<CorridorFilter>('West Corridor');

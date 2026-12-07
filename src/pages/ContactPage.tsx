@@ -208,10 +208,17 @@ function getHyderabadTime(): string {
 
 export const ContactPage: React.FC = () => {
   useDocumentMeta({
-    title: 'Direct Dispatch Studio | Contact SD Consulting Hyderabad',
+    title: 'Contact SD Consulting Hyderabad | Property Management & Advisory Intake',
     description:
-      'Interactive sector-tuned intake studio for General Enquiry, Property Management, and Real Estate Consultancy in Hyderabad—dispatched directly to sdconsultingadvisory@gmail.com.',
+      'Submit a sector-tuned enquiry for General Consultation, Property Management Studio, or Real Estate Consultancy in Hyderabad—dispatched directly to SD Consulting.',
     canonicalPath: '/contact',
+    keywords:
+      'Contact SD Consulting Hyderabad, Hire Property Manager Hyderabad, NRI Property Management Enquiry, Hyderabad Real Estate Consultation',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact' },
+    ],
+    schemaType: 'ContactPage',
   });
 
   const [searchParams] = useSearchParams();

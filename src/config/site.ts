@@ -4,6 +4,7 @@ export const MAIN_WEBSITE_URL =
 export const SITE_CONFIG = {
   companyName: 'SD Consulting',
   shortMark: 'SD',
+  siteUrl: 'https://sdconsulting.in',
   tagline: 'YOUR PROPERTY. OUR RESPONSIBILITY.',
   email: 'sdconsultingadvisory@gmail.com',
   location: 'Hyderabad, Telangana, India',

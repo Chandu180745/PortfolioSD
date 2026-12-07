@@ -78,8 +78,15 @@ export const RealEstateConsultancyPage: React.FC = () => {
   useDocumentMeta({
     title: 'Real Estate Consultancy in Hyderabad | Buying, Selling & Leasing — SD Consulting',
     description:
-      'Property buying consultancy, selling assistance, rental consultancy, investment guidance, and NRI transaction coordination across residential, commercial, industrial, and land requirements in Hyderabad.',
+      'Structured property buying advisory, selling coordination, rental consultancy, and NRI transaction guidance across residential, commercial, industrial, and land assets in Hyderabad.',
     canonicalPath: '/real-estate-consultancy',
+    keywords:
+      'Real Estate Consultancy Hyderabad, Property Buying Advisor Hyderabad, Hyderabad Villa Flat Shortlisting, Commercial Leasing Consultancy, Land Parcel Advisory',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Real Estate Consultancy', path: '/real-estate-consultancy' },
+    ],
+    schemaType: 'ServicePage',
   });
 
   const [hoveredPortalIdx, setHoveredPortalIdx] = useState(0);
