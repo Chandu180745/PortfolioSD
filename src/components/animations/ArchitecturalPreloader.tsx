@@ -22,7 +22,7 @@ export const ArchitecturalPreloader: React.FC<ArchitecturalPreloaderProps> = ({ 
 
     const safetyTimer = window.setTimeout(() => {
       onComplete();
-    }, 1150);
+    }, 700);
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -35,24 +35,24 @@ export const ArchitecturalPreloader: React.FC<ArchitecturalPreloaderProps> = ({ 
       if (logoWrapRef.current) {
         tl.fromTo(
           logoWrapRef.current,
-          { opacity: 0, scale: 0.9, y: 10 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: 'power3.out' }
+          { opacity: 0, scale: 0.94, y: 6 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'power3.out' }
         );
       }
 
       if (wordmarkRef.current) {
         tl.fromTo(
           wordmarkRef.current,
-          { opacity: 0, y: 8 },
-          { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' },
-          '-=0.16'
+          { opacity: 0, y: 6 },
+          { opacity: 1, y: 0, duration: 0.18, ease: 'power3.out' },
+          '-=0.1'
         );
       }
 
       tl.to(containerRef.current, {
         clipPath: 'inset(0 0 100% 0)',
-        duration: 0.36,
-        delay: 0.14,
+        duration: 0.24,
+        delay: 0.06,
         ease: 'power4.inOut',
       });
     }, containerRef);

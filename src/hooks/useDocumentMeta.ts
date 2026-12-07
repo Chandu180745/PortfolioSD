@@ -6,6 +6,11 @@ interface BreadcrumbItem {
   path: string;
 }
 
+interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
 interface DocumentMetaOptions {
   title: string;
   description: string;
@@ -13,6 +18,7 @@ interface DocumentMetaOptions {
   keywords?: string;
   breadcrumbs?: BreadcrumbItem[];
   schemaType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'ServicePage';
+  faqs?: readonly FaqSchemaItem[];
 }
 
 export function useDocumentMeta({
@@ -22,6 +28,7 @@ export function useDocumentMeta({
   keywords,
   breadcrumbs,
   schemaType = 'WebPage',
+  faqs,
 }: DocumentMetaOptions): void {
   useEffect(() => {
     document.title = title;
@@ -117,9 +124,23 @@ export function useDocumentMeta({
       });
     }
 
+    if (faqs && faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
     jsonLdScript.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': graph,
     });
-  }, [title, description, canonicalPath, keywords, breadcrumbs, schemaType]);
+  }, [title, description, canonicalPath, keywords, breadcrumbs, schemaType, faqs]);
 }

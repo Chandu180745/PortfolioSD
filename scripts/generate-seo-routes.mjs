@@ -11,6 +11,7 @@ if (!fs.existsSync(baseIndexPath)) {
 
 const SITE_URL = 'https://sdconsulting.in';
 const baseHtml = fs.readFileSync(baseIndexPath, 'utf8');
+const isGhPages = process.env.GITHUB_PAGES === 'true' || process.argv.includes('--gh-pages');
 
 const ROUTE_SEO = [
   {
@@ -30,6 +31,28 @@ const ROUTE_SEO = [
     canonical: `${SITE_URL}/property-management`,
     crumbName: 'Property Management',
     schemaType: 'WebPage',
+    faqs: [
+      {
+        question: 'How does SD Consulting coordinate property maintenance for NRI owners in Hyderabad?',
+        answer:
+          'Every repair begins with an on-site check and a written cost estimate sent to the owner for approval before execution. SD Consulting staff manually supervise local vendors and provide before-and-after photographic verification once completed.',
+      },
+      {
+        question: 'Who holds tenant security deposits and collects rent?',
+        answer:
+          'Property owners retain 100% authority and direct custody over security deposits. Rent receipts, utility checks, and owner-approved expenses are reconciled monthly in clean itemised statements.',
+      },
+      {
+        question: 'Which types of properties are covered under property management?',
+        answer:
+          'SD Consulting manages apartments, villas, independent houses, offices, retail shops, warehouses, industrial sheds, and open land or plotted parcels across Hyderabad.',
+      },
+      {
+        question: 'Which areas in Hyderabad does SD Consulting service?',
+        answer:
+          'Active field supervision spans 20 key localities across five Hyderabad corridors—including Gachibowli, Financial District, Kokapet, HITEC City, Jubilee Hills, Banjara Hills, Kompally, Uppal, and Shamshabad.',
+      },
+    ],
   },
   {
     route: 'real-estate-consultancy',
@@ -39,6 +62,28 @@ const ROUTE_SEO = [
     canonical: `${SITE_URL}/real-estate-consultancy`,
     crumbName: 'Real Estate Consultancy',
     schemaType: 'WebPage',
+    faqs: [
+      {
+        question: 'What does SD Consulting cover under Real Estate Consultancy in Hyderabad?',
+        answer:
+          'Advisory covers requirement-led property buying support, owner-side selling coordination, residential and commercial rental consultancy, site walkthroughs, and multi-factor property shortlisting across Hyderabad.',
+      },
+      {
+        question: 'Does SD Consulting advise across residential, commercial, industrial, and land plots?',
+        answer:
+          'Yes. Consultancy mandates span gated community apartments, villas, office floorplates, retail units, industrial sheds/warehouses, and residential or commercial open plots across 20 Hyderabad localities.',
+      },
+      {
+        question: 'Can overseas NRI buyers or sellers coordinate shortlisting remotely?',
+        answer:
+          'Yes. SD Consulting prepares curated shortlists, arranges accompanied site visits or video walkthroughs with condition notes, and coordinates documentation readiness across US, UK, Gulf, and APAC time zones.',
+      },
+      {
+        question: 'How is Consultancy different from legal title advice or financial guarantees?',
+        answer:
+          'SD Consulting provides structured market evaluation, property comparison, walkthroughs, and transaction coordination without making exaggerated return claims or substituting independent legal title opinions.',
+      },
+    ],
   },
   {
     route: 'locations',
@@ -123,26 +168,42 @@ function buildRouteHtml(entry) {
     `<meta name="twitter:description" content="${safeDescAttr}" />`
   );
 
+  const graph = [
+    {
+      '@type': entry.schemaType,
+      '@id': `${entry.canonical}#webpage`,
+      url: entry.canonical,
+      name: entry.title,
+      description: entry.description,
+      isPartOf: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: entry.crumbName, item: entry.canonical },
+      ],
+    },
+  ];
+
+  if (entry.faqs && entry.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: entry.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
   const routeLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': entry.schemaType,
-        '@id': `${entry.canonical}#webpage`,
-        url: entry.canonical,
-        name: entry.title,
-        description: entry.description,
-        isPartOf: { '@id': `${SITE_URL}/#organization` },
-        inLanguage: 'en-IN',
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: entry.crumbName, item: entry.canonical },
-        ],
-      },
-    ],
+    '@graph': graph,
   });
 
   html = html.replace(
@@ -153,13 +214,27 @@ function buildRouteHtml(entry) {
   return html;
 }
 
+// Always write flat Apache-friendly /seo-routes/<route>.html files (used by Hostinger .htaccess)
+const seoRoutesDir = path.join(distDir, 'seo-routes');
+fs.mkdirSync(seoRoutesDir, { recursive: true });
+
 for (const entry of ROUTE_SEO) {
-  const targetDir = path.join(distDir, entry.route);
-  fs.mkdirSync(targetDir, { recursive: true });
-  fs.writeFileSync(path.join(targetDir, 'index.html'), buildRouteHtml(entry), 'utf8');
+  const html = buildRouteHtml(entry);
+  fs.writeFileSync(path.join(seoRoutesDir, `${entry.route}.html`), html, 'utf8');
+
+  if (isGhPages) {
+    const ghRouteDir = path.join(distDir, entry.route);
+    fs.mkdirSync(ghRouteDir, { recursive: true });
+    fs.writeFileSync(path.join(ghRouteDir, 'index.html'), html, 'utf8');
+  }
 }
 
-// Keep SPA 404 fallback cleanly synced for GitHub Pages direct deep links
-fs.copyFileSync(baseIndexPath, path.join(distDir, '404.html'));
+if (isGhPages) {
+  fs.copyFileSync(baseIndexPath, path.join(distDir, '404.html'));
+}
 
-console.log(`Generated ${ROUTE_SEO.length} pre-rendered SEO route HTML files + 404.html fallback.`);
+console.log(
+  `Generated ${ROUTE_SEO.length} Hostinger /seo-routes/*.html files${
+    isGhPages ? ' + GitHub Pages route directories & 404.html' : ''
+  }.`
+);

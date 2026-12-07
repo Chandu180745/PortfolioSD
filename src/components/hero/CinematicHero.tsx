@@ -46,6 +46,7 @@ export const CinematicHero: React.FC = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             loading="eager"
+            fetchPriority={plateIdx === 0 ? 'high' : 'auto'}
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />

@@ -36,7 +36,7 @@ jobs:
         run: npm run build
 
       - name: Add SPA fallback and static SEO route entries for GitHub Pages
-        run: node scripts/generate-seo-routes.mjs
+        run: GITHUB_PAGES=true node scripts/generate-seo-routes.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

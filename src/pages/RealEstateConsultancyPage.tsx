@@ -19,6 +19,7 @@ import {
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
+import { SeoFaqBand, type SeoFaqItem } from '@/components/sections/SeoFaqBand';
 import {
   CONSULTANCY_ASSET_PRACTICES,
   CONSULTANCY_CORE_DIVISIONS,
@@ -29,6 +30,29 @@ import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { cn } from '@/lib/utils';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import type { ArchitecturalImageKey } from '@/types';
+
+const CONSULTANCY_FAQS: readonly SeoFaqItem[] = [
+  {
+    question: 'What does SD Consulting cover under Real Estate Consultancy in Hyderabad?',
+    answer:
+      'Advisory covers requirement-led property buying support, owner-side selling coordination, residential and commercial rental consultancy, site walkthroughs, and multi-factor property shortlisting across Hyderabad.',
+  },
+  {
+    question: 'Does SD Consulting advise across residential, commercial, industrial, and land plots?',
+    answer:
+      'Yes. Consultancy mandates span gated community apartments, villas, office floorplates, retail units, industrial sheds/warehouses, and residential or commercial open plots across 20 Hyderabad localities.',
+  },
+  {
+    question: 'Can overseas NRI buyers or sellers coordinate shortlisting remotely?',
+    answer:
+      'Yes. SD Consulting prepares curated shortlists, arranges accompanied site visits or video walkthroughs with condition notes, and coordinates documentation readiness across US, UK, Gulf, and APAC time zones.',
+  },
+  {
+    question: 'How is Consultancy different from legal title advice or financial guarantees?',
+    answer:
+      'SD Consulting provides structured market evaluation, property comparison, walkthroughs, and transaction coordination without making exaggerated return claims or substituting independent legal title opinions.',
+  },
+];
 
 const HERO_PORTALS: {
   code: string;
@@ -87,6 +111,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
       { name: 'Real Estate Consultancy', path: '/real-estate-consultancy' },
     ],
     schemaType: 'ServicePage',
+    faqs: CONSULTANCY_FAQS,
   });
 
   const [hoveredPortalIdx, setHoveredPortalIdx] = useState(0);
@@ -769,6 +794,14 @@ export const RealEstateConsultancyPage: React.FC = () => {
           </div>
         </KineticScrollBand>
       </section>
+
+      <SeoFaqBand
+        sectionIndex="04"
+        heading="CONSULTANCY QUESTIONS FOR BUYERS, SELLERS &amp; NRIs."
+        description="Practical clarity on how SD Consulting coordinates shortlisting, site visits, leasing, and qualitative property decisions in Hyderabad."
+        items={CONSULTANCY_FAQS}
+        theme="light"
+      />
     </div>
   );
 };

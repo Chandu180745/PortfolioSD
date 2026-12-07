@@ -8,6 +8,7 @@ import { InteractiveServiceExplorer } from '@/components/services/InteractiveSer
 import { OwnershipCoverageArchitect } from '@/components/services/OwnershipCoverageArchitect';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
+import { SeoFaqBand, type SeoFaqItem } from '@/components/sections/SeoFaqBand';
 import {
   PROPERTY_MANAGEMENT_HERO,
   PROPERTY_MANAGEMENT_PACKAGES,
@@ -15,6 +16,29 @@ import {
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+
+const PM_FAQS: readonly SeoFaqItem[] = [
+  {
+    question: 'How does SD Consulting coordinate property maintenance for NRI owners in Hyderabad?',
+    answer:
+      'Every repair begins with an on-site check and a written cost estimate sent to the owner for approval before execution. SD Consulting staff manually supervise local vendors and provide before-and-after photographic verification once completed.',
+  },
+  {
+    question: 'Who holds tenant security deposits and collects rent?',
+    answer:
+      'Property owners retain 100% authority and direct custody over security deposits. Rent receipts, utility checks, and owner-approved expenses are reconciled monthly in clean itemised statements.',
+  },
+  {
+    question: 'Which types of properties are covered under property management?',
+    answer:
+      'SD Consulting manages apartments, villas, independent houses, offices, retail shops, warehouses, industrial sheds, and open land or plotted parcels across Hyderabad.',
+  },
+  {
+    question: 'Which areas in Hyderabad does SD Consulting service?',
+    answer:
+      'Active field supervision spans 20 key localities across five Hyderabad corridors—including Gachibowli, Financial District, Kokapet, HITEC City, Jubilee Hills, Banjara Hills, Kompally, Uppal, and Shamshabad.',
+  },
+];
 
 export const PropertyManagementPage: React.FC = () => {
   useDocumentMeta({
@@ -29,6 +53,7 @@ export const PropertyManagementPage: React.FC = () => {
       { name: 'Property Management', path: '/property-management' },
     ],
     schemaType: 'ServicePage',
+    faqs: PM_FAQS,
   });
 
   const [hoveredPackageId, setHoveredPackageId] = useState<string | null>(null);
@@ -327,6 +352,14 @@ export const PropertyManagementPage: React.FC = () => {
           </div>
         </KineticScrollBand>
       </section>
+
+      <SeoFaqBand
+        sectionIndex="04"
+        heading="FREQUENT QUESTIONS ON HYDERABAD PROPERTY MANAGEMENT."
+        description="Key operational answers for resident and NRI owners evaluating structured property supervision in Hyderabad."
+        items={PM_FAQS}
+        theme="botanical"
+      />
     </div>
   );
 };
