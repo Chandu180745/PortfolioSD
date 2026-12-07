@@ -158,8 +158,8 @@ export const VISITOR_JOURNEYS: VisitorJourney[] = [
     prompt: 'I am exploring property investment.',
     description: 'Compare residential vs. commercial considerations, ownership costs, and long-term suitability.',
     destinations: [
-      { label: 'Investment Guidance', to: '/real-estate-consultancy#investment' },
-      { label: 'Property Shortlisting & Comparison', to: '/real-estate-consultancy#comparison' },
+      { label: '6-Stage Advisory Process', to: '/real-estate-consultancy#consultancy-process' },
+      { label: 'Sector Consultancy Scope', to: '/real-estate-consultancy#sector-practice' },
     ],
     enquiryPreset: 'consultancy',
   },

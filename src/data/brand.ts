@@ -155,8 +155,8 @@ export const BRAND_DATA = {
         title: 'I Want to Know More',
         description:
           'Review our supervised management framework, reporting standards, and active service coverage.',
-        ctaLabel: 'Explore Our Approach',
-        to: '/about#approach',
+        ctaLabel: 'Explore Company Dossier',
+        to: '/about#company-dossier',
         enquiryPreset: 'general' as const,
       },
     ],

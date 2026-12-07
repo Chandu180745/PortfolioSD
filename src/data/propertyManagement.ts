@@ -224,8 +224,8 @@ export const PROPERTY_MANAGEMENT_SERVICES: ServiceCategoryItem[] = [
     ],
     relatedCategories: ['Apartments', 'Villas', 'Commercial Buildings', 'Industrial'],
     imageKey: 'residentialApartments',
-    ctaLabel: 'Explore Maintenance Workflow',
-    ctaTo: '/about#approach',
+    ctaLabel: 'View Company Dossier',
+    ctaTo: '/about#company-dossier',
   },
   {
     id: 'vendor-coordination',

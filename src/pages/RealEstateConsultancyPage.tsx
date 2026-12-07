@@ -19,15 +19,11 @@ import {
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
-import { ConsultancyComparisonPreview } from '@/components/services/ConsultancyComparisonPreview';
-import { ConsultancyDecisionLab } from '@/components/services/ConsultancyDecisionLab';
 import {
   CONSULTANCY_ASSET_PRACTICES,
   CONSULTANCY_CORE_DIVISIONS,
-  CONSULTANCY_EXECUTION_PILLARS,
   CONSULTANCY_HERO,
   CONSULTANCY_PROCESS_STEPS,
-  INVESTMENT_GUIDANCE,
 } from '@/data/realEstateConsultancy';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { cn } from '@/lib/utils';
@@ -64,9 +60,9 @@ const HERO_PORTALS: {
   },
   {
     code: '04',
-    title: 'Investment Guidance',
-    subtitle: 'Multi-factor qualitative comparison & clarity',
-    href: '#investment',
+    title: '6-Stage Process',
+    subtitle: 'Methodical workflow from brief to coordination',
+    href: '#consultancy-process',
     imageKey: 'landPlots',
   },
 ];
@@ -91,7 +87,6 @@ export const RealEstateConsultancyPage: React.FC = () => {
   const [activeSectorId, setActiveSectorId] = useState<string>(
     CONSULTANCY_ASSET_PRACTICES[0].id
   );
-  const [activePillarIdx, setActivePillarIdx] = useState(0);
   const [activeProcessIdx, setActiveProcessIdx] = useState(0);
   const [autoPlayProcess, setAutoPlayProcess] = useState(true);
 
@@ -123,7 +118,6 @@ export const RealEstateConsultancyPage: React.FC = () => {
   const activeDivision = CONSULTANCY_CORE_DIVISIONS[activeDivisionIdx];
   const divisionImage =
     ARCHITECTURAL_IMAGES[DIVISION_IMAGES[activeDivision.id] ?? 'residentialApartments'];
-  const activePillar = CONSULTANCY_EXECUTION_PILLARS[activePillarIdx];
   const activeStep = CONSULTANCY_PROCESS_STEPS[activeProcessIdx];
 
   return (
@@ -631,143 +625,13 @@ export const RealEstateConsultancyPage: React.FC = () => {
       </section>
 
       {/* =========================================================
-          3. INTERACTIVE DECISION INTELLIGENCE LAB (Crisp White)
+          3. KINETIC 6-STAGE METHODICAL PROCESS RIBBON (Dark Obsidian)
          ========================================================= */}
-      <section id="investment" className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-24">
-        <KineticScrollBand className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="03"
-            title={INVESTMENT_GUIDANCE.headline}
-            description="Test buyer lenses, inspect qualitative trade-offs across all 10 evaluation criteria, and compare residential, commercial, and land holding realities before committing."
-            theme="botanical"
-            align="split"
-          />
-          <div className="mt-10">
-            <ConsultancyDecisionLab />
-          </div>
-        </KineticScrollBand>
-      </section>
-
-      {/* =========================================================
-          4. INTERACTIVE EXECUTION PILLARS & SHORTLIST COMPARATOR (Mist)
-         ========================================================= */}
-      <section className="border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 sm:py-24">
-        <KineticScrollBand className="mx-auto max-w-[96rem] space-y-12 px-4 sm:px-6 lg:px-8">
-          <div>
-            <SectionHeader
-              index="04"
-              title="SHORTLISTING, SITE VISITS, DOCUMENTATION & NRI SUPPORT."
-              theme="botanical"
-              align="split"
-            />
-
-            {/* Interactive 5-Pillar Tab Deck */}
-            <div className="mt-8 border border-[#173F35]/20 bg-[#FFFFFF] shadow-[0_18px_46px_rgba(14,40,33,0.07)]">
-              <div className="grid grid-cols-1 border-b border-[#173F35]/15 sm:grid-cols-2 lg:grid-cols-5">
-                {CONSULTANCY_EXECUTION_PILLARS.map((pillar, idx) => {
-                  const active = idx === activePillarIdx;
-                  return (
-                    <button
-                      key={pillar.id}
-                      id={pillar.id}
-                      type="button"
-                      onClick={() => setActivePillarIdx(idx)}
-                      className={cn(
-                        'relative border-b border-[#173F35]/15 px-4 py-4 text-left transition-colors lg:border-r lg:border-b-0 lg:last:border-r-0',
-                        active
-                          ? 'text-[#FFFFFF]'
-                          : 'bg-[#FFFFFF] text-[#0E2821] hover:bg-[#173F35] hover:text-[#FFFFFF]'
-                      )}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="execution-pillar-tab"
-                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 bg-[#173F35]"
-                        />
-                      )}
-                      <span
-                        className={cn(
-                          'relative z-10 block font-mono-tech text-[0.6875rem] font-semibold',
-                          active ? 'text-[#E8CFA9]' : 'text-[#A77B4F]'
-                        )}
-                      >
-                        {pillar.number}
-                      </span>
-                      <span className="relative z-10 mt-1 block font-display text-lg font-medium leading-snug">
-                        {pillar.title}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activePillar.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1 gap-6 p-7 sm:p-9 lg:grid-cols-12"
-                >
-                  <div className="flex flex-col justify-between lg:col-span-5">
-                    <div>
-                      <span className="font-display text-5xl font-semibold text-[#A77B4F]">
-                        {activePillar.number}
-                      </span>
-                      <h3 className="mt-2 font-display text-3xl font-medium text-[#0E2821]">
-                        {activePillar.title}
-                      </h3>
-                      {activePillar.note && (
-                        <p className="mt-4 border-l-2 border-[#173F35] bg-[#F4F8F6] p-3.5 text-xs leading-relaxed text-[#173F35]">
-                          {activePillar.note}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-6">
-                      <Link
-                        to={`/contact?tab=consultancy&purpose=${encodeURIComponent(activePillar.title)}`}
-                        className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
-                      >
-                        <span>Enquire {activePillar.title.split(' ')[0]} Support</span>
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    </div>
-                  </div>
-
-                  <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
-                    {activePillar.services.map((srv, idx) => (
-                      <motion.li
-                        key={srv}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: Math.min(idx * 0.025, 0.22), duration: 0.24 }}
-                        className="flex items-start gap-2.5 border border-[#173F35]/15 bg-[#F4F8F6] px-4 py-3 text-xs text-[#0E2821] sm:text-sm"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#173F35]" />
-                        <span>{srv}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <ConsultancyComparisonPreview />
-        </KineticScrollBand>
-      </section>
-
-      {/* =========================================================
-          5. KINETIC 6-STAGE METHODICAL PROCESS RIBBON (Dark Obsidian)
-         ========================================================= */}
-      <section className="bg-[#081612] py-16 text-[#FFFFFF] sm:py-24">
+      <section id="consultancy-process" className="bg-[#081612] py-16 text-[#FFFFFF] sm:py-24">
         <KineticScrollBand className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 border-b border-[#FFFFFF]/15 pb-8 lg:flex-row lg:items-end">
             <SectionHeader
-              index="05"
+              index="03"
               title="SIX METHODICAL STAGES FROM REQUIREMENT TO COORDINATION."
               theme="dark"
             />

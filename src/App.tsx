@@ -18,7 +18,7 @@ const AppRoutes: React.FC = () => {
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/our-approach" element={<Navigate to="/about#approach" replace />} />
+        <Route path="/our-approach" element={<Navigate to="/about#company-dossier" replace />} />
         <Route path="/property-management" element={<PropertyManagementPage />} />
         <Route path="/real-estate-consultancy" element={<RealEstateConsultancyPage />} />
         <Route

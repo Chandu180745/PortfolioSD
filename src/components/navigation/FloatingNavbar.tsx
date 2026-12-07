@@ -48,8 +48,8 @@ const OVERLAY_PREVIEWS: Record<
 const MOBILE_QUICK_ANCHORS = [
   { label: '15 Capabilities', to: '/property-management#capabilities' },
   { label: 'Service Tiers', to: '/property-management#packages' },
-  { label: 'Decision Lab', to: '/real-estate-consultancy#investment' },
-  { label: 'Our Approach', to: '/about#approach' },
+  { label: '6-Stage Process', to: '/real-estate-consultancy#consultancy-process' },
+  { label: 'Company Dossier', to: '/about#company-dossier' },
 ] as const;
 
 export const FloatingNavbar: React.FC = () => {

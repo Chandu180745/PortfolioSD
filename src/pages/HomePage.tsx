@@ -76,8 +76,8 @@ export const HomePage: React.FC = () => {
                   trackingLocation="home-intro"
                 />
                 <ActionButton
-                  label="Our Approach"
-                  to="/about#approach"
+                  label="Company Dossier"
+                  to="/about#company-dossier"
                   variant="outline-dark"
                   trackingLocation="home-intro"
                 />

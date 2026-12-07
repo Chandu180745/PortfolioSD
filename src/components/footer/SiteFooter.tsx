@@ -108,18 +108,18 @@ export const SiteFooter: React.FC = () => {
               </li>
               <li>
                 <Link
-                  to="/real-estate-consultancy#investment"
+                  to="/real-estate-consultancy#consultancy-process"
                   className="transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  Investment Guidance
+                  6-Stage Process
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/real-estate-consultancy#comparison"
+                  to="/real-estate-consultancy#sector-practice"
                   className="transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  Shortlisting &amp; Comparison
+                  Sector Practice
                 </Link>
               </li>
             </ul>
@@ -137,10 +137,10 @@ export const SiteFooter: React.FC = () => {
               </li>
               <li>
                 <Link
-                  to="/about#approach"
+                  to="/about#company-dossier"
                   className="transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  Our Approach
+                  Company Dossier
                 </Link>
               </li>
               <li>

@@ -6,6 +6,7 @@ interface SlideDispatchButtonProps {
   label: string;
   isSubmitting: boolean;
   onDispatch: () => void;
+  hasValidationError?: boolean;
 }
 
 const HANDLE_SIZE_PX = 48;
@@ -15,6 +16,7 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
   label,
   isSubmitting,
   onDispatch,
+  hasValidationError = false,
 }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
@@ -131,7 +133,8 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
       onKeyDown={handleKeyDown}
       style={{ touchAction: 'none' }}
       className={cn(
-        'group relative flex h-14 w-full cursor-pointer items-center overflow-hidden border border-[#0E2821] bg-[#081612] select-none transition-colors sm:w-auto sm:min-w-[320px]',
+        'group relative flex h-14 w-full cursor-pointer items-center overflow-hidden border bg-[#081612] select-none transition-colors sm:w-auto sm:min-w-[330px]',
+        hasValidationError ? 'border-amber-500/85' : 'border-[#0E2821]',
         isSubmitting && 'cursor-wait opacity-90'
       )}
     >

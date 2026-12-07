@@ -1,83 +1,27 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Check,
-  CheckCircle2,
-  FileCheck2,
-  Landmark,
-  Pause,
-  Play,
+  Download,
+  FileText,
   Sparkles,
-  Wrench,
 } from 'lucide-react';
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { ArchitecturalFrameImage } from '@/components/animations/ArchitecturalFrameImage';
 import { ArchitecturalTicker } from '@/components/animations/ArchitecturalTicker';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
-import { ApprovalThresholdDemo } from '@/components/process/ApprovalThresholdDemo';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { BRAND_DATA } from '@/data/brand';
-import { APPROACH_DATA } from '@/data/approach';
 import { SITE_CONFIG } from '@/config/site';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { cn } from '@/lib/utils';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-
-const METHODOLOGY_PROTOCOLS = [
-  {
-    touchpoint: 'Initial Discovery Brief',
-    output: 'Property Profile & Owner Goals',
-    summary:
-      'Capture ownership structure, residency status (local or NRI), occupancy state, and primary asset priorities.',
-  },
-  {
-    touchpoint: 'On-Site Physical Walk',
-    output: 'Baseline Condition & Photo Log',
-    summary:
-      'Inspect structural surfaces, utilities, fixtures, and documentation readiness across the Hyderabad property.',
-  },
-  {
-    touchpoint: 'Mandate Alignment',
-    output: 'Signed Scope & Approval Thresholds',
-    summary:
-      'Define exact management responsibilities, inspection cadence, and expenditure approval limits before onboarding.',
-  },
-  {
-    touchpoint: 'Day-to-Day Operations',
-    output: 'Active Coordination & Tenant Desk',
-    summary:
-      'Serve as the structured single point of coordination for occupancy tracking, notices, and scheduled checks.',
-  },
-  {
-    touchpoint: 'Authorisation Gate',
-    output: 'Written Owner Sign-Off Record',
-    summary:
-      'Present written repair estimates and critical asset decisions directly to the owner prior to execution.',
-  },
-  {
-    touchpoint: 'Human-Supervised Work',
-    output: 'Before/After Visual Verification',
-    summary:
-      'Staff manually select local trade vendors, coordinate site access, and verify completion quality in person.',
-  },
-  {
-    touchpoint: 'Monthly Accounting',
-    output: 'Reconciled Statement & Archive',
-    summary:
-      'Deliver itemised rent reconciliation, approved expense invoices, and property status updates cleanly.',
-  },
-] as const;
-
-const PRINCIPLE_GROUPS = [
-  { id: 'all', label: 'All (09)' },
-  { id: 'authority', label: 'Owner Authority' },
-  { id: 'records', label: 'Cost & Records' },
-] as const;
 
 const ABOUT_LENSES = [
   {
@@ -118,33 +62,9 @@ export const AboutPage: React.FC = () => {
   const [selectedPillar, setSelectedPillar] = useState<string>(BRAND_DATA.about.pillars[0]);
   const [activeLensIdx, setActiveLensIdx] = useState<number>(0);
   const [activeDiffIdx, setActiveDiffIdx] = useState<number>(0);
-  const [activeMethodIdx, setActiveMethodIdx] = useState<number>(0);
-  const [principleFilter, setPrincipleFilter] = useState<'all' | 'authority' | 'records'>('all');
-  const [deckMode, setDeckMode] = useState<'split' | 'maintenance' | 'settlement'>('split');
-  const [maintStepIdx, setMaintStepIdx] = useState<number>(0);
-  const [finStepIdx, setFinStepIdx] = useState<number>(0);
-  const [autoCycleDeck, setAutoCycleDeck] = useState<boolean>(true);
 
   const activeLens = ABOUT_LENSES[activeLensIdx] ?? ABOUT_LENSES[0];
   const activeDiff = BRAND_DATA.differentiators[activeDiffIdx] ?? BRAND_DATA.differentiators[0];
-  const activeMethodStep = APPROACH_DATA.methodologyFlow[activeMethodIdx] ?? APPROACH_DATA.methodologyFlow[0];
-  const activeMethodMeta = METHODOLOGY_PROTOCOLS[activeMethodIdx] ?? METHODOLOGY_PROTOCOLS[0];
-
-  const activeMaintStep =
-    APPROACH_DATA.maintenanceApprovalSteps[maintStepIdx] ??
-    APPROACH_DATA.maintenanceApprovalSteps[0];
-  const activeFinStep =
-    APPROACH_DATA.financialReportingSteps[finStepIdx] ??
-    APPROACH_DATA.financialReportingSteps[0];
-
-  useEffect(() => {
-    if (!autoCycleDeck || reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setMaintStepIdx((prev) => (prev + 1) % APPROACH_DATA.maintenanceApprovalSteps.length);
-      setFinStepIdx((prev) => (prev + 1) % APPROACH_DATA.financialReportingSteps.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [autoCycleDeck, reducedMotion]);
 
   const stepPrinciple = (delta: number) => {
     setActiveDiffIdx(
@@ -152,19 +72,7 @@ export const AboutPage: React.FC = () => {
     );
   };
 
-  const filteredPrinciples = APPROACH_DATA.supervisedPrinciples
-    .map((text, idx) => ({
-      text,
-      num: String(idx + 1).padStart(2, '0'),
-      group: idx < 4 ? ('authority' as const) : ('records' as const),
-      tag:
-        idx < 4
-          ? 'OWNER AUTHORITY'
-          : idx === 5
-            ? 'MANUAL STAFF DISPATCH'
-            : 'DOCUMENTED AUDIT',
-    }))
-    .filter((item) => principleFilter === 'all' || item.group === principleFilter);
+  const dossierUrl = `${import.meta.env.BASE_URL}SD-Consulting-Company-Dossier.pdf`;
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
@@ -252,8 +160,8 @@ export const AboutPage: React.FC = () => {
 
               <div className="mt-8 flex flex-wrap gap-3.5">
                 <ActionButton
-                  label="Explore Our Approach"
-                  to="#approach"
+                  label="Company Dossier PDF"
+                  to="#company-dossier"
                   variant="primary"
                   trackingLocation="hero-about"
                 />
@@ -611,493 +519,122 @@ export const AboutPage: React.FC = () => {
         </KineticScrollBand>
       </section>
 
-      {/* 3. REDESIGNED: Architectural Command Blueprint & Live Governance Studio */}
+      {/* 3. Company Operations & Advisory Dossier Box */}
       <section
-        id="approach"
-        className="relative overflow-hidden border-b border-[#173F35]/15 bg-[#F4F0E6] py-16 text-[#101613] sm:py-24"
+        id="company-dossier"
+        className="border-b border-[#173F35]/15 bg-[#F4F0E6] py-14 text-[#0E2821] sm:py-16"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 12% 16%, rgba(23, 63, 53, 0.08) 0%, transparent 42%), radial-gradient(circle at 88% 84%, rgba(167, 123, 79, 0.12) 0%, transparent 44%)',
-          }}
-        />
-        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="03"
-            title="SUPERVISED MANAGEMENT. DOCUMENTED AT EVERY STEP."
-            description={APPROACH_DATA.introduction}
-            theme="light"
-            align="split"
-          />
-
-          {/* Interactive 7-Stage Connected Architectural Conduit */}
-          <div className="mt-10 border border-[#173F35]/20 bg-[#FFFFFF] shadow-[0_18px_46px_rgba(16,22,19,0.06)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#173F35]/15 bg-[#101613] px-5 py-3.5 text-[#F4F0E6] sm:px-7">
-              <div className="flex items-center gap-3">
-                <span className="h-2 w-2 rounded-full bg-[#A77B4F]" />
-                <span className="font-mono-tech text-[10px] tracking-[0.22em] uppercase">
-                  07-Stage Supervised Operating Conduit
-                </span>
-              </div>
-              <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
-                Stage 0{activeMethodIdx + 1} of 0{APPROACH_DATA.methodologyFlow.length} · Click to Inspect
-              </span>
-            </div>
-
-            {/* Horizontal / Grid Connected Node Track (Zero Empty Grid Cells at All Breakpoints) */}
-            <div className="grid grid-cols-2 divide-x divide-y divide-[#173F35]/12 border-b border-[#173F35]/15 sm:grid-cols-3 lg:grid-cols-7 lg:divide-y-0">
-              {APPROACH_DATA.methodologyFlow.map((step, idx) => {
-                const active = idx === activeMethodIdx;
-                const completed = idx < activeMethodIdx;
-                const isLast = idx === APPROACH_DATA.methodologyFlow.length - 1;
-                return (
-                  <button
-                    key={step}
-                    type="button"
-                    onClick={() => setActiveMethodIdx(idx)}
-                    className={cn(
-                      'group relative flex flex-col justify-between p-4 text-left transition-colors sm:p-5',
-                      isLast && 'col-span-2 sm:col-span-3 lg:col-span-1',
-                      active
-                        ? 'bg-[#173F35] text-[#FFFFFF]'
-                        : completed
-                          ? 'bg-[#EBF2EE] text-[#0E2821] hover:bg-[#D8E7E0]'
-                          : 'bg-[#FFFFFF] text-[#0E2821] hover:bg-[#F4F8F6]'
-                    )}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={cn(
-                          'font-display text-2xl font-semibold leading-none',
-                          active ? 'text-[#E8CFA9]' : 'text-[#A77B4F]'
-                        )}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <span
-                        className={cn(
-                          'h-2 w-2 rounded-full transition-colors',
-                          active
-                            ? 'bg-[#E8CFA9]'
-                            : completed
-                              ? 'bg-[#173F35]'
-                              : 'bg-[#173F35]/20 group-hover:bg-[#173F35]/60'
-                        )}
-                      />
-                    </div>
-                    <span className="mt-4 font-mono-tech text-[10px] font-semibold tracking-[0.14em] uppercase">
-                      {step}
+        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden border border-[#173F35]/20 bg-[#FFFFFF] shadow-[0_22px_56px_rgba(14,40,33,0.08)]">
+            <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+              {/* Left Narrative & Included Chapters */}
+              <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 border border-[#A77B4F]/40 bg-[#F4F0E6] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#8E653B] uppercase">
+                      <FileText className="h-3 w-3" />
+                      Company Dossier · 4-Page PDF Edition
                     </span>
-                    {active && (
-                      <span className="absolute right-0 bottom-0 left-0 h-[3px] bg-[#A77B4F]" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Live Stage Dossier Panel */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeMethodStep}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
-                className="grid grid-cols-1 items-center gap-6 bg-[#FFFFFF] p-6 sm:p-8 lg:grid-cols-12"
-              >
-                <div className="lg:col-span-6">
-                  <div className="flex items-center gap-2.5 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#A77B4F] uppercase">
-                    <span>Stage 0{activeMethodIdx + 1} Protocol</span>
-                    <span>·</span>
-                    <span className="text-[#173F35]">{activeMethodMeta.touchpoint}</span>
+                    <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
+                      SD Consulting · Hyderabad
+                    </span>
                   </div>
-                  <h3 className="mt-2 font-display text-3xl font-medium text-[#101613] sm:text-4xl">
-                    {activeMethodStep}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#173F35] sm:text-base">
-                    {activeMethodMeta.summary}
+
+                  <h2 className="mt-4 font-display text-2xl font-medium tracking-tight text-[#0E2821] sm:text-3xl">
+                    WANT TO EXPLORE OUR FULL OPERATIONAL METHODOLOGY &amp; CHARTER?
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#173F35]">
+                    Our complete operational playbook—covering the 9-point supervised charter,
+                    maintenance &amp; owner settlement governance, 07-gate onboarding, 16-point NRI
+                    remote oversight scope, and 10-dimension consultancy framework—is compiled into
+                    one illustrated company dossier.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-6">
-                  <div className="border border-[#173F35]/15 bg-[#F4F8F6] p-4">
-                    <p className="font-mono-tech text-[9px] tracking-[0.18em] text-[#265E50] uppercase">
-                      Owner Touchpoint
-                    </p>
-                    <p className="mt-1.5 text-sm font-semibold text-[#0E2821]">
-                      {activeMethodMeta.touchpoint}
-                    </p>
-                  </div>
-                  <div className="border border-[#173F35] bg-[#0E2821] p-4 text-[#FFFFFF]">
-                    <p className="font-mono-tech text-[9px] tracking-[0.18em] text-[#C2D6CD] uppercase">
-                      Documented Output
-                    </p>
-                    <p className="mt-1.5 text-sm font-semibold text-[#E8CFA9]">
-                      {activeMethodMeta.output}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Lower Equal-Height Governance Charter + Approval Threshold Lab (Zero Void Space) */}
-          <div className="mt-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-            {/* Left: Interactive 9-Point Supervised Authority Charter */}
-            <div className="flex flex-col justify-between border border-[#173F35]/20 bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-7 lg:col-span-6">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4">
-                  <h3 className="font-display text-2xl font-medium">
-                    Owner Control Safeguards
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {PRINCIPLE_GROUPS.map((grp) => {
-                      const active = principleFilter === grp.id;
-                      return (
-                        <button
-                          key={grp.id}
-                          type="button"
-                          onClick={() => setPrincipleFilter(grp.id)}
-                          className={cn(
-                            'border px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.14em] uppercase transition-colors',
-                            active
-                              ? 'border-[#A77B4F] bg-[#A77B4F] font-semibold text-[#101613]'
-                              : 'border-[#FFFFFF]/20 bg-[#173F35]/50 text-[#D8E7E0] hover:border-[#FFFFFF]/45'
-                          )}
-                        >
-                          {grp.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div
-                  className={cn(
-                    'mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2',
-                    filteredPrinciples.length % 2 === 1 && 'sm:[&>*:last-child]:col-span-2'
-                  )}
-                >
-                  {filteredPrinciples.map((item) => (
-                    <div
-                      key={item.num}
-                      className="flex items-start justify-between gap-2.5 border border-[#FFFFFF]/12 bg-[#173F35]/45 px-3.5 py-3 transition-colors hover:border-[#A77B4F]/60"
-                    >
-                      <div className="flex items-start gap-2.5">
-                        <span className="mt-0.5 font-mono-tech text-[10px] font-semibold text-[#E8CFA9]">
-                          {item.num}
-                        </span>
-                        <p className="text-xs leading-relaxed text-[#F4F0E6]">{item.text}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#FFFFFF]/15 pt-4 font-mono-tech text-[10px] uppercase">
-                <div className="bg-[#173F35]/55 px-3 py-2.5">
-                  <span className="block text-[9px] text-[#C2D6CD]">Approval Rule</span>
-                  <span className="mt-0.5 block font-semibold text-[#E8CFA9]">100% Owner Sign-Off</span>
-                </div>
-                <div className="bg-[#173F35]/55 px-3 py-2.5">
-                  <span className="block text-[9px] text-[#C2D6CD]">Vendor Dispatch</span>
-                  <span className="mt-0.5 block font-semibold text-[#FFFFFF]">Staff-Verified Only</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Interactive Approval Threshold Simulator + Safeguards */}
-            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
-              <div className="flex-1 border border-[#173F35]/20 bg-[#FFFFFF] p-1">
-                <ApprovalThresholdDemo />
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {[
-                  {
-                    code: 'SAFEGUARD 01',
-                    title: 'No Unauthorised Spend',
-                    copy: 'Estimates shared and approved before significant work proceeds.',
-                  },
-                  {
-                    code: 'SAFEGUARD 02',
-                    title: 'Human Vendor Selection',
-                    copy: 'Every technician is vetted and assigned manually by staff.',
-                  },
-                  {
-                    code: 'SAFEGUARD 03',
-                    title: 'Evidence-Backed Logs',
-                    copy: 'Invoices, receipts, and condition photos accompany statements.',
-                  },
-                ].map((card) => (
-                  <div
-                    key={card.code}
-                    className="border border-[#173F35]/18 bg-[#FFFFFF] p-4 shadow-[0_8px_22px_rgba(14,40,33,0.04)]"
-                  >
-                    <p className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#A77B4F] uppercase">
-                      {card.code}
-                    </p>
-                    <p className="mt-1.5 font-display text-lg font-medium text-[#0E2821]">
-                      {card.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#173F35]">{card.copy}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </KineticScrollBand>
-      </section>
-
-      {/* 4. REDESIGNED: Dual-Engine Synchronised Operations Deck (Maintenance × Settlements) */}
-      <section className="relative overflow-hidden border-b border-[#173F35]/20 bg-[#101613] py-16 text-[#F4F0E6] sm:py-24">
-        <div className="architectural-grid-lines pointer-events-none absolute inset-0 opacity-20" />
-        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeader
-              index="04"
-              title="HOW MAINTENANCE & OWNER SETTLEMENTS ARE COORDINATED."
-              description="Two parallel operational tracks—field maintenance execution and reconciled financial accounting—governed by written owner authorisation."
-              theme="dark"
-            />
-
-            {/* View Mode & Cycle Controls */}
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              {(
-                [
-                  { id: 'split', label: 'Dual Track View' },
-                  { id: 'maintenance', label: 'Maintenance (09)' },
-                  { id: 'settlement', label: 'Settlements (07)' },
-                ] as const
-              ).map((m) => {
-                const active = deckMode === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setDeckMode(m.id)}
-                    className={cn(
-                      'border px-3.5 py-2 font-mono-tech text-[10px] tracking-[0.16em] uppercase transition-colors',
-                      active
-                        ? 'border-[#A77B4F] bg-[#A77B4F] font-semibold text-[#101613]'
-                        : 'border-[#B8AD9B]/25 bg-[#173F35]/35 text-[#F4F0E6] hover:border-[#A77B4F]'
-                    )}
-                  >
-                    {m.label}
-                  </button>
-                );
-              })}
-              {!reducedMotion && (
-                <button
-                  type="button"
-                  onClick={() => setAutoCycleDeck((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 border border-[#B8AD9B]/30 bg-[#0E2821] px-3 py-2 font-mono-tech text-[10px] tracking-[0.16em] text-[#E8CFA9] uppercase transition-colors hover:border-[#A77B4F]"
-                >
-                  {autoCycleDeck ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-                  <span>{autoCycleDeck ? 'Live' : 'Paused'}</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Dual Engine Command Grid */}
-          <div
-            className={cn(
-              'mt-10 grid grid-cols-1 gap-8',
-              deckMode === 'split' ? 'lg:grid-cols-12' : 'lg:grid-cols-1'
-            )}
-          >
-            {/* TRACK A: Nine-Step Supervised Maintenance Execution */}
-            {(deckMode === 'split' || deckMode === 'maintenance') && (
-              <div
-                className={cn(
-                  'flex flex-col justify-between border border-[#B8AD9B]/25 bg-gradient-to-b from-[#152f27] to-[#0c1a15] p-6 sm:p-8',
-                  deckMode === 'split' && 'lg:col-span-6'
-                )}
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-4">
-                    <div className="flex items-center gap-2.5">
-                      <Wrench className="h-4 w-4 text-[#A77B4F]" />
-                      <span className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
-                        Track A · Field Execution (09 Steps)
-                      </span>
-                    </div>
-                    <span className="bg-[#0E2821] px-2.5 py-1 font-mono-tech text-[10px] text-[#C2D6CD]">
-                      Step {activeMaintStep.step} / 09
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-display text-2xl font-medium text-[#FFFFFF] sm:text-3xl">
-                    Nine-Step Supervised Maintenance Execution
-                  </h3>
-
-                  {/* Active Stage Spotlight */}
-                  <div className="mt-5 border border-[#A77B4F]/45 bg-[#0a1410]/85 p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#A77B4F] uppercase">
-                        Active Stage · {activeMaintStep.step}
-                      </span>
-                      <span className="font-mono-tech text-[9px] text-[#C2D6CD] uppercase">
-                        Human-Verified Flow
-                      </span>
-                    </div>
-                    <p className="mt-1.5 font-display text-xl text-[#FFFFFF]">
-                      {activeMaintStep.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#D8E7E0]">
-                      {activeMaintStep.detail}
-                    </p>
-                  </div>
-
-                  {/* Interactive 9-Step Ladder */}
-                  <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    {APPROACH_DATA.maintenanceApprovalSteps.map((item, idx) => {
-                      const active = idx === maintStepIdx;
-                      return (
-                        <button
-                          key={item.step}
-                          type="button"
-                          onClick={() => {
-                            setAutoCycleDeck(false);
-                            setMaintStepIdx(idx);
-                          }}
-                          className={cn(
-                            'flex flex-col justify-between border p-3 text-left transition-colors',
-                            active
-                              ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821]'
-                              : 'border-[#FFFFFF]/15 bg-[#0E2821]/55 text-[#F4F0E6] hover:border-[#A77B4F]/60'
-                          )}
-                        >
-                          <div className="flex items-center justify-between">
-                            <span
-                              className={cn(
-                                'font-mono-tech text-[10px] font-bold',
-                                active ? 'text-[#173F35]' : 'text-[#A77B4F]'
-                              )}
-                            >
-                              {item.step}
-                            </span>
-                            {active && <CheckCircle2 className="h-3.5 w-3.5 text-[#173F35]" />}
-                          </div>
-                          <span className="mt-2 text-xs font-medium leading-snug">
-                            {item.title}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-6 border-l-2 border-[#A77B4F] bg-[#0a1410]/70 p-4 text-xs leading-relaxed text-[#D8E7E0]">
-                  {APPROACH_DATA.maintenanceRuleNote}
-                </div>
-              </div>
-            )}
-
-            {/* TRACK B: Seven-Step Rent Reconciliation & Monthly Settlement Ledger */}
-            {(deckMode === 'split' || deckMode === 'settlement') && (
-              <div
-                className={cn(
-                  'flex flex-col justify-between border border-[#173F35]/20 bg-[#FFFFFF] p-6 text-[#0E2821] sm:p-8',
-                  deckMode === 'split' && 'lg:col-span-6'
-                )}
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#173F35]/15 pb-4">
-                    <div className="flex items-center gap-2.5">
-                      <Landmark className="h-4 w-4 text-[#173F35]" />
-                      <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                        Track B · Accounting &amp; Custody (07 Steps)
-                      </span>
-                    </div>
-                    <span className="bg-[#EBF2EE] px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#173F35]">
-                      Step {activeFinStep.step} / 07
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-display text-2xl font-medium text-[#0E2821] sm:text-3xl">
-                    Seven-Step Rent Reconciliation &amp; Monthly Settlement
-                  </h3>
-
-                  {/* Interactive Vertical Ledger Timeline */}
-                  <div className="mt-5 divide-y divide-[#173F35]/12 border border-[#173F35]/18">
-                    {APPROACH_DATA.financialReportingSteps.map((item, idx) => {
-                      const active = idx === finStepIdx;
-                      return (
-                        <button
-                          key={item.step}
-                          type="button"
-                          onClick={() => {
-                            setAutoCycleDeck(false);
-                            setFinStepIdx(idx);
-                          }}
-                          className={cn(
-                            'flex w-full items-start justify-between gap-4 px-4 py-3 text-left transition-colors',
-                            active
-                              ? 'bg-[#173F35] text-[#FFFFFF]'
-                              : 'bg-[#FFFFFF] text-[#0E2821] hover:bg-[#F4F8F6]'
-                          )}
-                        >
-                          <div className="flex items-start gap-3.5">
-                            <span
-                              className={cn(
-                                'mt-0.5 font-mono-tech text-xs font-bold',
-                                active ? 'text-[#E8CFA9]' : 'text-[#A77B4F]'
-                              )}
-                            >
-                              {item.step}
-                            </span>
-                            <div>
-                              <p className="text-sm font-semibold">{item.title}</p>
-                              <p
-                                className={cn(
-                                  'mt-0.5 text-xs leading-relaxed',
-                                  active ? 'text-[#D8E7E0]' : 'text-[#265E50]'
-                                )}
-                              >
-                                {item.detail}
-                              </p>
-                            </div>
-                          </div>
-                          <FileCheck2
-                            className={cn(
-                              'mt-0.5 h-4 w-4 shrink-0',
-                              active ? 'text-[#E8CFA9]' : 'text-[#173F35]/30'
-                            )}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-6 grid grid-cols-1 gap-2 border-t border-[#173F35]/15 pt-4 sm:grid-cols-3">
+                <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-[#173F35]/12 pt-5 sm:grid-cols-4">
                   {[
-                    'Owner Holds Security Deposit',
-                    'Bank-Reconciled Credits Only',
-                    'No Automated Bank Transfers',
-                  ].map((rule) => (
+                    { code: 'P.01', label: '9-Point Supervised Charter' },
+                    { code: 'P.02', label: 'Maintenance & Settlements' },
+                    { code: 'P.03', label: 'NRI 16-Point Oversight' },
+                    { code: 'P.04', label: 'Consultancy Intelligence' },
+                  ].map((chapter) => (
                     <div
-                      key={rule}
-                      className="flex items-center gap-2 bg-[#F4F8F6] px-3 py-2 text-[11px] font-medium text-[#0E2821]"
+                      key={chapter.code}
+                      className="border border-[#173F35]/12 bg-[#F4F8F6] px-3 py-2.5"
                     >
-                      <Check className="h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-                      <span>{rule}</span>
+                      <span className="block font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#A77B4F]">
+                        {chapter.code}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] font-medium text-[#0E2821]">
+                        {chapter.label}
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
-            )}
+
+              {/* Right Decorated Dossier Cover Preview & Action Buttons */}
+              <div className="relative flex flex-col justify-between overflow-hidden border-t border-[#173F35]/15 bg-[#0B1410] p-7 text-[#F4F0E6] sm:p-9 lg:col-span-5 lg:border-t-0 lg:border-l">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 85% 15%, rgba(167, 123, 79, 0.22) 0%, transparent 55%)',
+                  }}
+                />
+                {/* Gold Corner Registration Marks */}
+                <span className="pointer-events-none absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#A77B4F]/65" />
+                <span className="pointer-events-none absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#A77B4F]/65" />
+                <span className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#A77B4F]/65" />
+                <span className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#A77B4F]/65" />
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-4">
+                    <BrandLogo variant="wordmark" tone="light" size="sm" />
+                    <span className="border border-[#A77B4F]/50 bg-[#173F35]/60 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#E8CFA9] uppercase">
+                      PDF · 4 Pages
+                    </span>
+                  </div>
+
+                  <p className="mt-5 font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
+                    Official Practice Reference
+                  </p>
+                  <p className="mt-1.5 font-display text-2xl font-medium text-[#FFFFFF]">
+                    SD Consulting Company Dossier
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#C2D6CD]">
+                    Open in your browser or save a printable copy detailing how SD Consulting
+                    supervises residential, commercial, industrial, and land mandates.
+                  </p>
+                </div>
+
+                <div className="relative z-10 mt-7 flex flex-col gap-2.5 sm:flex-row">
+                  <a
+                    href={dossierUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 border border-[#A77B4F] bg-[#A77B4F] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#081612] uppercase transition-colors hover:bg-[#E8CFA9]"
+                  >
+                    <span>Know More · View Dossier</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={dossierUrl}
+                    download="SD-Consulting-Company-Dossier.pdf"
+                    className="inline-flex items-center justify-center gap-2 border border-[#FFFFFF]/25 bg-[#101C17] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#E8CFA9]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Save PDF</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </KineticScrollBand>
       </section>
 
-      {/* 5. Operational Transparency & Scope Charter (Clean Full-Width Redesign) */}
+      {/* 4. Operational Transparency & Scope Charter (Clean Full-Width Redesign) */}
       <section id="disclosures" className="bg-[#EBF2EE] py-16 text-[#0E2821] sm:py-22">
         <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 border border-[#173F35]/20 bg-[#FFFFFF] p-6 sm:p-10 lg:grid-cols-12">
