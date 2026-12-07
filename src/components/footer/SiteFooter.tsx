@@ -76,10 +76,10 @@ export const SiteFooter: React.FC = () => {
               </li>
               <li>
                 <Link
-                  to="/property-management#nri"
+                  to="/property-management#ownership-coverage"
                   className="transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  NRI Oversight
+                  Ownership Coverage
                 </Link>
               </li>
               <li>

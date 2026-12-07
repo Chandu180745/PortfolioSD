@@ -265,7 +265,7 @@ export const HomePage: React.FC = () => {
                   monthly statements for overseas property owners.
                 </p>
                 <Link
-                  to="/property-management#nri"
+                  to="/property-management#capabilities"
                   className="group mt-5 inline-flex items-center gap-2 font-mono-tech text-xs tracking-[0.18em] text-[#A77B4F] uppercase hover:text-[#F4F0E6]"
                 >
                   <span>Explore NRI Property Management</span>

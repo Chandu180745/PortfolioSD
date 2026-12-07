@@ -112,9 +112,9 @@ export const VISITOR_JOURNEYS: VisitorJourney[] = [
     prompt: 'I own property in India but live abroad.',
     description: 'Coordinate local oversight, tenant screening, photographic inspections, and monthly statements remotely.',
     destinations: [
-      { label: 'NRI Property Management', to: '/property-management#nri' },
+      { label: 'Property Management Scope', to: '/property-management#capabilities' },
       { label: 'NRI Real Estate Consultancy', to: '/real-estate-consultancy#nri-consultancy' },
-      { label: 'Reporting & Accountability', to: '/property-management#reports' },
+      { label: 'Ownership Stage Coverage', to: '/property-management#ownership-coverage' },
     ],
     enquiryPreset: 'property-management',
   },

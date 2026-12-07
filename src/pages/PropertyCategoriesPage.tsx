@@ -1,71 +1,14 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { RevealText } from '@/components/animations/RevealText';
 import { PropertyCategoryGallery } from '@/components/property-categories/PropertyCategoryGallery';
+import { OwnershipCoverageArchitect } from '@/components/services/OwnershipCoverageArchitect';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { cn } from '@/lib/utils';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-
-const BENTO_PILLARS = [
-  {
-    title: 'Residential',
-    imageKey: 'residentialApartments' as const,
-    spanClass: 'lg:col-span-7',
-    baseSurface: 'bg-[#FFFFFF] text-[#0E2821] border-[#173F35]/20',
-    isDarkBase: false,
-    items: [
-      'Apartments',
-      'Independent houses',
-      'Villas',
-      'Gated communities',
-      'Entire residential buildings',
-    ],
-    note: 'Tailored for local homeowners, multi-property owners, and NRI property owners.',
-  },
-  {
-    title: 'Commercial',
-    imageKey: 'commercialTower' as const,
-    spanClass: 'lg:col-span-5',
-    baseSurface: 'bg-[#173F35] text-[#FFFFFF] border-[#173F35]',
-    isDarkBase: true,
-    items: [
-      'Office spaces',
-      'Retail properties',
-      'Commercial complexes',
-      'Business premises',
-      'Entire commercial buildings',
-    ],
-    note: 'Structured around occupancy continuity, lease tracking, and common-area oversight.',
-  },
-  {
-    title: 'Industrial',
-    imageKey: 'industrialWarehouse' as const,
-    spanClass: 'lg:col-span-5',
-    baseSurface: 'bg-[#EBF2EE] text-[#0E2821] border-[#173F35]/25',
-    isDarkBase: false,
-    items: [
-      'Warehouses',
-      'Industrial buildings',
-      'Industrial plots',
-      'Manufacturing premises',
-    ],
-    note: 'Specialist safety certification and engineering audits require qualified professionals.',
-  },
-  {
-    title: 'Land',
-    imageKey: 'landPlots' as const,
-    spanClass: 'lg:col-span-7',
-    baseSurface: 'bg-[#0E2821] text-[#FFFFFF] border-[#0E2821]',
-    isDarkBase: true,
-    items: ['Residential plots', 'Commercial plots', 'Other land requirements'],
-    note: 'Periodic boundary observation, document organisation, and shortlisting coordination.',
-  },
-] as const;
 
 export const PropertyCategoriesPage: React.FC = () => {
   useDocumentMeta({
@@ -74,8 +17,6 @@ export const PropertyCategoriesPage: React.FC = () => {
       'Explore the residential, commercial, industrial, and land property categories SD Consulting intends to serve across Hyderabad.',
     canonicalPath: '/property-categories',
   });
-
-  const [focusedPillar, setFocusedPillar] = useState<string>('Residential');
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
@@ -157,15 +98,14 @@ export const PropertyCategoriesPage: React.FC = () => {
 
             {/* Right Quick Index Strip */}
             <div className="grid grid-cols-2 gap-3 lg:col-span-4">
-              {BENTO_PILLARS.map((item, idx) => (
+              {(['Residential', 'Commercial', 'Industrial', 'Land'] as const).map((title, idx) => (
                 <a
-                  key={item.title}
+                  key={title}
                   href="#typology-gallery"
-                  onClick={() => setFocusedPillar(item.title)}
                   className="border border-[#FFFFFF]/25 bg-[#173F35]/92 p-4 text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#0E2821]"
                 >
                   <span className="font-mono-tech text-[10px] opacity-75">0{idx + 1}</span>
-                  <p className="mt-1 font-display text-2xl font-medium">{item.title}</p>
+                  <p className="mt-1 font-display text-2xl font-medium">{title}</p>
                 </a>
               ))}
             </div>
@@ -193,160 +133,19 @@ export const PropertyCategoriesPage: React.FC = () => {
         </KineticScrollBand>
       </section>
 
-      {/* 2. Asymmetric 12-Column Architectural Bento Showcase */}
+      {/* 2. Redesigned Coverage Across Every Stage of Property Ownership */}
       <section className="bg-[#F4F8F6] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
+        <KineticScrollBand className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
             title="COVERAGE ACROSS EVERY STAGE OF PROPERTY OWNERSHIP."
-            description="Asymmetric architectural composition presenting covered asset classes across white and deep green surfaces."
+            description="Select an asset class to explore three-stage operational continuity from onboarding through ongoing supervision and tenant handover."
             theme="botanical"
             align="split"
           />
 
-          {/* Interactive Scope Emphasis Comparison Matrix */}
-          <div className="mt-8 border border-[#173F35]/20 bg-[#FFFFFF] p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/15 pb-3">
-              <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                Asset Coordination Focus Visualization
-              </span>
-              <span className="font-mono-tech text-[10px] text-[#265E50] uppercase">
-                Management Operations vs Advisory Shortlisting
-              </span>
-            </div>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                { label: 'Residential', mgmt: 85, consult: 70 },
-                { label: 'Commercial', mgmt: 78, consult: 82 },
-                { label: 'Industrial', mgmt: 68, consult: 75 },
-                { label: 'Land & Plots', mgmt: 62, consult: 88 },
-              ].map((stat) => (
-                <button
-                  key={stat.label}
-                  type="button"
-                  onClick={() =>
-                    setFocusedPillar(stat.label === 'Land & Plots' ? 'Land' : stat.label)
-                  }
-                  className="border border-[#173F35]/15 bg-[#F4F8F6] p-4 text-left transition-colors hover:border-[#173F35]"
-                >
-                  <p className="font-display text-lg font-medium text-[#0E2821]">{stat.label}</p>
-                  <div className="mt-2.5 space-y-1.5">
-                    <div className="flex items-center justify-between font-mono-tech text-[9px] text-[#173F35] uppercase">
-                      <span>Management</span>
-                      <span>Primary</span>
-                    </div>
-                    <div className="h-1.5 w-full bg-[#D8E7E0]">
-                      <div className="h-full bg-[#173F35]" style={{ width: `${stat.mgmt}%` }} />
-                    </div>
-                    <div className="flex items-center justify-between pt-1 font-mono-tech text-[9px] text-[#265E50] uppercase">
-                      <span>Consultancy</span>
-                      <span>Support</span>
-                    </div>
-                    <div className="h-1.5 w-full bg-[#D8E7E0]">
-                      <div className="h-full bg-[#265E50]" style={{ width: `${stat.consult}%` }} />
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {BENTO_PILLARS.map((group, idx) => {
-              const active = focusedPillar === group.title;
-              const img = ARCHITECTURAL_IMAGES[group.imageKey];
-              const isDark = group.isDarkBase || active;
-
-              return (
-                <motion.div
-                  key={group.title}
-                  layout
-                  whileHover={{ y: -4 }}
-                  onMouseEnter={() => setFocusedPillar(group.title)}
-                  onClick={() => setFocusedPillar(group.title)}
-                  transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-                  className={cn(
-                    'flex cursor-pointer flex-col justify-between overflow-hidden border transition-all duration-300',
-                    group.spanClass,
-                    active
-                      ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF] shadow-[0_24px_54px_rgba(14,40,33,0.22)]'
-                      : group.baseSurface
-                  )}
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-12">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0E2821] sm:col-span-5 sm:aspect-auto sm:min-h-[240px]">
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        loading="lazy"
-                        className={cn(
-                          'h-full w-full object-cover transition-transform duration-700',
-                          active ? 'scale-105' : 'opacity-90'
-                        )}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821]/75 via-transparent to-transparent" />
-                      <span className="absolute top-3 left-3 bg-[#FFFFFF] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#0E2821] uppercase">
-                        0{idx + 1} · {group.title}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
-                      <div>
-                        <h3 className="font-display text-3xl font-medium">{group.title}</h3>
-                        <ul
-                          className={cn(
-                            'mt-4 flex flex-wrap gap-2 border-t pt-4 text-xs',
-                            isDark ? 'border-[#FFFFFF]/20' : 'border-[#173F35]/15'
-                          )}
-                        >
-                          {group.items.map((item) => (
-                            <li
-                              key={item}
-                              className={cn(
-                                'border px-2.5 py-1',
-                                isDark
-                                  ? 'border-[#FFFFFF]/25 bg-[#173F35]/70 text-[#FFFFFF]'
-                                  : 'border-[#173F35]/20 bg-[#F4F8F6] text-[#0E2821]'
-                              )}
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div
-                        className={cn(
-                          'mt-6 border-t pt-4',
-                          isDark ? 'border-[#FFFFFF]/20' : 'border-[#173F35]/15'
-                        )}
-                      >
-                        <p
-                          className={cn(
-                            'text-xs leading-relaxed',
-                            isDark ? 'text-[#EBF2EE]' : 'text-[#173F35]'
-                          )}
-                        >
-                          {group.note}
-                        </p>
-                        <Link
-                          to={`/contact?category=${encodeURIComponent(group.title)}`}
-                          className={cn(
-                            'mt-4 inline-flex items-center gap-2 font-mono-tech text-[10px] font-semibold tracking-[0.18em] uppercase',
-                            isDark
-                              ? 'text-[#FFFFFF] hover:text-[#C2D6CD]'
-                              : 'text-[#173F35] hover:text-[#0E2821]'
-                          )}
-                        >
-                          <span>Enquire {group.title}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div className="mt-10">
+            <OwnershipCoverageArchitect />
           </div>
 
           <div className="mt-10 flex flex-wrap gap-4">

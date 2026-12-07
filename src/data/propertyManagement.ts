@@ -160,8 +160,8 @@ export const PROPERTY_MANAGEMENT_SERVICES: ServiceCategoryItem[] = [
     ],
     relatedCategories: ['Residential', 'Commercial', 'Multi-Unit Buildings'],
     imageKey: 'commercialTower',
-    ctaLabel: 'View Reporting Standards',
-    ctaTo: '/property-management#reports',
+    ctaLabel: 'Explore Ownership Coverage',
+    ctaTo: '/property-management#ownership-coverage',
   },
   {
     id: 'property-inspections',

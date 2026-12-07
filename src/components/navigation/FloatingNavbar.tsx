@@ -46,8 +46,8 @@ const OVERLAY_PREVIEWS: Record<
 };
 
 const MOBILE_QUICK_ANCHORS = [
-  { label: 'NRI Oversight', to: '/property-management#nri' },
-  { label: 'Safeguards', to: '/property-management#safeguards' },
+  { label: '15 Capabilities', to: '/property-management#capabilities' },
+  { label: 'Service Tiers', to: '/property-management#packages' },
   { label: 'Decision Lab', to: '/real-estate-consultancy#investment' },
   { label: 'Our Approach', to: '/about#approach' },
 ] as const;

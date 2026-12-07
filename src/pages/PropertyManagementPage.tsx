@@ -1,119 +1,30 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ArrowRight, Clock } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Check, ArrowRight } from 'lucide-react';
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { RevealText } from '@/components/animations/RevealText';
 import { InteractiveServiceExplorer } from '@/components/services/InteractiveServiceExplorer';
-import { AssetOversightCommand } from '@/components/services/AssetOversightCommand';
-import { OnboardingSafeguardsArchitecture } from '@/components/services/OnboardingSafeguardsArchitecture';
+import { OwnershipCoverageArchitect } from '@/components/services/OwnershipCoverageArchitect';
 import { ActionButton } from '@/components/animations/ActionButton';
-import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
 import {
-  NRI_PROPERTY_MANAGEMENT,
   PROPERTY_MANAGEMENT_HERO,
   PROPERTY_MANAGEMENT_PACKAGES,
 } from '@/data/propertyManagement';
-import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-
-const NRI_CORRIDORS = [
-  {
-    region: 'North America (EST / PST)',
-    delta: '+10.5 to +13.5 hrs offset',
-    challenge:
-      '10.5–13.5 hour time difference makes routine contractor and tenant follow-ups difficult.',
-    coordination:
-      'Scheduled photo inspection updates, consolidated monthly statements, and structured approval requests delivered asynchronously for review.',
-  },
-  {
-    region: 'United Kingdom & Europe (GMT / CET)',
-    delta: '+4.5 to +5.5 hrs offset',
-    challenge: 'Coordinating society dues, lease renewals, and preventive maintenance from abroad.',
-    coordination:
-      'Single point of Hyderabad coordination for lease timelines, estimate comparisons, and documented completion verification.',
-  },
-  {
-    region: 'Middle East & Singapore (GST / SGT)',
-    delta: '+1.5 to -2.5 hrs offset',
-    challenge:
-      'Frequent short travel windows or long-term overseas residence with vacant or rented units.',
-    coordination:
-      'Periodic property readiness visits, utility status checks, and move-in/move-out handover documentation.',
-  },
-] as const;
-
-const BENTO_PILLARS = [
-  {
-    title: 'Residential',
-    imageKey: 'residentialApartments' as const,
-    spanClass: 'lg:col-span-7',
-    baseSurface: 'bg-[#FFFFFF] text-[#0E2821] border-[#173F35]/20',
-    isDarkBase: false,
-    items: [
-      'Apartments',
-      'Independent houses',
-      'Villas',
-      'Gated communities',
-      'Entire residential buildings',
-    ],
-    note: 'Tailored for local homeowners, multi-property owners, and NRI property owners.',
-  },
-  {
-    title: 'Commercial',
-    imageKey: 'commercialTower' as const,
-    spanClass: 'lg:col-span-5',
-    baseSurface: 'bg-[#173F35] text-[#FFFFFF] border-[#173F35]',
-    isDarkBase: true,
-    items: [
-      'Office spaces',
-      'Retail properties',
-      'Commercial complexes',
-      'Business premises',
-      'Entire commercial buildings',
-    ],
-    note: 'Structured around occupancy continuity, lease tracking, and common-area oversight.',
-  },
-  {
-    title: 'Industrial',
-    imageKey: 'industrialWarehouse' as const,
-    spanClass: 'lg:col-span-5',
-    baseSurface: 'bg-[#EBF2EE] text-[#0E2821] border-[#173F35]/25',
-    isDarkBase: false,
-    items: [
-      'Warehouses',
-      'Industrial buildings',
-      'Industrial plots',
-      'Manufacturing premises',
-    ],
-    note: 'Specialist safety certification and engineering audits require qualified professionals.',
-  },
-  {
-    title: 'Land',
-    imageKey: 'landPlots' as const,
-    spanClass: 'lg:col-span-7',
-    baseSurface: 'bg-[#0E2821] text-[#FFFFFF] border-[#0E2821]',
-    isDarkBase: true,
-    items: ['Residential plots', 'Commercial plots', 'Other land requirements'],
-    note: 'Periodic boundary observation, document organisation, and shortlisting coordination.',
-  },
-] as const;
 
 export const PropertyManagementPage: React.FC = () => {
   useDocumentMeta({
     title: 'Property Management Services in Hyderabad | SD Consulting',
     description:
-      'Complete property management services in Hyderabad covering tenant sourcing, lease administration, rent reconciliation, inspections, maintenance coordination, and NRI property management.',
+      'Complete property management services in Hyderabad covering tenant sourcing, lease administration, rent reconciliation, inspections, maintenance coordination, and full ownership coverage.',
     canonicalPath: '/property-management',
   });
 
-  const [nriRegionIdx, setNriRegionIdx] = useState(0);
   const [hoveredPackageId, setHoveredPackageId] = useState<string | null>(null);
-  const [focusedPillar, setFocusedPillar] = useState<string>('Residential');
-  const activeRegion = NRI_CORRIDORS[nriRegionIdx];
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
@@ -184,23 +95,23 @@ export const PropertyManagementPage: React.FC = () => {
                   },
                   {
                     num: '02',
-                    title: 'NRI Global Oversight',
-                    desc: 'Time-zone bridged local supervision & photo logs.',
-                    href: '#nri',
+                    title: 'Scope & Service Tiers',
+                    desc: 'Compare tailored packages for your property profile.',
+                    href: '#packages',
                     tone: 'bg-[#173F35] text-[#FFFFFF] border-[#FFFFFF]/25',
                   },
                   {
                     num: '03',
-                    title: 'Live Oversight Studio',
-                    desc: 'Inspect asset-by-asset verification zones & custody rules.',
-                    href: '#reports',
+                    title: 'Ownership Coverage',
+                    desc: 'Explore Residential, Commercial, Industrial & Land lifecycle stages.',
+                    href: '#ownership-coverage',
                     tone: 'bg-[#173F35] text-[#FFFFFF] border-[#FFFFFF]/25',
                   },
                   {
                     num: '04',
-                    title: 'Scope & Service Tiers',
-                    desc: 'Compare tailored packages for your property profile.',
-                    href: '#packages',
+                    title: 'Request Custom Brief',
+                    desc: 'Submit your asset profile directly to our Hyderabad intake desk.',
+                    href: '/contact?tab=property-management',
                     tone: 'bg-[#EBF2EE] text-[#0E2821]',
                   },
                 ].map((quad) => (
@@ -250,213 +161,11 @@ export const PropertyManagementPage: React.FC = () => {
         </KineticScrollBand>
       </section>
 
-      {/* 2. Split-Viewport NRI Meridian Bridge (Half Deep Evergreen / Half Crisp White) */}
-      <section id="nri" className="border-b border-[#173F35]/20 bg-[#FFFFFF]">
-        <div className="mx-auto grid max-w-[100rem] grid-cols-1 lg:grid-cols-12">
-          {/* Deep Forest Left Chamber */}
-          <div className="flex flex-col justify-between bg-gradient-to-br from-[#0E2821] via-[#173F35] to-[#101613] px-6 py-16 text-[#FFFFFF] sm:px-10 lg:col-span-5 lg:py-20">
-            <div>
-              <h2 className="font-display text-4xl leading-[1.04] font-medium text-[#FFFFFF] sm:text-5xl">
-                {NRI_PROPERTY_MANAGEMENT.headline}
-              </h2>
-
-              <p className="mt-5 text-base leading-relaxed text-[#EBF2EE]">
-                {NRI_PROPERTY_MANAGEMENT.description}
-              </p>
-
-              {/* Time-Zone Meridian SVG Network & Context Console */}
-              <div className="mt-7 border border-[#FFFFFF]/20 bg-[#0E2821]/85 p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
-                    <Clock className="h-3.5 w-3.5" />
-                    <span>Remote Coordination Meridian</span>
-                  </div>
-                  <span className="font-mono-tech text-[10px] text-[#FFFFFF]">
-                    {activeRegion.delta}
-                  </span>
-                </div>
-
-                {/* Live Meridian Arc Vector */}
-                <svg
-                  viewBox="0 0 300 54"
-                  className="mt-3 h-12 w-full overflow-visible"
-                  aria-hidden="true"
-                >
-                  <line
-                    x1="20"
-                    y1="42"
-                    x2="280"
-                    y2="42"
-                    stroke="rgba(255,255,255,0.18)"
-                    strokeWidth="1"
-                  />
-                  <motion.path
-                    key={activeRegion.region}
-                    d="M 24 42 Q 150 -8 276 42"
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth="1.5"
-                    strokeDasharray="340"
-                    initial={{ strokeDashoffset: 340, opacity: 0.4 }}
-                    animate={{ strokeDashoffset: 0, opacity: 0.95 }}
-                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                  <circle cx="24" cy="42" r="3.5" fill="#C2D6CD" />
-                  <circle cx="276" cy="42" r="4" fill="#FFFFFF" />
-                  <text x="18" y="53" fill="#C2D6CD" fontSize="8" fontFamily="monospace">
-                    OVERSEAS OWNER
-                  </text>
-                  <text x="225" y="53" fill="#FFFFFF" fontSize="8" fontFamily="monospace">
-                    HYDERABAD DESK
-                  </text>
-                </svg>
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {NRI_CORRIDORS.map((item, idx) => {
-                    const active = idx === nriRegionIdx;
-                    return (
-                      <button
-                        key={item.region}
-                        type="button"
-                        onClick={() => setNriRegionIdx(idx)}
-                        className={cn(
-                          'border px-2.5 py-1 font-mono-tech text-[10px] transition-colors',
-                          active
-                            ? 'border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#0E2821]'
-                            : 'border-[#FFFFFF]/25 text-[#EBF2EE] hover:border-[#FFFFFF]'
-                        )}
-                      >
-                        {item.region.split(' (')[0]}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeRegion.region}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22 }}
-                    className="mt-4 space-y-2 border-t border-[#FFFFFF]/15 pt-3.5 text-xs"
-                  >
-                    <p className="text-[#C2D6CD]">{activeRegion.challenge}</p>
-                    <p className="font-medium text-[#FFFFFF]">{activeRegion.coordination}</p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className="mt-5 border-l-2 border-[#FFFFFF] bg-[#173F35]/60 p-4 text-xs leading-relaxed text-[#EBF2EE]">
-                {NRI_PROPERTY_MANAGEMENT.disclaimer}
-              </div>
-            </div>
-
-            <div className="mt-8">
-              <Link
-                to="/contact?tab=property-management&source=nri"
-                className="inline-flex items-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-6 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
-              >
-                <span>{NRI_PROPERTY_MANAGEMENT.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Crisp Pure White Right 16-Point Oversight Matrix + Residential Preview */}
-          <div className="bg-[#FFFFFF] px-6 py-16 sm:px-10 lg:col-span-7 lg:py-20">
-            <div className="mb-6 grid grid-cols-1 items-center gap-5 border border-[#173F35]/20 bg-[#F4F8F6] p-4 sm:grid-cols-12">
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#0E2821] sm:col-span-5">
-                <img
-                  src={ARCHITECTURAL_IMAGES.residentialApartments.src}
-                  alt={ARCHITECTURAL_IMAGES.residentialApartments.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="sm:col-span-7">
-                <p className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                  Documented Remote Visibility
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#265E50]">
-                  Time-stamped photographic inspections, tenant milestone alerts, and reconciled
-                  owner statements structured for asynchronous NRI review.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/20 pb-4">
-              <p className="font-mono-tech text-[11px] font-semibold tracking-[0.22em] text-[#173F35] uppercase">
-                16-Point NRI Coordination Scope
-              </p>
-              <span className="bg-[#EBF2EE] px-2.5 py-1 font-mono-tech text-[10px] font-medium text-[#173F35] uppercase">
-                Hyderabad Ground Execution
-              </span>
-            </div>
-
-            <StaggerGrid stagger={0.03} className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {NRI_PROPERTY_MANAGEMENT.services.map((service, idx) => (
-                <motion.div
-                  key={service}
-                  whileHover={{ x: 4 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  className={cn(
-                    'flex items-center gap-3 border border-[#173F35]/15 px-4 py-3.5 text-sm text-[#0E2821] transition-colors hover:border-[#173F35]',
-                    idx % 2 === 0 ? 'bg-[#FFFFFF]' : 'bg-[#EBF2EE]/65'
-                  )}
-                >
-                  <span className="font-mono-tech text-[10px] font-semibold text-[#173F35]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span>{service}</span>
-                </motion.div>
-              ))}
-            </StaggerGrid>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Interactive Onboarding, Maintenance & Financial Safeguards Architecture */}
-      <section id="safeguards" className="border-b border-[#173F35]/15 bg-[#EBF2EE] py-16 sm:py-22">
+      {/* 2. Architectural Tier Podium (Staggered White/Green Tiers) */}
+      <section id="packages" className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-24">
         <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="02"
-            title="ONBOARDING, MAINTENANCE & FINANCIAL SAFEGUARDS."
-            description="Inspect how assets enter management, how repairs pass mandatory owner approval and manual staff vetting, and how owner deposits and credits remain protected."
-            theme="botanical"
-            align="split"
-          />
-
-          <div className="mt-10">
-            <OnboardingSafeguardsArchitecture />
-          </div>
-        </KineticScrollBand>
-      </section>
-
-      {/* 4. Interactive Active Asset Oversight Command */}
-      <section id="reports" className="border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] space-y-10 px-4 sm:px-6 lg:px-8">
-          <div>
-            <SectionHeader
-              index="03"
-              title="ACTIVE ASSET OVERSIGHT. VERIFIED AT EVERY TOUCHPOINT."
-              description="Select a property profile to inspect how SD Consulting structures physical zone checks, preventive escalations, and owner-controlled record keeping."
-              theme="botanical"
-              align="split"
-            />
-            <div className="mt-8">
-              <AssetOversightCommand />
-            </div>
-          </div>
-        </KineticScrollBand>
-      </section>
-
-      {/* 5. Architectural Tier Podium (Staggered White/Green Tiers) */}
-      <section id="packages" className="bg-[#F4F8F6] py-16 sm:py-24">
-        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="04"
             title="STRUCTURED PACKAGES TAILORED TO YOUR PROPERTY."
             description="Service packages are tailored to each property without rigid preset pricing. Actual scope and fee terms depend on property category, location, and agreed requirements."
             theme="botanical"
@@ -580,160 +289,19 @@ export const PropertyManagementPage: React.FC = () => {
         </KineticScrollBand>
       </section>
 
-      {/* 6. Coverage Across Every Stage of Property Ownership */}
-      <section id="ownership-coverage" className="border-t border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
+      {/* 3. Redesigned Coverage Across Every Stage of Property Ownership */}
+      <section id="ownership-coverage" className="bg-[#EBF2EE] py-16 sm:py-22">
         <KineticScrollBand className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            index="05"
+            index="03"
             title="COVERAGE ACROSS EVERY STAGE OF PROPERTY OWNERSHIP."
-            description="Asymmetric architectural composition presenting covered asset classes across white and deep green surfaces."
+            description="Select an asset class to explore three-stage operational continuity from onboarding through ongoing supervision and tenant handover."
             theme="botanical"
             align="split"
           />
 
-          {/* Interactive Scope Emphasis Comparison Matrix */}
-          <div className="mt-8 border border-[#173F35]/20 bg-[#FFFFFF] p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/15 pb-3">
-              <span className="font-mono-tech text-[0.6875rem] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                Asset Coordination Focus Visualization
-              </span>
-              <span className="font-mono-tech text-[0.6875rem] text-[#265E50] uppercase">
-                Management Operations vs Advisory Shortlisting
-              </span>
-            </div>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                { label: 'Residential', mgmt: 85, consult: 70 },
-                { label: 'Commercial', mgmt: 78, consult: 82 },
-                { label: 'Industrial', mgmt: 68, consult: 75 },
-                { label: 'Land & Plots', mgmt: 62, consult: 88 },
-              ].map((stat) => (
-                <button
-                  key={stat.label}
-                  type="button"
-                  onClick={() =>
-                    setFocusedPillar(stat.label === 'Land & Plots' ? 'Land' : stat.label)
-                  }
-                  className="border border-[#173F35]/15 bg-[#F4F8F6] p-4 text-left transition-colors hover:border-[#173F35]"
-                >
-                  <p className="font-display text-lg font-medium text-[#0E2821]">{stat.label}</p>
-                  <div className="mt-2.5 space-y-1.5">
-                    <div className="flex items-center justify-between font-mono-tech text-[0.625rem] text-[#173F35] uppercase">
-                      <span>Management</span>
-                      <span>Primary</span>
-                    </div>
-                    <div className="h-1.5 w-full bg-[#D8E7E0]">
-                      <div className="h-full bg-[#173F35]" style={{ width: `${stat.mgmt}%` }} />
-                    </div>
-                    <div className="flex items-center justify-between pt-1 font-mono-tech text-[0.625rem] text-[#265E50] uppercase">
-                      <span>Consultancy</span>
-                      <span>Support</span>
-                    </div>
-                    <div className="h-1.5 w-full bg-[#D8E7E0]">
-                      <div className="h-full bg-[#265E50]" style={{ width: `${stat.consult}%` }} />
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {BENTO_PILLARS.map((group, idx) => {
-              const active = focusedPillar === group.title;
-              const img = ARCHITECTURAL_IMAGES[group.imageKey];
-              const isDark = group.isDarkBase || active;
-
-              return (
-                <motion.div
-                  key={group.title}
-                  layout
-                  whileHover={{ y: -4 }}
-                  onMouseEnter={() => setFocusedPillar(group.title)}
-                  onClick={() => setFocusedPillar(group.title)}
-                  transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-                  className={cn(
-                    'flex cursor-pointer flex-col justify-between overflow-hidden border transition-all duration-300',
-                    group.spanClass,
-                    active
-                      ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF] shadow-[0_24px_54px_rgba(14,40,33,0.22)]'
-                      : group.baseSurface
-                  )}
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-12">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0E2821] sm:col-span-5 sm:aspect-auto sm:min-h-[240px]">
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        loading="lazy"
-                        className={cn(
-                          'h-full w-full object-cover transition-transform duration-700',
-                          active ? 'scale-105' : 'opacity-90'
-                        )}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821]/75 via-transparent to-transparent" />
-                      <span className="absolute top-3 left-3 bg-[#FFFFFF] px-2.5 py-1 font-mono-tech text-[0.6875rem] font-semibold tracking-[0.18em] text-[#0E2821] uppercase">
-                        0{idx + 1} · {group.title}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
-                      <div>
-                        <h3 className="font-display text-3xl font-medium">{group.title}</h3>
-                        <ul
-                          className={cn(
-                            'mt-4 flex flex-wrap gap-2 border-t pt-4 text-xs',
-                            isDark ? 'border-[#FFFFFF]/20' : 'border-[#173F35]/15'
-                          )}
-                        >
-                          {group.items.map((item) => (
-                            <li
-                              key={item}
-                              className={cn(
-                                'border px-2.5 py-1',
-                                isDark
-                                  ? 'border-[#FFFFFF]/25 bg-[#173F35]/70 text-[#FFFFFF]'
-                                  : 'border-[#173F35]/20 bg-[#F4F8F6] text-[#0E2821]'
-                              )}
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div
-                        className={cn(
-                          'mt-6 border-t pt-4',
-                          isDark ? 'border-[#FFFFFF]/20' : 'border-[#173F35]/15'
-                        )}
-                      >
-                        <p
-                          className={cn(
-                            'text-xs leading-relaxed',
-                            isDark ? 'text-[#EBF2EE]' : 'text-[#173F35]'
-                          )}
-                        >
-                          {group.note}
-                        </p>
-                        <Link
-                          to={`/contact?category=${encodeURIComponent(group.title)}`}
-                          className={cn(
-                            'mt-4 inline-flex items-center gap-2 font-mono-tech text-[0.6875rem] font-semibold tracking-[0.18em] uppercase',
-                            isDark
-                              ? 'text-[#FFFFFF] hover:text-[#C2D6CD]'
-                              : 'text-[#173F35] hover:text-[#0E2821]'
-                          )}
-                        >
-                          <span>Enquire {group.title}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+          <div className="mt-10">
+            <OwnershipCoverageArchitect />
           </div>
 
           <div className="mt-10 flex flex-wrap justify-between gap-4">
