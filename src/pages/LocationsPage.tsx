@@ -199,18 +199,6 @@ export const LocationsPage: React.FC = () => {
         />
 
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          {/* Clean Breadcrumb Bar */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3 font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#C2D6CD] uppercase">
-            <div className="flex items-center gap-2">
-              <Link to="/" className="transition-colors hover:text-[#FFFFFF]">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="font-semibold text-[#FFFFFF]">Hyderabad Locations</span>
-            </div>
-            <span>17.3850&deg; N · 78.4867&deg; E · METROPOLITAN CORRIDORS</span>
-          </div>
-
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             {/* Left 6 Cols: Crisp Editorial Typography (No Small Heading Above H1) */}
             <div className="flex flex-col justify-between lg:col-span-6">

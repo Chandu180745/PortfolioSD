@@ -1,23 +1,16 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Check,
   Download,
-  FileText,
-  Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
-import { SectionHeader } from '@/components/sections/SectionHeader';
-import { ArchitecturalFrameImage } from '@/components/animations/ArchitecturalFrameImage';
 import { ArchitecturalTicker } from '@/components/animations/ArchitecturalTicker';
-import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { BRAND_DATA } from '@/data/brand';
-import { SITE_CONFIG } from '@/config/site';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { cn } from '@/lib/utils';
@@ -26,27 +19,21 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 const ABOUT_LENSES = [
   {
     id: 'identity',
-    code: '01',
     label: 'Identity',
     title: 'Sole Proprietorship · Hyderabad',
     body: BRAND_DATA.about.positioningSummary,
-    highlight: 'Single point of accountability from onboarding through monthly reporting.',
   },
   {
     id: 'management',
-    code: '02',
     label: 'Primary Practice',
     title: 'Supervised Property Management',
-    body: 'End-to-end residential, commercial, and industrial oversight covering inspections, tenant administration, maintenance approvals, and NRI remote coordination.',
-    highlight: 'Owner retains 100% authority over deposits and major expenditure.',
+    body: 'End-to-end residential, commercial, and industrial oversight covering inspections, tenant administration, maintenance approvals, and remote coordination.',
   },
   {
     id: 'consultancy',
-    code: '03',
     label: 'Advisory Scope',
     title: 'Real Estate Consultancy',
-    body: 'Requirement-based property shortlisting, site visits, buying/selling coordination, and transparent market evaluation across 20 Hyderabad localities.',
-    highlight: 'Practical asset guidance without exaggerated return claims.',
+    body: 'Requirement-based property shortlisting, site visits, buying/selling coordination, and transparent market evaluation across Hyderabad.',
   },
 ] as const;
 
@@ -66,7 +53,6 @@ export const AboutPage: React.FC = () => {
   });
 
   const reducedMotion = useReducedMotion();
-  const [selectedPillar, setSelectedPillar] = useState<string>(BRAND_DATA.about.pillars[0]);
   const [activeLensIdx, setActiveLensIdx] = useState<number>(0);
   const [activeDiffIdx, setActiveDiffIdx] = useState<number>(0);
 
@@ -83,42 +69,28 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
-      {/* BESPOKE ARCHITECTURAL OPENING: Dark Obsidian & Emerald Stewardship Dossier */}
-      <section className="relative overflow-hidden border-b border-[#FFFFFF]/15 bg-[#0B1410] pt-24 pb-12 text-[#F4F0E6] sm:pt-36 sm:pb-22">
+      {/* MINIMALISTIC ARCHITECTURAL HERO: STRUCTURED STEWARDSHIP FOR MODERN OWNERSHIP */}
+      <section className="relative overflow-hidden border-b border-[#265E50] bg-[#0B1410] pt-28 pb-14 text-[#F4F0E6] sm:pt-36 sm:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 18% 22%, rgba(23, 63, 53, 0.55) 0%, transparent 48%), radial-gradient(circle at 86% 78%, rgba(167, 123, 79, 0.16) 0%, transparent 44%)',
+              'radial-gradient(circle at 20% 20%, rgba(23, 63, 53, 0.45) 0%, transparent 50%)',
           }}
         />
-        <div className="architectural-grid-lines pointer-events-none absolute inset-0 opacity-25" />
 
-        <div className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          {/* Crisp Cleared Breadcrumb & Practice Datum Bar */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/15 pb-3.5 font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
-            <div className="flex items-center gap-2">
-              <Link to="/" className="transition-colors hover:text-[#FFFFFF]">
-                Home
-              </Link>
-              <span className="text-[#A77B4F]">/</span>
-              <span className="font-semibold text-[#FFFFFF]">About &amp; Approach</span>
-            </div>
-            <span className="text-[#E8CFA9]">HYDERABAD · SOLE PROPRIETORSHIP · ACTIVE PRACTICE</span>
-          </div>
-
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Editorial Statement & Interactive Practice Lens */}
-            <div className="lg:col-span-7">
+        <div className="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            {/* Left 6 Columns: Monumental Statement + Sleek Interactive Vertical Lens */}
+            <div className="space-y-8 lg:col-span-6">
               <h1 className="text-hero-fluid font-display font-medium tracking-tight text-[#F4F0E6]">
                 <span className="block">STRUCTURED STEWARDSHIP</span>
                 <span className="block text-[#A77B4F]">FOR MODERN OWNERSHIP.</span>
               </h1>
 
-              {/* Interactive 3-Lens Identity Switcher */}
-              <div className="mt-8 border border-[#FFFFFF]/15 bg-[#101C17]">
-                <div className="grid grid-cols-3 border-b border-[#FFFFFF]/15">
+              <div className="border-t border-[#265E50] pt-6">
+                <div className="flex flex-wrap gap-2">
                   {ABOUT_LENSES.map((lens, idx) => {
                     const active = idx === activeLensIdx;
                     return (
@@ -127,17 +99,13 @@ export const AboutPage: React.FC = () => {
                         type="button"
                         onClick={() => setActiveLensIdx(idx)}
                         className={cn(
-                          'flex items-center justify-between gap-2 border-r border-[#FFFFFF]/12 px-3 py-3 text-left transition-colors last:border-r-0 sm:px-4',
+                          'border px-3.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-[0.16em] uppercase transition-colors',
                           active
-                            ? 'bg-[#173F35] text-[#FFFFFF]'
-                            : 'bg-[#0C1712] text-[#C2D6CD] hover:bg-[#13261E] hover:text-[#FFFFFF]'
+                            ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821]'
+                            : 'border-[#265E50] bg-[#101C17] text-[#C2D6CD] hover:border-[#FFFFFF] hover:text-[#FFFFFF]'
                         )}
                       >
-                        <span className="font-mono-tech text-[10px] tracking-[0.14em] uppercase">
-                          <span className="mr-1.5 text-[#E8CFA9]">{lens.code}</span>
-                          <span className="hidden sm:inline">{lens.label}</span>
-                        </span>
-                        {active && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A77B4F]" />}
+                        {lens.label}
                       </button>
                     );
                   })}
@@ -150,86 +118,38 @@ export const AboutPage: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2 }}
-                    className="p-5 sm:p-6"
+                    className="mt-5 border-l-2 border-[#265E50] pl-4"
                   >
-                    <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
+                    <p className="font-display text-xl font-medium text-[#FFFFFF]">
                       {activeLens.title}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-[#EBF2EE] sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-[#C2D6CD] sm:text-base">
                       {activeLens.body}
-                    </p>
-                    <p className="mt-3 border-l-2 border-[#FFFFFF]/35 pl-3 font-mono-tech text-[11px] text-[#C2D6CD]">
-                      {activeLens.highlight}
                     </p>
                   </motion.div>
                 </AnimatePresence>
               </div>
-
-              <div className="mt-8 flex flex-wrap gap-3.5">
-                <ActionButton
-                  label="Company Dossier PDF"
-                  to="#company-dossier"
-                  variant="primary"
-                  trackingLocation="hero-about"
-                />
-                <ActionButton
-                  label="Governance Charter"
-                  to="#disclosures"
-                  variant="secondary"
-                  trackingLocation="hero-about"
-                />
-              </div>
             </div>
 
-            {/* Right Layered Architectural Aperture & Practice Crest Medallion */}
-            <div className="relative lg:col-span-5">
-              <div className="relative border border-[#FFFFFF]/25 bg-[#101C17] p-3 shadow-[0_28px_70px_rgba(0,0,0,0.5)]">
-                <div className="relative aspect-[4/4] overflow-hidden bg-[#0E2821] sm:aspect-[5/4] lg:aspect-[4/4]">
+            {/* Right 6 Columns: Quiet Framed Architectural Plate */}
+            <div className="lg:col-span-6">
+              <div className="relative overflow-hidden border border-[#265E50] bg-[#101C17] p-2.5 sm:p-3">
+                <div className="relative aspect-[5/4] overflow-hidden bg-[#0E2821]">
                   <motion.img
-                    initial={reducedMotion ? false : { scale: 1.06, opacity: 0.8 }}
-                    animate={{ scale: 1, opacity: 0.92 }}
+                    initial={reducedMotion ? false : { scale: 1.05, opacity: 0.85 }}
+                    animate={{ scale: 1, opacity: 0.94 }}
                     transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     src={ARCHITECTURAL_IMAGES.interiorLiving.src}
                     alt={ARCHITECTURAL_IMAGES.interiorLiving.alt}
                     decoding="async"
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1410] via-[#0B1410]/25 to-transparent" />
-
-                  {/* Corner Registration Ticks */}
-                  <span className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t border-l border-[#FFFFFF]/55" />
-                  <span className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t border-r border-[#FFFFFF]/55" />
-                  <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#FFFFFF]/55" />
-                  <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#FFFFFF]/55" />
-
-                  {/* Top Coordinate Tag */}
-                  <div className="absolute top-5 right-5 left-5 flex items-center justify-between font-mono-tech text-[9px] tracking-[0.2em] text-[#E8CFA9] uppercase">
-                    <span>17.3850&deg; N · 78.4867&deg; E</span>
-                    <span>HYDERABAD</span>
-                  </div>
-
-                  {/* Docked Official Logo & Credential Medallion */}
-                  <div className="absolute right-4 bottom-4 left-4 border border-[#FFFFFF]/25 bg-[#0B1410]/94 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <BrandLogo variant="wordmark" tone="light" size="sm" />
-                      <span className="border border-[#FFFFFF]/25 bg-[#173F35]/60 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
-                        Owner Authority First
-                      </span>
-                    </div>
-                    <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[#FFFFFF]/12 pt-3 font-mono-tech text-[9px] uppercase">
-                      <div>
-                        <span className="block text-[#C2D6CD]">Divisions</span>
-                        <span className="mt-0.5 block font-semibold text-[#FFFFFF]">02 Active</span>
-                      </div>
-                      <div>
-                        <span className="block text-[#C2D6CD]">Corridors</span>
-                        <span className="mt-0.5 block font-semibold text-[#FFFFFF]">20 Localities</span>
-                      </div>
-                      <div>
-                        <span className="block text-[#C2D6CD]">Vendor Flow</span>
-                        <span className="mt-0.5 block font-semibold text-[#E8CFA9]">Staff-Led</span>
-                      </div>
-                    </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1410]/85 via-transparent to-transparent" />
+                  <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 border border-[#265E50] bg-[#0B1410]/90 px-4 py-3">
+                    <BrandLogo variant="wordmark" tone="light" size="sm" />
+                    <span className="font-mono-tech text-[9px] tracking-[0.16em] text-[#C2D6CD] uppercase">
+                      Owner Authority First
+                    </span>
                   </div>
                 </div>
               </div>
@@ -245,231 +165,64 @@ export const AboutPage: React.FC = () => {
           'SUPERVISED MANAGEMENT',
           'MANUAL VENDOR SELECTION',
           'RECONCILED STATEMENTS',
-          'HYDERABAD ACTIVE PRACTICE',
           'TRANSPARENT DOCUMENTATION',
         ]}
       />
 
-      {/* 1. Sticky Manifesto Split + Dynamic Pillar Aperture */}
-      <section className="relative border-b border-[#173F35]/15 bg-[#FFFFFF] py-16 sm:py-22">
-        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            {/* Left Sticky Governance Thesis */}
-            <div className="lg:sticky lg:top-28 lg:col-span-5">
-              <SectionHeader
-                index="01"
-                title="OWNERSHIP EXTENDS FAR BEYOND ACQUISITION."
-                theme="botanical"
-              />
-              <p className="mt-6 text-base leading-relaxed text-[#173F35] sm:text-lg">
-                {BRAND_DATA.about.promise}
-              </p>
-
-              {/* Interactive 3-Cell Structural Datum Strip */}
-              <div className="mt-8 grid grid-cols-1 gap-3 border-t border-[#173F35]/15 pt-6 sm:grid-cols-3">
-                <div className="border border-[#173F35]/15 bg-[#F4F8F6] p-4">
-                  <p className="font-mono-tech text-[9px] tracking-[0.2em] text-[#265E50] uppercase">
-                    Base
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-[#0E2821]">{SITE_CONFIG.location}</p>
-                </div>
-                <div className="bg-[#173F35] p-4 text-[#FFFFFF]">
-                  <p className="font-mono-tech text-[9px] tracking-[0.2em] text-[#C2D6CD] uppercase">
-                    Structure
-                  </p>
-                  <p className="mt-1 text-xs font-semibold">{SITE_CONFIG.businessStructure}</p>
-                </div>
-                <div className="bg-[#0E2821] p-4 text-[#FFFFFF]">
-                  <p className="font-mono-tech text-[9px] tracking-[0.2em] text-[#C2D6CD] uppercase">
-                    Status
-                  </p>
-                  <p className="mt-1 text-xs font-semibold">{SITE_CONFIG.businessStage}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Architectural Visual + Interactive Pillar Matrix */}
-            <div className="space-y-6 lg:col-span-7">
-              <div className="border border-[#173F35]/20 bg-[#EBF2EE] p-3">
-                <ArchitecturalFrameImage
-                  src={ARCHITECTURAL_IMAGES.heroVilla.src}
-                  alt={ARCHITECTURAL_IMAGES.heroVilla.alt}
-                  aspectRatio="aspect-[16/9]"
-                  coordinateLabel={`PILLAR FOCUS: ${selectedPillar.toUpperCase()}`}
-                />
-              </div>
-
-              {/* Operational Authority Allocation Chart */}
-              <div className="border border-[#173F35]/20 bg-[#FFFFFF] p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/15 pb-3">
-                  <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                    Decision &amp; Custody Split Visualization
-                  </span>
-                  <span className="font-mono-tech text-[10px] text-[#265E50] uppercase">
-                    Owner Sovereignty Architecture
-                  </span>
-                </div>
-                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  {[
-                    { label: 'Major Approvals & Deposits', owner: '100% Owner Held', barWidth: '100%' },
-                    { label: 'Vendor Dispatch & Checks', owner: 'Human-Reviewed', barWidth: '88%' },
-                    { label: 'Monthly Audit & Evidence', owner: 'Reconciled Records', barWidth: '94%' },
-                  ].map((row, rIdx) => (
-                    <div key={row.label} className="border border-[#173F35]/15 bg-[#F4F8F6] p-3.5">
-                      <p className="font-mono-tech text-[9px] tracking-[0.15em] text-[#265E50] uppercase">
-                        {row.label}
-                      </p>
-                      <p className="mt-1 text-xs font-semibold text-[#0E2821]">{row.owner}</p>
-                      <div className="mt-2.5 h-1.5 w-full bg-[#D8E7E0]">
-                        <motion.div
-                          initial={{ scaleX: 0 }}
-                          whileInView={{ scaleX: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.65, delay: rIdx * 0.08 }}
-                          style={{ width: row.barWidth, transformOrigin: 'left center' }}
-                          className="h-full bg-[#173F35]"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="border border-[#173F35]/20 bg-[#FFFFFF] p-6 sm:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35]/15 pb-4">
-                  <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                    Core Stewardship Pillars
-                  </span>
-                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#265E50] uppercase">
-                    Active: {selectedPillar}
-                  </span>
-                </div>
-
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {BRAND_DATA.about.pillars.map((pillar, idx) => {
-                    const active = selectedPillar === pillar;
-                    return (
-                      <motion.button
-                        key={pillar}
-                        type="button"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.985 }}
-                        onClick={() => setSelectedPillar(pillar)}
-                        className={cn(
-                          'relative flex items-center justify-between gap-3 overflow-hidden border px-4 py-4 text-left transition-colors',
-                          active
-                            ? 'border-[#0E2821] bg-gradient-to-r from-[#0E2821] to-[#173F35] text-[#FFFFFF]'
-                            : 'border-[#173F35]/18 bg-[#F4F8F6] text-[#0E2821] hover:border-[#173F35]'
-                        )}
-                      >
-                        <div className="relative z-10 flex items-center gap-3">
-                          <span
-                            className={cn(
-                              'font-mono-tech text-[10px] font-semibold',
-                              active ? 'text-[#C2D6CD]' : 'text-[#265E50]'
-                            )}
-                          >
-                            0{idx + 1}
-                          </span>
-                          <span className="text-xs font-medium">{pillar}</span>
-                        </div>
-                        <Check
-                          className={cn(
-                            'relative z-10 h-3.5 w-3.5 shrink-0',
-                            active ? 'text-[#FFFFFF]' : 'text-[#173F35]/35'
-                          )}
-                        />
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+      {/* EIGHT PRINCIPLES GUIDING EVERY ENGAGEMENT */}
+      <section className="relative overflow-hidden border-b border-[#265E50] bg-[#0E2821] py-14 text-[#FFFFFF] sm:py-20">
+        <KineticScrollBand className="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 className="text-section-fluid font-display font-medium tracking-tight text-[#FFFFFF]">
+              EIGHT PRINCIPLES GUIDING EVERY ENGAGEMENT.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#C2D6CD] sm:text-base">
+              Select a principle to inspect how operational clarity and owner authority shape our
+              practice.
+            </p>
           </div>
-        </KineticScrollBand>
-      </section>
 
-      {/* 2. Architectural Exhibition Dial — Interactive 8-Principle Theater */}
-      <section className="relative overflow-hidden border-b border-[#173F35]/20 bg-[#0E2821] py-16 text-[#FFFFFF] sm:py-22">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
-            backgroundSize: '88px 88px',
-          }}
-        />
-        <KineticScrollBand className="relative mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="02"
-            title="EIGHT PRINCIPLES GUIDING EVERY ENGAGEMENT."
-            description="Select any numbered plate along the architectural index dial to examine how operational clarity and accountability shape our practice."
-            theme="dark"
-            align="split"
-          />
-
-          {/* Top Horizontal Interactive Dial Tabs */}
-          <div className="mt-8 grid grid-cols-4 gap-2 sm:grid-cols-4 xl:grid-cols-8">
+          <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
             {BRAND_DATA.differentiators.map((diff, idx) => {
               const active = idx === activeDiffIdx;
               return (
                 <button
-                  key={diff.code}
+                  key={diff.title}
                   type="button"
                   onClick={() => setActiveDiffIdx(idx)}
                   className={cn(
-                    'relative overflow-hidden border p-2.5 text-left transition-colors sm:p-4',
+                    'border px-3 py-3 text-left font-mono-tech text-[10px] tracking-[0.12em] uppercase transition-colors',
                     active
-                      ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821]'
-                      : 'border-[#FFFFFF]/18 bg-[#173F35]/55 text-[#FFFFFF] hover:border-[#FFFFFF]/55'
+                      ? 'border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#0E2821]'
+                      : 'border-[#265E50] bg-[#173F35]/60 text-[#FFFFFF] hover:border-[#FFFFFF]'
                   )}
                 >
-                  <span
-                    className={cn(
-                      'relative z-10 block font-display text-xl font-semibold sm:text-2xl',
-                      active ? 'text-[#173F35]' : 'text-[#C2D6CD]'
-                    )}
-                  >
-                    {diff.code}
-                  </span>
-                  <span className="relative z-10 mt-1.5 hidden truncate font-mono-tech text-[10px] tracking-[0.14em] uppercase sm:block">
-                    {diff.title}
-                  </span>
+                  <span className="line-clamp-2">{diff.title}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Two-Tone Theatrical Focus Reveal */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeDiff.code}
+              key={activeDiff.title}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 grid grid-cols-1 border border-[#FFFFFF]/25 lg:grid-cols-12"
+              className="mt-6 grid grid-cols-1 border border-[#265E50] lg:grid-cols-12"
             >
-              <div className="flex flex-col justify-between bg-[#FFFFFF] p-8 text-[#0E2821] sm:p-10 lg:col-span-5">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-[10px] font-semibold tracking-[0.22em] text-[#173F35] uppercase">
-                      Principle Plate
-                    </span>
-                    <Sparkles className="h-4 w-4 text-[#173F35]" />
-                  </div>
-                  <h3 className="mt-6 font-display text-3xl font-medium text-[#0E2821] sm:text-4xl">
-                    {activeDiff.title}
-                  </h3>
-                </div>
+              <div className="flex flex-col justify-between bg-[#FFFFFF] p-7 text-[#0E2821] sm:p-9 lg:col-span-5">
+                <h3 className="font-display text-3xl font-medium text-[#0E2821] sm:text-4xl">
+                  {activeDiff.title}
+                </h3>
 
-                <div className="mt-8 flex items-center gap-3 border-t border-[#173F35]/15 pt-5">
+                <div className="mt-8 flex items-center gap-3 border-t border-[#173F35]/20 pt-5">
                   <button
                     type="button"
                     onClick={() => stepPrinciple(-1)}
                     aria-label="Previous principle"
-                    className="flex h-10 w-10 items-center justify-center border border-[#173F35]/25 bg-[#FFFFFF] text-[#0E2821] transition-colors hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                    className="flex h-10 w-10 items-center justify-center border border-[#173F35] bg-[#FFFFFF] text-[#0E2821] transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -477,28 +230,20 @@ export const AboutPage: React.FC = () => {
                     type="button"
                     onClick={() => stepPrinciple(1)}
                     aria-label="Next principle"
-                    className="flex h-10 w-10 items-center justify-center border border-[#173F35]/25 bg-[#FFFFFF] text-[#0E2821] transition-colors hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                    className="flex h-10 w-10 items-center justify-center border border-[#173F35] bg-[#FFFFFF] text-[#0E2821] transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
-                  <span className="ml-2 font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
-                    Cycle Principles
-                  </span>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between bg-[#173F35] p-8 text-[#FFFFFF] sm:p-12 lg:col-span-7">
-                <div>
-                  <p className="font-mono-tech text-[10px] tracking-[0.22em] text-[#C2D6CD] uppercase">
-                    Operational Interpretation
-                  </p>
-                  <p className="mt-5 text-xl leading-relaxed font-light text-[#FFFFFF] sm:text-2xl">
-                    {activeDiff.description}
-                  </p>
-                </div>
+              <div className="flex flex-col justify-between bg-[#173F35] p-7 text-[#FFFFFF] sm:p-10 lg:col-span-7">
+                <p className="text-xl leading-relaxed font-light text-[#FFFFFF] sm:text-2xl">
+                  {activeDiff.description}
+                </p>
 
-                <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#FFFFFF]/20 pt-6 sm:grid-cols-2">
-                  <div className="border border-[#FFFFFF]/15 bg-[#0E2821]/60 p-4">
+                <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#265E50] pt-6 sm:grid-cols-2">
+                  <div className="border border-[#265E50] bg-[#0E2821]/70 p-4">
                     <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
                       Owner Control
                     </p>
@@ -507,7 +252,7 @@ export const AboutPage: React.FC = () => {
                       the property owner.
                     </p>
                   </div>
-                  <div className="border border-[#FFFFFF]/15 bg-[#0E2821]/60 p-4">
+                  <div className="border border-[#265E50] bg-[#0E2821]/70 p-4">
                     <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
                       Operational Standard
                     </p>
@@ -523,174 +268,74 @@ export const AboutPage: React.FC = () => {
         </KineticScrollBand>
       </section>
 
-      {/* 3. Company Operations & Advisory Dossier Box */}
+      {/* STANDALONE SD CONSULTING COMPANY DOSSIER BOX */}
       <section
         id="company-dossier"
-        className="border-b border-[#173F35]/15 bg-[#F4F0E6] py-14 text-[#0E2821] sm:py-16"
+        className="border-b border-[#173F35]/20 bg-[#F4F0E6] py-12 text-[#0E2821] sm:py-16"
       >
-        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden border border-[#173F35]/20 bg-[#FFFFFF] shadow-[0_22px_56px_rgba(14,40,33,0.08)]">
-            <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-              {/* Left Narrative & Included Chapters */}
-              <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7">
-                <div>
-                  <h2 className="font-display text-2xl font-medium tracking-tight text-[#0E2821] sm:text-3xl">
-                    WANT TO EXPLORE OUR FULL OPERATIONAL METHODOLOGY &amp; CHARTER?
-                  </h2>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#173F35]">
-                    Our complete operational playbook—covering the 9-point supervised charter,
-                    maintenance &amp; owner settlement governance, 07-gate onboarding, 16-point NRI
-                    remote oversight scope, and 10-dimension consultancy framework—is compiled into
-                    one illustrated company dossier.
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                    <span className="inline-flex items-center gap-1.5 border border-[#173F35]/25 bg-[#F4F0E6] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-                      <FileText className="h-3 w-3" />
-                      4-Page PDF Edition
-                    </span>
-                    <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
-                      SD Consulting · Hyderabad
-                    </span>
-                  </div>
-                </div>
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden border border-[#265E50] bg-[#0B1410] p-7 text-[#F4F0E6] shadow-[0_22px_56px_rgba(14,40,33,0.16)] sm:p-10">
+            <div className="flex items-center justify-between border-b border-[#265E50] pb-4">
+              <BrandLogo variant="wordmark" tone="light" size="sm" />
+              <span className="border border-[#265E50] bg-[#173F35] px-2.5 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
+                PDF · 4 Pages
+              </span>
+            </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-[#173F35]/12 pt-5 sm:grid-cols-4">
-                  {[
-                    { code: 'P.01', label: '9-Point Supervised Charter' },
-                    { code: 'P.02', label: 'Maintenance & Settlements' },
-                    { code: 'P.03', label: 'NRI 16-Point Oversight' },
-                    { code: 'P.04', label: 'Consultancy Intelligence' },
-                  ].map((chapter) => (
-                    <div
-                      key={chapter.code}
-                      className="border border-[#173F35]/12 bg-[#F4F8F6] px-3 py-2.5"
-                    >
-                      <span className="block font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#A77B4F]">
-                        {chapter.code}
-                      </span>
-                      <span className="mt-0.5 block text-[11px] font-medium text-[#0E2821]">
-                        {chapter.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <h2 className="mt-6 font-display text-3xl font-medium text-[#FFFFFF]">
+              SD Consulting Company Dossier
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#C2D6CD]">
+              Open in your browser or save a printable copy detailing how SD Consulting supervises
+              residential, commercial, industrial, and land mandates.
+            </p>
 
-              {/* Right Decorated Dossier Cover Preview & Action Buttons */}
-              <div className="relative flex flex-col justify-between overflow-hidden border-t border-[#173F35]/15 bg-[#0B1410] p-7 text-[#F4F0E6] sm:p-9 lg:col-span-5 lg:border-t-0 lg:border-l">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 85% 15%, rgba(167, 123, 79, 0.22) 0%, transparent 55%)',
-                  }}
-                />
-                {/* Gold Corner Registration Marks */}
-                <span className="pointer-events-none absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#FFFFFF]/55" />
-                <span className="pointer-events-none absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#FFFFFF]/55" />
-                <span className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#FFFFFF]/55" />
-                <span className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#FFFFFF]/55" />
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-4">
-                    <BrandLogo variant="wordmark" tone="light" size="sm" />
-                    <span className="border border-[#FFFFFF]/25 bg-[#173F35]/60 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
-                      PDF · 4 Pages
-                    </span>
-                  </div>
-
-                  <p className="mt-5 font-display text-2xl font-medium text-[#FFFFFF]">
-                    SD Consulting Company Dossier
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#C2D6CD]">
-                    Open in your browser or save a printable copy detailing how SD Consulting
-                    supervises residential, commercial, industrial, and land mandates.
-                  </p>
-                </div>
-
-                <div className="relative z-10 mt-7 flex flex-col gap-2.5 sm:flex-row">
-                  <a
-                    href={dossierUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 border border-[#265E50] bg-[#A77B4F] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#081612] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
-                  >
-                    <span>Know More · View Dossier</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={dossierUrl}
-                    download="SD-Consulting-Company-Dossier.pdf"
-                    className="inline-flex items-center justify-center gap-2 border border-[#265E50] bg-[#101C17] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    <span>Save PDF</span>
-                  </a>
-                </div>
-              </div>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={dossierUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 border border-[#265E50] bg-[#A77B4F] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#081612] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
+              >
+                <span>Know More · View Dossier</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href={dossierUrl}
+                download="SD-Consulting-Company-Dossier.pdf"
+                className="inline-flex items-center justify-center gap-2 border border-[#265E50] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Save PDF</span>
+              </a>
             </div>
           </div>
-        </KineticScrollBand>
+        </div>
       </section>
 
-      {/* 4. Operational Transparency & Scope Charter (Clean Full-Width Redesign) */}
-      <section id="disclosures" className="bg-[#EBF2EE] py-16 text-[#0E2821] sm:py-22">
-        <KineticScrollBand className="mx-auto max-w-[90rem] 2xl:max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 border border-[#173F35]/20 bg-[#FFFFFF] p-6 sm:p-10 lg:grid-cols-12">
-            {/* Left Executive Seal & Action Panel */}
-            <div className="flex flex-col justify-between bg-[#0E2821] p-7 text-[#FFFFFF] sm:p-8 lg:col-span-4">
-              <div>
-                <BrandLogo variant="wordmark" tone="light" size="md" />
-                <div className="mt-6 border-t border-[#FFFFFF]/15 pt-5">
-                  <h2 className="font-display text-3xl font-medium text-[#FFFFFF]">
-                    Clear Expectations From Day One
-                  </h2>
-                  <p className="mt-3 text-xs leading-relaxed text-[#D8E7E0]">
-                    Every management and consultancy engagement is documented cleanly with explicit
-                    owner authority, custody clarity, and transparent Hyderabad execution.
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-col gap-3 border-t border-[#FFFFFF]/15 pt-6">
-                <ActionButton
-                  label="Manage Your Property"
-                  externalMainSite
-                  variant="primary"
-                  trackingLocation="about-page"
-                />
-                <ActionButton
-                  label="Contact SD Consulting"
-                  to="/contact"
-                  variant="secondary"
-                  className="border-[#265E50] text-[#FFFFFF] hover:border-[#FFFFFF]"
-                  trackingLocation="about-page"
-                />
-              </div>
+      {/* CREATIVE & MINIMALISTIC: CLEAR EXPECTATIONS FROM DAY ONE (4 Points Only, Zero Numbering) */}
+      <section id="disclosures" className="bg-[#EBF2EE] py-14 text-[#0E2821] sm:py-20">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#0E2821] sm:text-4xl">
+                Clear Expectations From Day One
+              </h2>
             </div>
 
-            {/* Right 2x2 Numbered Charter Clauses */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              {BRAND_DATA.about.disclosures.map((item, idx) => (
+            <div className="grid grid-cols-1 border border-[#173F35] bg-[#FFFFFF] sm:grid-cols-2 lg:col-span-8">
+              {BRAND_DATA.about.disclosures.map((item) => (
                 <div
                   key={item}
-                  className="flex flex-col justify-between border border-[#173F35]/18 bg-[#F4F8F6] p-6 transition-colors hover:border-[#173F35]"
+                  className="flex flex-col justify-between gap-4 border-b border-[#173F35]/20 p-6 transition-colors hover:bg-[#F4F8F6] sm:border-r sm:last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-child(2n)]:border-r-0 sm:p-7"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-3xl font-semibold text-[#A77B4F]">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[#265E50] uppercase">
-                      Clause 0{idx + 1}
-                    </span>
-                  </div>
-                  <p className="mt-5 text-sm leading-relaxed text-[#0E2821]">{item}</p>
+                  <ShieldCheck className="h-4 w-4 text-[#173F35]" />
+                  <p className="text-sm leading-relaxed text-[#0E2821]">{item}</p>
                 </div>
               ))}
             </div>
           </div>
-        </KineticScrollBand>
+        </div>
       </section>
     </div>
   );

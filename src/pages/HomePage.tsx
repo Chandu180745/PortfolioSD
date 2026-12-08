@@ -10,9 +10,7 @@ import { ActionButton } from '@/components/animations/ActionButton';
 import { RevealText } from '@/components/animations/RevealText';
 import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { ScrollRule } from '@/components/animations/ScrollRule';
-import { UltraRealisticHyderabadMap } from '@/components/locations/UltraRealisticHyderabadMap';
 import { BRAND_DATA } from '@/data/brand';
-import { NRI_PROPERTY_MANAGEMENT } from '@/data/propertyManagement';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { cn } from '@/lib/utils';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -229,67 +227,35 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. WHY SD CONSULTING & INTERACTIVE HYDERABAD MAP (Brief & Minimalistic — Both Versions) */}
+      {/* 4. WHY SD CONSULTING (Brief & Minimalistic — No NRI Box or Map) */}
       <section
         id="nri-oversight"
         className="relative overflow-hidden border-b border-[#173F35] bg-[#101613] py-12 text-[#F4F0E6] sm:py-16"
       >
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left 5 Columns: Brief, Minimalistic Oversight + NRI Note */}
-            <div className="space-y-6 lg:col-span-5">
-              <div>
-                <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#F4F0E6] sm:text-4xl">
-                  ORGANISED OVERSIGHT. OWNER AUTHORITY PRESERVED.
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#C2D6CD]">
-                  Every aspect of SD Consulting&apos;s practice is designed around owner
-                  visibility, documented approvals, and disciplined local execution in Hyderabad.
-                </p>
-              </div>
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#F4F0E6] sm:text-4xl">
+                ORGANISED OVERSIGHT. OWNER AUTHORITY PRESERVED.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#C2D6CD] sm:text-base">
+                Every aspect of SD Consulting&apos;s practice is designed around owner visibility,
+                documented approvals, and disciplined local execution in Hyderabad.
+              </p>
+            </div>
 
-              <ul className="grid grid-cols-1 divide-y divide-[#173F35] border-y border-[#173F35] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-1 lg:divide-y">
-                {BRAND_DATA.whyHighlights.slice(0, 6).map((highlight) => (
+            <div className="lg:col-span-7">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {BRAND_DATA.whyHighlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="flex items-center gap-2.5 py-2.5 text-sm text-[#F4F0E6]"
+                    className="flex items-start gap-2.5 border border-[#265E50] bg-[#0D1E18] p-4 text-sm text-[#F4F0E6]"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C2D6CD]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C2D6CD]" />
                     <span>{highlight}</span>
                   </li>
                 ))}
               </ul>
-
-              <div className="border border-[#173F35] bg-[#0D1E18] p-5">
-                <h3 className="font-display text-xl leading-snug font-medium text-[#F4F0E6]">
-                  {NRI_PROPERTY_MANAGEMENT.headline}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#C2D6CD]">
-                  Local inspections, tenant coordination, and monthly statements for overseas
-                  owners.
-                </p>
-                <Link
-                  to="/property-management#capabilities"
-                  className="mt-3.5 inline-flex items-center gap-2 border border-[#265E50] bg-[#173F35] px-4 py-2 font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
-                >
-                  <span>Explore NRI Property Management</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right 7 Columns: Embedded Ultra-Realistic Interactive Hyderabad Map (No External Navigation) */}
-            <div className="border border-[#173F35] bg-[#0D1E18] p-4 sm:p-5 lg:col-span-7">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#173F35] pb-2.5">
-                <span className="font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#FFFFFF] uppercase">
-                  Hyderabad Operational Footprint
-                </span>
-                <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#C2D6CD] uppercase">
-                  Press Anywhere or Tap Red Marks
-                </span>
-              </div>
-
-              <UltraRealisticHyderabadMap />
             </div>
           </div>
         </div>

@@ -33,24 +33,24 @@ import type { ArchitecturalImageKey } from '@/types';
 
 const CONSULTANCY_FAQS: readonly SeoFaqItem[] = [
   {
-    question: 'What does SD Consulting cover under Real Estate Consultancy in Hyderabad?',
+    question: 'What does SD Consulting cover under Real Estate Consultancy?',
     answer:
-      'Advisory covers requirement-led property buying support, owner-side selling coordination, residential and commercial rental consultancy, site walkthroughs, and multi-factor property shortlisting across Hyderabad.',
+      'Advisory covers requirement-led buying support, owner-side selling coordination, rental consultancy, and accompanied site evaluations.',
   },
   {
-    question: 'Does SD Consulting advise across residential, commercial, industrial, and land plots?',
+    question: 'Which property categories are covered?',
     answer:
-      'Yes. Consultancy mandates span gated community apartments, villas, office floorplates, retail units, industrial sheds/warehouses, and residential or commercial open plots across 20 Hyderabad localities.',
+      'Apartments, villas, independent houses, offices, retail units, warehouses, industrial premises, and open plots.',
   },
   {
-    question: 'Can overseas NRI buyers or sellers coordinate shortlisting remotely?',
+    question: 'Can overseas NRI buyers or sellers coordinate remotely?',
     answer:
-      'Yes. SD Consulting prepares curated shortlists, arranges accompanied site visits or video walkthroughs with condition notes, and coordinates documentation readiness across US, UK, Gulf, and APAC time zones.',
+      'Yes, through curated shortlists, video walkthroughs, and cross-time-zone coordination.',
   },
   {
-    question: 'How is Consultancy different from legal title advice or financial guarantees?',
+    question: 'How is Consultancy different from legal or financial advice?',
     answer:
-      'SD Consulting provides structured market evaluation, property comparison, walkthroughs, and transaction coordination without making exaggerated return claims or substituting independent legal title opinions.',
+      'SD Consulting provides practical evaluation and transaction coordination without substituting independent legal or tax counsel.',
   },
 ];
 
@@ -206,18 +206,6 @@ export const RealEstateConsultancyPage: React.FC = () => {
         </svg>
 
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          {/* Clean Breadcrumb Bar */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3 font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#C2D6CD] uppercase">
-            <div className="flex items-center gap-2">
-              <Link to="/" className="transition-colors hover:text-[#FFFFFF]">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="font-semibold text-[#FFFFFF]">Real Estate Consultancy</span>
-            </div>
-            <span>HYDERABAD · TELANGANA</span>
-          </div>
-
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left 7 Columns: Kinetic Typography & CTAs */}
             <div className="lg:col-span-7">
