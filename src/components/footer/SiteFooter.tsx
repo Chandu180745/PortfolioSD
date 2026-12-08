@@ -126,7 +126,7 @@ export const SiteFooter: React.FC = () => {
                   Company Dossier
                 </Link>
               </li>
-              <li>
+              <li className="hidden md:block">
                 <Link to="/locations" className="transition-colors hover:text-[#FFFFFF]">
                   Hyderabad Map
                 </Link>
@@ -155,12 +155,12 @@ export const SiteFooter: React.FC = () => {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy Email"
-                  className="inline-flex items-center gap-1 border border-[#FFFFFF]/25 px-2 py-0.5 font-mono-tech text-[9px] tracking-wider text-[#C2D6CD] uppercase transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 border border-[#265E50] bg-[#173F35] px-2 py-0.5 font-mono-tech text-[9px] tracking-wider text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="h-2.5 w-2.5 text-[#E8CFA9]" />
-                      <span className="text-[#E8CFA9]">Copied</span>
+                      <Check className="h-2.5 w-2.5" />
+                      <span>Copied</span>
                     </>
                   ) : (
                     <>
@@ -172,7 +172,7 @@ export const SiteFooter: React.FC = () => {
               </div>
               <Link
                 to="/locations"
-                className="group inline-flex items-center gap-1 pt-0.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#E8CFA9]/90 uppercase transition-colors hover:text-[#FFFFFF]"
+                className="group hidden items-center gap-1 pt-0.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#C2D6CD] uppercase transition-colors hover:text-[#FFFFFF] md:inline-flex"
               >
                 <span>20 Localities</span>
                 <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -192,10 +192,10 @@ export const SiteFooter: React.FC = () => {
             whileTap={{ scale: 0.96 }}
             type="button"
             onClick={scrollToTop}
-            aria-label="Back to top"
-            className="inline-flex min-h-[36px] items-center gap-1.5 border border-[#FFFFFF]/25 px-3.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#D8E7E0] uppercase transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
+
+            className="inline-flex min-h-[36px] items-center gap-1.5 border border-[#265E50] bg-[#173F35] px-3.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
           >
-            <span>Back to Top</span>
+            <span></span>
             <ArrowUp className="h-3 w-3" />
           </motion.button>
         </div>

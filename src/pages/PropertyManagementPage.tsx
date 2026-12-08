@@ -344,12 +344,14 @@ export const PropertyManagementPage: React.FC = () => {
               variant="forest"
               trackingLocation="pm-coverage-footer"
             />
-            <ActionButton
-              label="Explore Hyderabad Locations"
-              to="/locations"
-              variant="outline-sage"
-              trackingLocation="pm-footer"
-            />
+            <div className="hidden md:block">
+              <ActionButton
+                label="Explore Hyderabad Locations"
+                to="/locations"
+                variant="outline-sage"
+                trackingLocation="pm-footer"
+              />
+            </div>
           </div>
         </KineticScrollBand>
       </section>

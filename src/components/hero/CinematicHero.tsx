@@ -71,25 +71,25 @@ export const CinematicHero: React.FC = () => {
         />
       </svg>
 
-      {/* STRICT MOBILE: Full-Screen Composition Filling the Screen (No Ticker / Next Section Peeking) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[96rem] flex-1 flex-col justify-between px-4 md:hidden">
+      {/* STRICT MOBILE: Content Anchored Dynamically Just Above Bottom Explore More Button */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[96rem] flex-1 flex-col justify-end gap-6 px-4 md:hidden">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-1 flex-col justify-center gap-6 py-6"
+          className="space-y-4"
         >
-          <h1 className="font-display text-[clamp(2.45rem,10.8vw,3.5rem)] leading-[0.98] font-medium tracking-tight text-[#F4F0E6]">
+          <h1 className="font-display text-[clamp(2.35rem,10.2vw,3.35rem)] leading-[0.98] font-medium tracking-tight text-[#F4F0E6]">
             <span className="block">YOUR PROPERTY.</span>
             <span className="block text-[#A77B4F]">OUR RESPONSIBILITY.</span>
           </h1>
 
-          <p className="max-w-md text-[1.0625rem] leading-relaxed text-[#F4F0E6]/88">
+          <p className="max-w-md text-[0.98rem] leading-relaxed text-[#F4F0E6]/88">
             {BRAND_DATA.heroSupportingText}
           </p>
         </motion.div>
 
-        <div className="pt-2">
+        <div>
           <ActionButton
             label="Explore More"
             to="/about"

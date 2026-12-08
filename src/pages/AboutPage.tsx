@@ -614,7 +614,7 @@ export const AboutPage: React.FC = () => {
                     href={dossierUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 border border-[#FFFFFF]/30 bg-[#A77B4F] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#081612] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 border border-[#265E50] bg-[#A77B4F] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#081612] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
                   >
                     <span>Know More · View Dossier</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -622,7 +622,7 @@ export const AboutPage: React.FC = () => {
                   <a
                     href={dossierUrl}
                     download="SD-Consulting-Company-Dossier.pdf"
-                    className="inline-flex items-center justify-center gap-2 border border-[#FFFFFF]/30 bg-[#101C17] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
+                    className="inline-flex items-center justify-center gap-2 border border-[#265E50] bg-[#101C17] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Save PDF</span>
@@ -664,7 +664,7 @@ export const AboutPage: React.FC = () => {
                   label="Contact SD Consulting"
                   to="/contact"
                   variant="secondary"
-                  className="border-[#FFFFFF]/35 text-[#FFFFFF] hover:border-[#FFFFFF]"
+                  className="border-[#265E50] text-[#FFFFFF] hover:border-[#FFFFFF]"
                   trackingLocation="about-page"
                 />
               </div>

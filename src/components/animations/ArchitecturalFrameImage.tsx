@@ -35,7 +35,7 @@ export const ArchitecturalFrameImage: React.FC<ArchitecturalFrameImageProps> = (
             }
       }
       className={cn(
-        'group relative overflow-hidden border border-[#FFFFFF]/25 bg-[#101613]',
+        'group relative overflow-hidden border border-[#265E50] bg-[#101613]',
         visible || reducedMotion
           ? 'translate-y-0 opacity-100 [clip-path:inset(0%_0_0_0)]'
           : 'translate-y-4 opacity-0 [clip-path:inset(8%_0_0_0)]',
@@ -53,10 +53,10 @@ export const ArchitecturalFrameImage: React.FC<ArchitecturalFrameImageProps> = (
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101613]/65 via-transparent to-[#101613]/15 transition-opacity duration-500 group-hover:opacity-85" />
 
       {/* Architectural corner registration ticks with hover expansion */}
-      <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-[#FFFFFF]/55 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
-      <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-[#FFFFFF]/55 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
-      <span className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#FFFFFF]/55 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
-      <span className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#FFFFFF]/55 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
+      <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-[#265E50] transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
+      <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-[#265E50] transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
+      <span className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[#265E50] transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
+      <span className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[#265E50] transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-[#FFFFFF]" />
 
       {coordinateLabel && (
         <div className="pointer-events-none absolute right-5 bottom-4 left-5 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.2em] text-[#F4F0E6]/85 uppercase">

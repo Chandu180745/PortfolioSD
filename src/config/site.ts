@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
   analyticsId: import.meta.env.VITE_ANALYTICS_ID || '',
   navLinks: [
     { label: 'Home', to: '/' },
-    { label: 'About & Approach', to: '/about' },
+    { label: 'ABOUT', to: '/about' },
     { label: 'Property Management', to: '/property-management' },
     { label: 'Real Estate Consultancy', to: '/real-estate-consultancy' },
     { label: 'Hyderabad', to: '/locations' },

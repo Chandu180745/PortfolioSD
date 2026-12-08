@@ -113,7 +113,7 @@ export const ContactPage: React.FC = () => {
                 setActiveTab(option.id);
                 setMobileModalTab(option.id);
               }}
-              className="group flex w-full items-center justify-between gap-4 border border-[#FFFFFF]/25 bg-[#0F231C] p-5 text-left transition-colors active:border-[#FFFFFF]"
+              className="group flex w-full items-center justify-between gap-4 border border-[#265E50] bg-[#0F231C] p-5 text-left transition-colors active:border-[#FFFFFF]"
             >
               <div>
                 <h2 className="font-display text-2xl font-medium text-[#FFFFFF]">{option.label}</h2>
@@ -125,7 +125,7 @@ export const ContactPage: React.FC = () => {
         </div>
 
         {/* DESKTOP & TABLET VIEW (>= md): Minimal Tabbed Form Surface */}
-        <div className="hidden border border-[#FFFFFF]/25 bg-[#FFFFFF] shadow-[0_24px_70px_rgba(0,0,0,0.45)] md:block">
+        <div className="hidden border border-[#265E50] bg-[#FFFFFF] shadow-[0_24px_70px_rgba(0,0,0,0.45)] md:block">
           <div
             role="tablist"
             aria-label="Enquiry Form Options"
@@ -141,7 +141,7 @@ export const ContactPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveTab(option.id)}
                   className={cn(
-                    'border-r border-[#FFFFFF]/12 px-5 py-4 text-left transition-colors last:border-r-0',
+                    'border-r border-[#173F35] px-5 py-4 text-left transition-colors last:border-r-0',
                     selected
                       ? 'bg-[#FFFFFF] text-[#0E2821]'
                       : 'text-[#FFFFFF]/80 hover:bg-[#143128] hover:text-[#FFFFFF]'
@@ -197,9 +197,9 @@ export const ContactPage: React.FC = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 16, scale: 0.96 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                  className="flex max-h-[calc(100dvh-6rem)] w-full max-w-lg flex-col overflow-hidden border border-[#FFFFFF]/35 bg-[#FFFFFF] shadow-[0_32px_90px_rgba(0,0,0,0.88)]"
+                  className="flex max-h-[calc(100dvh-6rem)] w-full max-w-lg flex-col overflow-hidden border border-[#265E50] bg-[#FFFFFF] shadow-[0_32px_90px_rgba(0,0,0,0.88)]"
                 >
-                  <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#FFFFFF]/15 bg-[#0F231C] px-4 py-3 text-[#FFFFFF]">
+                  <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#265E50] bg-[#0F231C] px-4 py-3 text-[#FFFFFF]">
                     <h2 className="truncate font-display text-xl font-medium text-[#FFFFFF]">
                       {activeMobileOption.label}
                     </h2>

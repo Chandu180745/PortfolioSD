@@ -66,7 +66,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                       ? 'border-[#173F35] font-semibold text-[#FFFFFF]'
                       : 'liquid-glass-white border-[#173F35]/20 text-[#173F35] hover:border-[#173F35]'
                     : active
-                      ? 'border-[#FFFFFF] font-semibold text-[#101613]'
+                      ? 'border-[#265E50] font-semibold text-[#101613]'
                       : isLight
                         ? 'liquid-glass-light text-[#173F35] hover:border-[#173F35]'
                         : 'liquid-glass-dark text-[#D8E7E0] hover:border-[#FFFFFF] hover:text-[#F4F0E6]'
@@ -343,7 +343,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                         ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35]'
                         : isLight
                           ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-transparent hover:text-[#101613]'
-                          : 'border-[#FFFFFF] bg-[#A77B4F] text-[#101613] hover:border-[#FFFFFF] hover:bg-transparent hover:text-[#FFFFFF]'
+                          : 'border-[#265E50] bg-[#A77B4F] text-[#101613] hover:border-[#FFFFFF] hover:bg-transparent hover:text-[#FFFFFF]'
                     )}
                   >
                     <span>Discuss {activeCategory.title}</span>
@@ -357,7 +357,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                         ? 'border-[#173F35]/35 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]'
                         : isLight
                           ? 'border-[#173F35]/35 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]'
-                          : 'border-[#FFFFFF]/30 text-[#F4F0E6] hover:border-[#FFFFFF]'
+                          : 'border-[#265E50] text-[#F4F0E6] hover:border-[#FFFFFF]'
                     )}
                   >
                     <span>Management Scope</span>

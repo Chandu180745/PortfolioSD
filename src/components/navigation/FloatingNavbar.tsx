@@ -75,8 +75,8 @@ export const FloatingNavbar: React.FC = () => {
             className={cn(
               'relative flex w-full items-center justify-between gap-2 border text-[#FFFFFF] backdrop-blur-md transition-all duration-300 sm:gap-3',
               scrolled
-                ? 'border-[#FFFFFF]/22 bg-[#0D1A15]/95 px-3 py-2 shadow-[0_14px_30px_rgba(3,10,8,0.45)] sm:px-4 2xl:px-5'
-                : 'border-[#FFFFFF]/18 bg-[#0E2821]/92 px-3.5 py-2.5 shadow-[0_12px_28px_rgba(3,10,8,0.32)] sm:px-4 sm:py-3 2xl:px-5'
+                ? 'border-[#265E50] bg-[#0D1A15]/95 px-3 py-2 shadow-[0_14px_30px_rgba(3,10,8,0.45)] sm:px-4 2xl:px-5'
+                : 'border-[#265E50] bg-[#0E2821]/92 px-3.5 py-2.5 shadow-[0_12px_28px_rgba(3,10,8,0.32)] sm:px-4 sm:py-3 2xl:px-5'
             )}
           >
             {/* Brand Logo */}
@@ -122,7 +122,7 @@ export const FloatingNavbar: React.FC = () => {
                       location: 'navbar',
                     })
                   }
-                  className="hidden items-center gap-1.5 border border-[#FFFFFF]/65 bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
+                  className="hidden items-center gap-1.5 border border-[#265E50] bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
                 >
                   <span>Manage Your Property</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -137,7 +137,7 @@ export const FloatingNavbar: React.FC = () => {
                       fallbackToEnquiry: true,
                     })
                   }
-                  className="hidden items-center gap-1.5 border border-[#FFFFFF]/65 bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
+                  className="hidden items-center gap-1.5 border border-[#265E50] bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
                 >
                   <span>Manage Your Property</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -150,7 +150,7 @@ export const FloatingNavbar: React.FC = () => {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={menuOpen}
-                className="inline-flex shrink-0 items-center gap-2 border border-[#FFFFFF]/30 bg-[#173F35] px-3.5 py-2 text-[0.6875rem] font-semibold tracking-[0.12em] whitespace-nowrap text-[#FFFFFF] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35] 2xl:px-4 2xl:py-2.5 2xl:text-xs"
+                className="inline-flex shrink-0 items-center gap-2 border border-[#265E50] bg-[#173F35] px-3.5 py-2 text-[0.6875rem] font-semibold tracking-[0.12em] whitespace-nowrap text-[#FFFFFF] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35] 2xl:px-4 2xl:py-2.5 2xl:text-xs"
               >
                 <Menu className="h-4 w-4 shrink-0" />
                 <span>Menu</span>
@@ -185,9 +185,9 @@ export const FloatingNavbar: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-              className="w-full max-w-sm overflow-hidden border border-[#FFFFFF]/30 bg-[#091813] text-[#FFFFFF] shadow-[0_24px_70px_rgba(0,0,0,0.8)] sm:max-w-md"
+              className="w-full max-w-sm overflow-hidden border border-[#265E50] bg-[#091813] text-[#FFFFFF] shadow-[0_24px_70px_rgba(0,0,0,0.8)] sm:max-w-md"
             >
-              <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 bg-[#0D231C] px-4 py-2.5 sm:px-5">
+              <div className="flex items-center justify-between border-b border-[#173F35] bg-[#0D231C] px-4 py-2.5 sm:px-5">
                 <Link
                   to="/"
                   onClick={() => setMenuOpen(false)}
@@ -200,23 +200,25 @@ export const FloatingNavbar: React.FC = () => {
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex items-center gap-1.5 border border-[#FFFFFF]/40 bg-[#173F35] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
+                  className="inline-flex items-center gap-1.5 border border-[#265E50] bg-[#173F35] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
                 >
                   <span>Close</span>
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
 
-              <nav aria-label="Menu Destinations" className="divide-y divide-[#FFFFFF]/10">
+              <nav aria-label="Menu Destinations" className="divide-y divide-[#173F35]">
                 {SITE_CONFIG.navLinks.map((item) => {
                   const isCurrentRoute = location.pathname === item.to;
+                  const hideHyderabadOnMobile = item.to === '/locations';
                   return (
                     <Link
                       key={item.to}
                       to={item.to}
                       onClick={() => setMenuOpen(false)}
                       className={cn(
-                        'group flex items-center justify-between gap-3 px-4 py-2.5 transition-colors sm:px-5 sm:py-3',
+                        'group items-center justify-between gap-3 px-4 py-2.5 transition-colors sm:px-5 sm:py-3',
+                        hideHyderabadOnMobile ? 'hidden md:flex' : 'flex',
                         isCurrentRoute
                           ? 'bg-[#FFFFFF] text-[#0E2821]'
                           : 'bg-[#091813] text-[#FFFFFF] hover:bg-[#122D25]'
