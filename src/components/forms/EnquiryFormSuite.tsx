@@ -1687,10 +1687,10 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="border border-amber-700/35 bg-amber-50 p-4 text-xs text-amber-950"
+              className="border border-[#173F35]/40 bg-[#F4F8F6] p-4 text-xs text-[#0E2821]"
             >
               <div className="flex items-center gap-2 font-semibold">
-                <AlertCircle className="h-4 w-4 shrink-0 text-amber-700" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#173F35]" />
                 <span>Complete required fields before sliding to dispatch:</span>
               </div>
               <ul className="mt-1.5 list-disc space-y-0.5 pl-6">

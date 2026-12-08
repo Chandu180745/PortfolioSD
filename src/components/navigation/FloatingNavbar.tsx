@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Check, Copy, Mail, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { SITE_CONFIG, isMainWebsiteConfigured } from '@/config/site';
 import { trackEvent } from '@/lib/analytics';
@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 export const FloatingNavbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -59,16 +58,6 @@ export const FloatingNavbar: React.FC = () => {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(SITE_CONFIG.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      setCopiedEmail(false);
-    }
-  };
 
   const mainSiteReady = isMainWebsiteConfigured();
 
@@ -133,7 +122,7 @@ export const FloatingNavbar: React.FC = () => {
                       location: 'navbar',
                     })
                   }
-                  className="hidden items-center gap-1.5 border border-[#FFFFFF]/30 bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
+                  className="hidden items-center gap-1.5 border border-[#FFFFFF]/65 bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
                 >
                   <span>Manage Your Property</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -148,7 +137,7 @@ export const FloatingNavbar: React.FC = () => {
                       fallbackToEnquiry: true,
                     })
                   }
-                  className="hidden items-center gap-1.5 border border-[#FFFFFF]/30 bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
+                  className="hidden items-center gap-1.5 border border-[#FFFFFF]/65 bg-[#A77B4F] px-3 py-2 text-[0.6875rem] font-semibold tracking-[0.08em] whitespace-nowrap text-[#101613] uppercase transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821] md:inline-flex 2xl:px-4 2xl:py-2.5 2xl:text-xs 2xl:tracking-[0.12em]"
                 >
                   <span>Manage Your Property</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -189,17 +178,16 @@ export const FloatingNavbar: React.FC = () => {
                 setMenuOpen(false);
               }
             }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#040D0A]/80 p-4 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#040D0A]/80 p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ type: 'spring', stiffness: 340, damping: 30 }}
-              className="w-full max-w-md overflow-hidden border border-[#FFFFFF]/25 bg-[#091813] text-[#FFFFFF] shadow-[0_28px_80px_rgba(0,0,0,0.8)] sm:max-w-lg"
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+              className="w-full max-w-sm overflow-hidden border border-[#FFFFFF]/30 bg-[#091813] text-[#FFFFFF] shadow-[0_24px_70px_rgba(0,0,0,0.8)] sm:max-w-md"
             >
-              {/* Pop-Up Top Bar */}
-              <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 bg-[#0D231C] px-4 py-3 sm:px-5">
+              <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 bg-[#0D231C] px-4 py-2.5 sm:px-5">
                 <Link
                   to="/"
                   onClick={() => setMenuOpen(false)}
@@ -212,14 +200,13 @@ export const FloatingNavbar: React.FC = () => {
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex items-center gap-1.5 border border-[#FFFFFF]/25 bg-[#173F35] px-3 py-1.5 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
+                  className="inline-flex items-center gap-1.5 border border-[#FFFFFF]/40 bg-[#173F35] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
                 >
                   <span>Close</span>
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
 
-              {/* Compact Route List (Fits Effortlessly Without Scrolling) */}
               <nav aria-label="Menu Destinations" className="divide-y divide-[#FFFFFF]/10">
                 {SITE_CONFIG.navLinks.map((item) => {
                   const isCurrentRoute = location.pathname === item.to;
@@ -229,22 +216,15 @@ export const FloatingNavbar: React.FC = () => {
                       to={item.to}
                       onClick={() => setMenuOpen(false)}
                       className={cn(
-                        'group flex items-center justify-between gap-3 px-4 py-3 transition-colors sm:px-5 sm:py-3.5',
+                        'group flex items-center justify-between gap-3 px-4 py-2.5 transition-colors sm:px-5 sm:py-3',
                         isCurrentRoute
                           ? 'bg-[#FFFFFF] text-[#0E2821]'
                           : 'bg-[#091813] text-[#FFFFFF] hover:bg-[#122D25]'
                       )}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-display text-lg font-medium sm:text-xl">
-                          {item.label}
-                        </span>
-                        {isCurrentRoute && (
-                          <span className="bg-[#173F35] px-2 py-0.5 font-mono-tech text-[9px] font-semibold tracking-wider text-[#FFFFFF] uppercase">
-                            Active
-                          </span>
-                        )}
-                      </div>
+                      <span className="font-display text-lg font-medium sm:text-xl">
+                        {item.label}
+                      </span>
                       <ArrowRight
                         className={cn(
                           'h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5',
@@ -256,44 +236,13 @@ export const FloatingNavbar: React.FC = () => {
                 })}
               </nav>
 
-              {/* Compact Footer Bar inside Pop-Up */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#FFFFFF]/12 bg-[#0D231C] px-4 py-3 text-xs sm:px-5">
-                <div className="flex items-center gap-2">
-                  <a
-                    href={`mailto:${SITE_CONFIG.email}`}
-                    className="inline-flex items-center gap-1.5 text-[11px] text-[#EBF2EE] hover:text-[#FFFFFF]"
-                  >
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#FFFFFF]" />
-                    <span className="truncate">{SITE_CONFIG.email}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy Email"
-                    className="inline-flex items-center gap-1 border border-[#FFFFFF]/25 px-2 py-0.5 font-mono-tech text-[9px] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#0E2821]"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="h-2.5 w-2.5" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-2.5 w-2.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <Link
-                  to="/contact"
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-1 border border-[#FFFFFF] bg-[#FFFFFF] px-3 py-1.5 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+              <div className="border-t border-[#FFFFFF]/12 bg-[#0D231C] px-4 py-2.5 text-center sm:px-5">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="font-mono-tech text-[10px] tracking-[0.12em] text-[#C2D6CD] transition-colors hover:text-[#FFFFFF]"
                 >
-                  <span>Enquire</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </Link>
+                  {SITE_CONFIG.email}
+                </a>
               </div>
             </motion.div>
           </motion.div>

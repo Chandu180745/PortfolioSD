@@ -186,7 +186,8 @@ export const RealEstateConsultancyPage: React.FC = () => {
         >
           <motion.path
             d="M 0 300 L 320 300 L 400 210 L 940 210 L 1030 110 L 1440 110"
-            stroke="#A77B4F"
+            stroke="#FFFFFF"
+            strokeOpacity="0.4"
             strokeWidth="1"
             strokeDasharray="1700"
             initial={{ strokeDashoffset: 1700, opacity: 0 }}
@@ -290,15 +291,16 @@ export const RealEstateConsultancyPage: React.FC = () => {
                   cy="60"
                   r="54"
                   fill="none"
-                  stroke="#A77B4F"
+                  stroke="#FFFFFF"
+                  strokeOpacity="0.45"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
                 <circle cx="60" cy="60" r="38" fill="none" stroke="#C2D6CD" strokeWidth="0.75" />
-                <line x1="60" y1="2" x2="60" y2="18" stroke="#A77B4F" strokeWidth="1" />
-                <line x1="60" y1="102" x2="60" y2="118" stroke="#A77B4F" strokeWidth="1" />
-                <line x1="2" y1="60" x2="18" y2="60" stroke="#A77B4F" strokeWidth="1" />
-                <line x1="102" y1="60" x2="118" y2="60" stroke="#A77B4F" strokeWidth="1" />
+                <line x1="60" y1="2" x2="60" y2="18" stroke="#FFFFFF" strokeWidth="1" />
+                <line x1="60" y1="102" x2="60" y2="118" stroke="#FFFFFF" strokeWidth="1" />
+                <line x1="2" y1="60" x2="18" y2="60" stroke="#FFFFFF" strokeWidth="1" />
+                <line x1="102" y1="60" x2="118" y2="60" stroke="#FFFFFF" strokeWidth="1" />
               </motion.svg>
 
               <div className="relative z-10 overflow-hidden border border-[#FFFFFF]/25 bg-[#0C211B]">

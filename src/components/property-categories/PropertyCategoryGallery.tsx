@@ -343,7 +343,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                         ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35]'
                         : isLight
                           ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-transparent hover:text-[#101613]'
-                          : 'border-[#FFFFFF]/30 bg-[#A77B4F] text-[#101613] hover:border-[#FFFFFF] hover:bg-transparent hover:text-[#FFFFFF]'
+                          : 'border-[#FFFFFF] bg-[#A77B4F] text-[#101613] hover:border-[#FFFFFF] hover:bg-transparent hover:text-[#FFFFFF]'
                     )}
                   >
                     <span>Discuss {activeCategory.title}</span>

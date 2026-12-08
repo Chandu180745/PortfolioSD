@@ -242,61 +242,64 @@ export const HomePage: React.FC = () => {
           }}
         />
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          {/* STRICT MOBILE VERSION: Ultra-Simple Minimalistic Editorial Stack */}
+          {/* STRICT MOBILE VERSION: Simple Minimalistic Presentation of Existing Content */}
           <div className="space-y-6 md:hidden">
             <div>
               <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#F4F0E6]">
                 ORGANISED OVERSIGHT.{' '}
                 <span className="text-[#A77B4F]">OWNER AUTHORITY PRESERVED.</span>
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#C2D6CD]">
-                Every aspect of SD Consulting is designed around owner visibility, documented
-                approvals, and disciplined execution in Hyderabad.
+              <p className="mt-3 text-sm leading-relaxed text-[#C2D6CD]">
+                Every aspect of SD Consulting&apos;s practice is designed around owner visibility,
+                documented approvals, and disciplined local execution in Hyderabad.
               </p>
             </div>
 
-            {/* Minimalist Divided Highlights List */}
             <ul className="divide-y divide-[#FFFFFF]/12 border-y border-[#FFFFFF]/15">
-              {[
-                'Written owner approval before major repairs',
-                'Security deposits retained directly by owner',
-                'Human vendor selection & on-site supervision',
-                'Monthly rent & expense reconciliation ledgers',
-              ].map((line) => (
-                <li key={line} className="flex items-center gap-3 py-3 text-sm text-[#F4F0E6]">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A77B4F]" />
-                  <span>{line}</span>
+              {BRAND_DATA.whyHighlights.map((highlight) => (
+                <li
+                  key={highlight}
+                  className="flex items-center gap-3 py-2.5 text-sm text-[#F4F0E6]"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C2D6CD]" />
+                  <span>{highlight}</span>
                 </li>
               ))}
             </ul>
 
-            {/* Minimalist NRI & Coverage Card (White Outline — No Bronze Border) */}
-            <div className="space-y-3 border border-[#FFFFFF]/25 bg-[#0B1410] p-4">
+            <div className="border border-[#FFFFFF]/25 bg-[#0D1E18] p-5">
+              <h3 className="font-display text-xl leading-snug font-medium text-[#F4F0E6]">
+                {NRI_PROPERTY_MANAGEMENT.headline}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#C2D6CD]">
+                Local inspections, tenant coordination, maintenance tracking, and structured
+                monthly statements for overseas property owners.
+              </p>
+              <Link
+                to="/property-management#capabilities"
+                className="mt-4 inline-flex items-center gap-2 font-mono-tech text-[11px] font-medium tracking-[0.14em] text-[#FFFFFF] uppercase"
+              >
+                <span>Explore NRI Property Management</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-3 border border-[#FFFFFF]/25 bg-[#0D1E18] p-4">
               <div>
-                <h3 className="font-display text-xl font-medium text-[#F4F0E6]">
-                  {NRI_PROPERTY_MANAGEMENT.headline}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#C2D6CD]">
-                  Remote inspections, tenant coordination, and monthly reporting across 20
-                  Hyderabad localities.
+                <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[#C2D6CD] uppercase">
+                  Hyderabad Coverage
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#F4F0E6]/85">
+                  20 Hyderabad localities across West, Central, North, East &amp; South corridors.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <Link
-                  to="/property-management#capabilities"
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 border border-[#FFFFFF] bg-[#FFFFFF] px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#0E2821] uppercase"
-                >
-                  <span>Property Care</span>
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-                <Link
-                  to="/locations"
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 border border-[#FFFFFF]/35 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#F4F0E6] uppercase"
-                >
-                  <span>Hyderabad Map</span>
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </div>
+              <Link
+                to="/locations"
+                className="inline-flex min-h-[38px] items-center justify-between border border-[#FFFFFF]/35 px-3.5 py-2 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#FFFFFF] uppercase"
+              >
+                <span>View Hyderabad Map</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
 

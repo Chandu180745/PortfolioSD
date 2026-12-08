@@ -354,7 +354,7 @@
 
 /* Focus ring accessibility */
 :focus-visible {
-  outline: 2px solid var(--sd-bronze);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 

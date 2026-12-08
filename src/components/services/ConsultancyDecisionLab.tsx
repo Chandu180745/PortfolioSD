@@ -304,7 +304,7 @@ export const ConsultancyDecisionLab: React.FC = () => {
                       y1="96"
                       x2={(150 + 66 * Math.cos(rad)).toFixed(1)}
                       y2={(96 + 66 * Math.sin(rad)).toFixed(1)}
-                      stroke="rgba(167,123,79,0.32)"
+                      stroke="rgba(255,255,255,0.22)"
                       strokeWidth="1"
                     />
                   );
@@ -312,8 +312,8 @@ export const ConsultancyDecisionLab: React.FC = () => {
                 <motion.path
                   animate={{ d: radarPath }}
                   transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-                  fill="rgba(167, 123, 79, 0.32)"
-                  stroke="#E8CFA9"
+                  fill="rgba(23, 63, 53, 0.55)"
+                  stroke="#FFFFFF"
                   strokeWidth="1.75"
                 />
                 {RADAR_AXES.map((axis) => (

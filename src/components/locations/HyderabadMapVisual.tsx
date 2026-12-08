@@ -143,7 +143,7 @@ export const HyderabadMapVisual: React.FC<HyderabadMapVisualProps> = ({
             className="pointer-events-none absolute inset-0 opacity-30"
             style={{
               backgroundImage:
-                'linear-gradient(to right, rgba(217, 182, 140, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(217, 182, 140, 0.08) 1px, transparent 1px)',
+                'linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)',
               backgroundSize: '42px 42px',
             }}
           />
@@ -161,8 +161,8 @@ export const HyderabadMapVisual: React.FC<HyderabadMapVisualProps> = ({
               rx="42"
               ry="40"
               fill="none"
-              stroke="#A77B4F"
-              strokeOpacity="0.45"
+              stroke="#FFFFFF"
+              strokeOpacity="0.28"
               strokeWidth="0.45"
               strokeDasharray="1.8 1.4"
             />
@@ -183,7 +183,7 @@ export const HyderabadMapVisual: React.FC<HyderabadMapVisualProps> = ({
               cy="53"
               r="18"
               fill="none"
-              stroke="#D9B68C"
+              stroke="#FFFFFF"
               strokeWidth="0.35"
               initial={{ opacity: 0.45, scale: 0.65 }}
               animate={{ opacity: 0, scale: 2.05 }}
@@ -222,7 +222,7 @@ export const HyderabadMapVisual: React.FC<HyderabadMapVisualProps> = ({
               key={displayedLocality.id}
               d={`M 48 53 Q ${ctrlX} ${ctrlY} ${displayedLocality.x} ${displayedLocality.y}`}
               fill="none"
-              stroke="#E8CFA9"
+              stroke="#FFFFFF"
               strokeWidth="0.7"
               strokeDasharray="1.6 1"
               initial={{ opacity: 0, strokeDashoffset: 28 }}
