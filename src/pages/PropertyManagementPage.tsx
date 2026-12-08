@@ -61,7 +61,7 @@ export const PropertyManagementPage: React.FC = () => {
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
       {/* BESPOKE OPENING 02: Deep Evergreen Operational Cockpit + Quick-Jump Capability Matrix */}
-      <section className="relative overflow-hidden border-b border-[#173F35] bg-[#0E2821] pt-28 pb-16 text-[#FFFFFF] sm:pt-36 sm:pb-22">
+      <section className="relative overflow-hidden border-b border-[#173F35] bg-[#0E2821] pt-24 pb-12 text-[#FFFFFF] sm:pt-36 sm:pb-22">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -116,7 +116,7 @@ export const PropertyManagementPage: React.FC = () => {
 
             {/* Right Interactive 4-Quadrant Cockpit Jump Matrix */}
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                 {[
                   {
                     num: '01',
@@ -151,7 +151,7 @@ export const PropertyManagementPage: React.FC = () => {
                     key={quad.num}
                     href={quad.href}
                     className={cn(
-                      'group flex flex-col justify-between border p-6 transition-transform duration-300 hover:-translate-y-1',
+                      'group flex flex-col justify-between border p-3.5 transition-transform duration-300 hover:-translate-y-1 sm:p-6',
                       quad.tone
                     )}
                   >
@@ -159,11 +159,15 @@ export const PropertyManagementPage: React.FC = () => {
                       <span className="font-mono-tech text-xs font-semibold opacity-75">
                         {quad.num}
                       </span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4" />
                     </div>
-                    <div className="mt-6">
-                      <h2 className="font-display text-2xl font-medium">{quad.title}</h2>
-                      <p className="mt-1.5 text-xs leading-relaxed opacity-85">{quad.desc}</p>
+                    <div className="mt-4 sm:mt-6">
+                      <h2 className="font-display text-lg leading-tight font-medium sm:text-2xl">
+                        {quad.title}
+                      </h2>
+                      <p className="mt-1 hidden text-xs leading-relaxed opacity-85 sm:block">
+                        {quad.desc}
+                      </p>
                     </div>
                   </a>
                 ))}

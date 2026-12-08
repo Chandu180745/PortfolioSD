@@ -33,7 +33,7 @@ export const CinematicHero: React.FC = () => {
   const heroImage = ARCHITECTURAL_IMAGES[activePlate.imageKey];
 
   return (
-    <section className="relative flex min-h-[min(100svh,60rem)] items-end overflow-hidden bg-[#101613] pt-28 pb-10 text-[#F4F0E6] sm:pt-32 sm:pb-14 lg:pb-16">
+    <section className="relative flex min-h-[84svh] items-end overflow-hidden bg-[#101613] pt-24 pb-10 text-[#F4F0E6] sm:pt-32 sm:pb-14 md:min-h-[min(100svh,60rem)] lg:pb-16">
       {/* Multi-Plate Architectural Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <AnimatePresence mode="sync">
@@ -91,7 +91,19 @@ export const CinematicHero: React.FC = () => {
             </p>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          {/* Mobile-strict CTA: single "Explore more" -> /about */}
+          <div className="mt-8 flex md:hidden">
+            <ActionButton
+              label="Explore more"
+              to="/about"
+              variant="primary"
+              className="w-full sm:w-auto"
+              trackingLocation="homepage-hero-mobile"
+            />
+          </div>
+
+          {/* Desktop/Tablet CTAs */}
+          <div className="mt-9 hidden flex-wrap items-center gap-4 md:flex">
             <ActionButton
               label="Explore Our Services"
               to="#business-divisions"

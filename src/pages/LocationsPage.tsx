@@ -171,7 +171,7 @@ export const LocationsPage: React.FC = () => {
          ========================================================= */}
       <section
         onMouseMove={handleHeroMove}
-        className="relative overflow-hidden border-b border-[#A77B4F]/30 bg-[#081612] pt-28 pb-14 text-[#FFFFFF] sm:pt-34 sm:pb-20"
+        className="relative overflow-hidden border-b border-[#A77B4F]/30 bg-[#081612] pt-24 pb-10 text-[#FFFFFF] sm:pt-34 sm:pb-20"
       >
         <motion.div
           aria-hidden="true"

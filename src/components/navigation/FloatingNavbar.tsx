@@ -280,8 +280,8 @@ export const FloatingNavbar: React.FC = () => {
             {/* =====================================================
                 CREATIVE MOBILE & TABLET DROPDOWN SHEET (< lg)
                ===================================================== */}
-            <div className="relative z-10 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-6 sm:py-5 lg:hidden">
-              <div className="mx-auto max-w-2xl space-y-4 pb-8">
+            <div className="relative z-10 flex-1 overflow-y-auto overscroll-contain px-3 py-3.5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-5 lg:hidden">
+              <div className="mx-auto max-w-2xl space-y-3.5 pb-6">
                 {/* Active Architectural Route Spotlight Strip */}
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
@@ -289,7 +289,7 @@ export const FloatingNavbar: React.FC = () => {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="relative overflow-hidden border border-[#A77B4F]/45 bg-[#0C201A]"
                 >
-                  <div className="relative aspect-[16/6] overflow-hidden">
+                  <div className="relative aspect-[16/5] overflow-hidden sm:aspect-[16/6]">
                     <img
                       src={mobileCurrentImage.src}
                       alt={mobileCurrentImage.alt}

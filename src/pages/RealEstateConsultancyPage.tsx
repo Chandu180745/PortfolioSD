@@ -159,7 +159,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
          ========================================================= */}
       <section
         onMouseMove={handleHeroPointer}
-        className="relative overflow-hidden border-b border-[#A77B4F]/30 bg-[#081612] pt-28 pb-16 text-[#FFFFFF] sm:pt-36 sm:pb-22"
+        className="relative overflow-hidden border-b border-[#A77B4F]/30 bg-[#081612] pt-24 pb-12 text-[#FFFFFF] sm:pt-36 sm:pb-22"
       >
         <motion.div
           aria-hidden="true"

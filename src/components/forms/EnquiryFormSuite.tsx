@@ -779,7 +779,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   return (
     <div className="flex h-full flex-col justify-between bg-[#FFFFFF] text-[#0E2821]">
       <div>
-      <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="flex flex-1 flex-col justify-between space-y-6 p-6 sm:p-9">
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="flex flex-1 flex-col justify-between space-y-6 p-4 sm:p-9">
         <div className="space-y-6">
         <AnimatePresence mode="wait">
           {/* =====================================================

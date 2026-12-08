@@ -84,7 +84,7 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
       {/* BESPOKE ARCHITECTURAL OPENING: Dark Obsidian & Emerald Stewardship Dossier */}
-      <section className="relative overflow-hidden border-b border-[#A77B4F]/25 bg-[#0B1410] pt-30 pb-16 text-[#F4F0E6] sm:pt-36 sm:pb-22">
+      <section className="relative overflow-hidden border-b border-[#A77B4F]/25 bg-[#0B1410] pt-24 pb-12 text-[#F4F0E6] sm:pt-36 sm:pb-22">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -410,7 +410,7 @@ export const AboutPage: React.FC = () => {
           />
 
           {/* Top Horizontal Interactive Dial Tabs */}
-          <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
+          <div className="mt-8 grid grid-cols-4 gap-2 sm:grid-cols-4 xl:grid-cols-8">
             {BRAND_DATA.differentiators.map((diff, idx) => {
               const active = idx === activeDiffIdx;
               return (
@@ -419,7 +419,7 @@ export const AboutPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveDiffIdx(idx)}
                   className={cn(
-                    'relative overflow-hidden border p-4 text-left transition-colors',
+                    'relative overflow-hidden border p-2.5 text-left transition-colors sm:p-4',
                     active
                       ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821]'
                       : 'border-[#FFFFFF]/18 bg-[#173F35]/55 text-[#FFFFFF] hover:border-[#FFFFFF]/55'
@@ -427,13 +427,13 @@ export const AboutPage: React.FC = () => {
                 >
                   <span
                     className={cn(
-                      'relative z-10 block font-display text-2xl font-semibold',
+                      'relative z-10 block font-display text-xl font-semibold sm:text-2xl',
                       active ? 'text-[#173F35]' : 'text-[#C2D6CD]'
                     )}
                   >
                     {diff.code}
                   </span>
-                  <span className="relative z-10 mt-2 block truncate font-mono-tech text-[10px] tracking-[0.14em] uppercase">
+                  <span className="relative z-10 mt-1.5 hidden truncate font-mono-tech text-[10px] tracking-[0.14em] uppercase sm:block">
                     {diff.title}
                   </span>
                 </button>
