@@ -338,11 +338,11 @@ export const OwnershipCoverageArchitect: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821] via-[#0E2821]/45 to-transparent" />
 
               {/* Corner Registration Marks */}
-              <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-[#D9B68C]/80" />
-              <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-[#D9B68C]/80" />
+              <span className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-[#FFFFFF]/55" />
+              <span className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-[#FFFFFF]/55" />
 
               <div className="absolute right-5 bottom-3 left-5 flex items-center justify-between gap-2">
-                <span className="border border-[#D9B68C]/50 bg-[#081612]/90 px-2.5 py-1 font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#E8CFA9] uppercase">
+                <span className="border border-[#FFFFFF]/35 bg-[#081612]/90 px-2.5 py-1 font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase">
                   {sector.postureLabel}
                 </span>
                 <Compass className="h-4 w-4 text-[#D9B68C]" />
@@ -414,7 +414,7 @@ export const OwnershipCoverageArchitect: React.FC = () => {
           <div className="border-t border-[#FFFFFF]/12 px-6 py-5 sm:px-7">
             <Link
               to={`/contact?tab=property-management&category=${encodeURIComponent(sector.title)}`}
-              className="inline-flex w-full items-center justify-between border border-[#D9B68C] bg-[#FFFFFF] px-5 py-3 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#D9B68C] hover:text-[#081612]"
+              className="inline-flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-3 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
             >
               <span>Discuss {sector.title} Management</span>
               <ArrowRight className="h-4 w-4" />
@@ -501,8 +501,8 @@ export const OwnershipCoverageArchitect: React.FC = () => {
           </div>
 
           {/* Pinned Boundary Note (Matches Left Column Height Cleanly) */}
-          <div className="mt-5 flex items-start gap-2.5 border-l-2 border-[#A77B4F] bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#173F35]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#A77B4F]" />
+          <div className="mt-5 flex items-start gap-2.5 border-l-2 border-[#173F35] bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#173F35]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#173F35]" />
             <p>{sector.boundaryNote}</p>
           </div>
         </div>

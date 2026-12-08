@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight, Building2, Compass, Layers, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Building2, Compass, MapPin, ShieldCheck } from 'lucide-react';
 import { SectionHeader } from '@/components/sections/SectionHeader';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
@@ -171,7 +171,7 @@ export const LocationsPage: React.FC = () => {
          ========================================================= */}
       <section
         onMouseMove={handleHeroMove}
-        className="relative overflow-hidden border-b border-[#A77B4F]/30 bg-[#081612] pt-24 pb-10 text-[#FFFFFF] sm:pt-34 sm:pb-20"
+        className="relative overflow-hidden border-b border-[#FFFFFF]/15 bg-[#081612] pt-24 pb-10 text-[#FFFFFF] sm:pt-34 sm:pb-20"
       >
         <motion.div
           aria-hidden="true"
@@ -258,7 +258,7 @@ export const LocationsPage: React.FC = () => {
             </div>
 
             {/* Right 6 Cols: Interactive 5-Zone Corridor Switcher + Live Zone Thesis */}
-            <div className="flex flex-col justify-between border border-[#A77B4F]/35 bg-[#0D231C]/95 p-6 shadow-[0_24px_60px_rgba(3,10,8,0.5)] lg:col-span-6">
+            <div className="flex flex-col justify-between border border-[#FFFFFF]/25 bg-[#0D231C]/95 p-6 shadow-[0_24px_60px_rgba(3,10,8,0.5)] lg:col-span-6">
               <div>
                 <div className="flex items-center justify-between gap-2 border-b border-[#FFFFFF]/12 pb-3.5">
                   <div className="flex items-center gap-2 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#D9B68C] uppercase">
@@ -272,7 +272,7 @@ export const LocationsPage: React.FC = () => {
 
                 {/* 5 Corridors + All Corridors = 6 Clean Buttons (3x2 grid = ZERO orphan cells) */}
                 <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                  {CORE_CORRIDOR_KEYS.map((corridor, idx) => {
+                  {CORE_CORRIDOR_KEYS.map((corridor) => {
                     const count = HYDERABAD_LOCATIONS_DATA.localities.filter(
                       (l) => l.corridor === corridor
                     ).length;
@@ -285,19 +285,11 @@ export const LocationsPage: React.FC = () => {
                         className={cn(
                           'flex flex-col justify-between border p-3 text-left transition-all',
                           active
-                            ? 'border-[#D9B68C] bg-[#FFFFFF] text-[#0E2821] shadow-sm'
-                            : 'border-[#FFFFFF]/15 bg-[#081612]/80 text-[#FFFFFF] hover:border-[#A77B4F]'
+                            ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] shadow-sm'
+                            : 'border-[#FFFFFF]/20 bg-[#081612]/80 text-[#FFFFFF] hover:border-[#FFFFFF]'
                         )}
                       >
-                        <div className="flex items-center justify-between">
-                          <span
-                            className={cn(
-                              'font-mono-tech text-[9px] font-semibold',
-                              active ? 'text-[#A77B4F]' : 'text-[#D9B68C]'
-                            )}
-                          >
-                            0{idx + 1}
-                          </span>
+                        <div className="flex items-center justify-end">
                           <span
                             className={cn(
                               'font-mono-tech text-[9px]',
@@ -320,8 +312,8 @@ export const LocationsPage: React.FC = () => {
                     className={cn(
                       'flex flex-col justify-between border p-3 text-left transition-all',
                       focusedCorridor === 'All Corridors'
-                        ? 'border-[#D9B68C] bg-[#D9B68C] text-[#081612]'
-                        : 'border-[#A77B4F]/45 bg-[#173F35]/65 text-[#FFFFFF] hover:bg-[#173F35]'
+                        ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821]'
+                        : 'border-[#FFFFFF]/25 bg-[#173F35] text-[#FFFFFF] hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]'
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -457,14 +449,7 @@ export const LocationsPage: React.FC = () => {
             {/* Left 5 Cols: Deep Forest Corridor Profile */}
             <div className="flex flex-col justify-between bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-8 lg:col-span-5">
               <div>
-                <div className="flex items-center justify-between border-b border-[#FFFFFF]/15 pb-3.5">
-                  <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#D9B68C] uppercase">
-                    {activeProfile.code}
-                  </span>
-                  <Layers className="h-4 w-4 text-[#C2D6CD]" />
-                </div>
-
-                <h3 className="mt-5 font-display text-3xl font-medium text-[#FFFFFF] sm:text-4xl">
+                <h3 className="font-display text-3xl font-medium text-[#FFFFFF] sm:text-4xl">
                   {activeZoneKey}
                 </h3>
                 <p className="mt-2 font-mono-tech text-[11px] text-[#E8CFA9]">

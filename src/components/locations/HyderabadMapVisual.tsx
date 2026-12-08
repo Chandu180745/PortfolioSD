@@ -271,7 +271,7 @@ export const HyderabadMapVisual: React.FC<HyderabadMapVisualProps> = ({
                     'pointer-events-none absolute left-1/2 -translate-x-1/2 px-1.5 py-0.5 font-mono-tech text-[9px] tracking-wider whitespace-nowrap uppercase transition-colors',
                     locality.y > 76 ? 'bottom-5' : 'top-4',
                     isSelected
-                      ? 'z-20 block border border-[#A77B4F]/60 bg-[#FFFFFF] font-semibold text-[#0E2821] shadow-md'
+                      ? 'z-20 block border border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#0E2821] shadow-md'
                       : 'hidden bg-[#081612]/90 text-[#D8E7E0] group-hover:block sm:block'
                   )}
                 >

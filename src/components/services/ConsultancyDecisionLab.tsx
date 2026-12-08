@@ -358,7 +358,7 @@ export const ConsultancyDecisionLab: React.FC = () => {
                 <h3 className="font-display text-2xl font-medium text-[#FFFFFF]">
                   {activeFactor.title}
                 </h3>
-                <div className="border-l-2 border-[#A77B4F] bg-[#0D231C] p-3.5">
+                <div className="border-l-2 border-[#FFFFFF]/40 bg-[#0D231C] p-3.5">
                   <span className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#D9B68C] uppercase">
                     Typical Buyer Blind Spot
                   </span>
@@ -379,7 +379,7 @@ export const ConsultancyDecisionLab: React.FC = () => {
           </div>
 
           {/* Pinned Advisory Boundary Disclaimer */}
-          <div className="mt-6 flex items-start gap-2.5 border border-[#A77B4F]/35 bg-[#0D231C] p-3.5 text-[11px] leading-relaxed text-[#D8E7E0]">
+          <div className="mt-6 flex items-start gap-2.5 border border-[#FFFFFF]/25 bg-[#0D231C] p-3.5 text-[11px] leading-relaxed text-[#D8E7E0]">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#D9B68C]" />
             <p>
               <strong className="font-semibold text-[#FFFFFF]">Advisory Boundary: </strong>

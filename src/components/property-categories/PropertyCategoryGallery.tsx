@@ -38,7 +38,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
       <div
         className={cn(
           'flex flex-wrap items-center justify-between gap-4 border-b pb-4',
-          isBotanical ? 'border-[#173F35]/20' : 'border-[#B8AD9B]/25'
+          isBotanical ? 'border-[#173F35]/20' : 'border-[#FFFFFF]/20'
         )}
       >
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Property category groups">
@@ -66,10 +66,10 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                       ? 'border-[#173F35] font-semibold text-[#FFFFFF]'
                       : 'liquid-glass-white border-[#173F35]/20 text-[#173F35] hover:border-[#173F35]'
                     : active
-                      ? 'border-[#A77B4F] font-semibold text-[#101613]'
+                      ? 'border-[#FFFFFF] font-semibold text-[#101613]'
                       : isLight
                         ? 'liquid-glass-light text-[#173F35] hover:border-[#173F35]'
-                        : 'liquid-glass-dark text-[#B8AD9B] hover:border-[#A77B4F] hover:text-[#F4F0E6]'
+                        : 'liquid-glass-dark text-[#D8E7E0] hover:border-[#FFFFFF] hover:text-[#F4F0E6]'
                 )}
               >
                 {active && (
@@ -104,7 +104,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
               'divide-y border-t border-b',
               isBotanical
                 ? 'divide-[#173F35]/15 border-[#173F35]/20 bg-[#FFFFFF]'
-                : 'divide-[#B8AD9B]/20 border-[#B8AD9B]/20'
+                : 'divide-[#FFFFFF]/15 border-[#FFFFFF]/20'
             )}
           >
             {filteredCategories.map((category, idx) => {
@@ -263,7 +263,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                   <div
                     className={cn(
                       'mt-5 grid grid-cols-1 gap-4 border-t pt-5 sm:grid-cols-2',
-                      isBotanical ? 'border-[#173F35]/15' : 'border-[#B8AD9B]/25'
+                      isBotanical ? 'border-[#173F35]/15' : 'border-[#FFFFFF]/20'
                     )}
                   >
                     <div
@@ -272,8 +272,8 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                         isBotanical
                           ? 'liquid-glass-sage'
                           : isLight
-                            ? 'liquid-glass-light hover:border-[#A77B4F]/60'
-                            : 'liquid-glass-dark hover:border-[#A77B4F]/60'
+                            ? 'liquid-glass-light hover:border-[#173F35]'
+                            : 'liquid-glass-dark hover:border-[#FFFFFF]/55'
                       )}
                     >
                       <div
@@ -305,8 +305,8 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                         isBotanical
                           ? 'bg-[#FFFFFF] border border-[#173F35]/20'
                           : isLight
-                            ? 'liquid-glass-light hover:border-[#A77B4F]/60'
-                            : 'liquid-glass-dark hover:border-[#A77B4F]/60'
+                            ? 'liquid-glass-light hover:border-[#173F35]'
+                            : 'liquid-glass-dark hover:border-[#FFFFFF]/55'
                       )}
                     >
                       <div
@@ -342,8 +342,8 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                       isBotanical
                         ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35]'
                         : isLight
-                          ? 'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-transparent hover:text-[#101613]'
-                          : 'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-transparent hover:text-[#F4F0E6]'
+                          ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-transparent hover:text-[#101613]'
+                          : 'border-[#FFFFFF]/30 bg-[#A77B4F] text-[#101613] hover:border-[#FFFFFF] hover:bg-transparent hover:text-[#FFFFFF]'
                     )}
                   >
                     <span>Discuss {activeCategory.title}</span>
@@ -357,7 +357,7 @@ export const PropertyCategoryGallery: React.FC<PropertyCategoryGalleryProps> = (
                         ? 'border-[#173F35]/35 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]'
                         : isLight
                           ? 'border-[#173F35]/35 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35] hover:bg-[#173F35] hover:text-[#FFFFFF]'
-                          : 'border-[#B8AD9B]/30 text-[#F4F0E6] hover:border-[#A77B4F]'
+                          : 'border-[#FFFFFF]/30 text-[#F4F0E6] hover:border-[#FFFFFF]'
                     )}
                   >
                     <span>Management Scope</span>

@@ -37,9 +37,9 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'border-[#A77B4F] bg-[#A77B4F] text-[#101613] hover:bg-transparent hover:text-[#F4F0E6] hover:border-[#A77B4F]',
+      'border-[#FFFFFF]/30 bg-[#A77B4F] text-[#101613] hover:bg-transparent hover:text-[#FFFFFF] hover:border-[#FFFFFF]',
     secondary:
-      'liquid-glass-dark border-[#F4F0E6]/35 text-[#F4F0E6] hover:border-[#A77B4F]',
+      'liquid-glass-dark border-[#FFFFFF]/35 text-[#FFFFFF] hover:border-[#FFFFFF] hover:bg-[#FFFFFF]/10',
     light:
       'border-[#173F35] bg-[#173F35] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#173F35] hover:border-[#173F35] hover:shadow-[0_10px_28px_rgba(16,22,19,0.12)]',
     'outline-dark':

@@ -23,7 +23,7 @@ export const SiteFooter: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-[#A77B4F]/30 bg-[#081511] text-[#FFFFFF]">
+    <footer className="border-t border-[#FFFFFF]/15 bg-[#081511] text-[#FFFFFF]">
       <div className="mx-auto max-w-[96rem] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {/* Top Minimal Identity Strip */}
         <div className="flex flex-col justify-between gap-5 border-b border-[#FFFFFF]/10 pb-6 sm:flex-row sm:items-center">
@@ -38,7 +38,7 @@ export const SiteFooter: React.FC = () => {
 
           <Link
             to="/contact"
-            className="group inline-flex min-h-[42px] w-full items-center justify-center gap-2 border border-[#FFFFFF]/25 bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:border-[#A77B4F] hover:bg-[#E8CFA9] sm:w-auto"
+            className="group inline-flex min-h-[42px] w-full items-center justify-center gap-2 border border-[#FFFFFF] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold tracking-[0.18em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF] sm:w-auto"
           >
             <span>Contact Us</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -155,7 +155,7 @@ export const SiteFooter: React.FC = () => {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy Email"
-                  className="inline-flex items-center gap-1 border border-[#FFFFFF]/15 px-2 py-0.5 font-mono-tech text-[9px] tracking-wider text-[#C2D6CD] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 border border-[#FFFFFF]/25 px-2 py-0.5 font-mono-tech text-[9px] tracking-wider text-[#C2D6CD] uppercase transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
                 >
                   {copiedEmail ? (
                     <>
@@ -193,7 +193,7 @@ export const SiteFooter: React.FC = () => {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex min-h-[36px] items-center gap-1.5 border border-[#FFFFFF]/15 px-3.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#D8E7E0] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#FFFFFF]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 border border-[#FFFFFF]/25 px-3.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#D8E7E0] uppercase transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
           >
             <span>Back to Top</span>
             <ArrowUp className="h-3 w-3" />

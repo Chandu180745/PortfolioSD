@@ -172,8 +172,8 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
         className={cn(
           'absolute top-1 left-1 z-20 flex h-[46px] w-12 items-center justify-center border shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-colors',
           locked || isSubmitting
-            ? 'border-[#E8CFA9] bg-[#D9B68C] text-[#081612]'
-            : 'border-[#D9B68C]/80 bg-[#FFFFFF] text-[#0E2821] group-hover:bg-[#E8CFA9]'
+            ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#081612]'
+            : 'border-[#FFFFFF]/80 bg-[#FFFFFF] text-[#0E2821] group-hover:bg-[#EBF2EE]'
         )}
       >
         {isSubmitting ? (

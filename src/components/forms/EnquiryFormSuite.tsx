@@ -827,7 +827,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden border-l-2 border-[#A77B4F] bg-[#F4F8F6] p-4"
+                    className="overflow-hidden border-l-2 border-[#173F35] bg-[#F4F8F6] p-4"
                   >
                     <div className="flex items-center gap-2 font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-[#173F35] uppercase">
                       <Globe2 className="h-4 w-4 text-[#A77B4F]" />
@@ -1221,7 +1221,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden border-l-2 border-[#A77B4F] bg-[#F4F8F6] p-4"
+                    className="overflow-hidden border-l-2 border-[#173F35] bg-[#F4F8F6] p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-[#173F35] uppercase">
@@ -1326,7 +1326,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
                 </div>
 
                 {watchedConsultPurpose === 'Investment Guidance' && (
-                  <div className="mt-3 flex items-start gap-2.5 border-l-2 border-[#A77B4F] bg-[#F4F8F6] p-3.5 text-xs text-[#173F35]">
+                  <div className="mt-3 flex items-start gap-2.5 border-l-2 border-[#173F35] bg-[#F4F8F6] p-3.5 text-xs text-[#173F35]">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#A77B4F]" />
                     <p>
                       Property-related qualitative consultancy covering location fit, leasing
@@ -1747,7 +1747,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
               <strong className="text-[#0E2821]">{SITE_CONFIG.email}</strong>.
             </p>
             {submitState.activationNote && (
-              <p className="mt-2 border-l-2 border-[#A77B4F] bg-[#FFFFFF]/80 px-3 py-2 text-xs text-[#173F35]">
+              <p className="mt-2 border-l-2 border-[#173F35] bg-[#FFFFFF]/80 px-3 py-2 text-xs text-[#173F35]">
                 {submitState.activationNote}
               </p>
             )}

@@ -84,7 +84,7 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
       {/* BESPOKE ARCHITECTURAL OPENING: Dark Obsidian & Emerald Stewardship Dossier */}
-      <section className="relative overflow-hidden border-b border-[#A77B4F]/25 bg-[#0B1410] pt-24 pb-12 text-[#F4F0E6] sm:pt-36 sm:pb-22">
+      <section className="relative overflow-hidden border-b border-[#FFFFFF]/15 bg-[#0B1410] pt-24 pb-12 text-[#F4F0E6] sm:pt-36 sm:pb-22">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -158,7 +158,7 @@ export const AboutPage: React.FC = () => {
                     <p className="mt-2 text-sm leading-relaxed text-[#EBF2EE] sm:text-base">
                       {activeLens.body}
                     </p>
-                    <p className="mt-3 border-l-2 border-[#A77B4F] pl-3 font-mono-tech text-[11px] text-[#C2D6CD]">
+                    <p className="mt-3 border-l-2 border-[#FFFFFF]/35 pl-3 font-mono-tech text-[11px] text-[#C2D6CD]">
                       {activeLens.highlight}
                     </p>
                   </motion.div>
@@ -183,7 +183,7 @@ export const AboutPage: React.FC = () => {
 
             {/* Right Layered Architectural Aperture & Practice Crest Medallion */}
             <div className="relative lg:col-span-5">
-              <div className="relative border border-[#A77B4F]/35 bg-[#101C17] p-3 shadow-[0_28px_70px_rgba(0,0,0,0.5)]">
+              <div className="relative border border-[#FFFFFF]/25 bg-[#101C17] p-3 shadow-[0_28px_70px_rgba(0,0,0,0.5)]">
                 <div className="relative aspect-[4/4] overflow-hidden bg-[#0E2821] sm:aspect-[5/4] lg:aspect-[4/4]">
                   <motion.img
                     initial={reducedMotion ? false : { scale: 1.06, opacity: 0.8 }}
@@ -197,10 +197,10 @@ export const AboutPage: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1410] via-[#0B1410]/25 to-transparent" />
 
                   {/* Corner Registration Ticks */}
-                  <span className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t border-l border-[#A77B4F]" />
-                  <span className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t border-r border-[#A77B4F]" />
-                  <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#A77B4F]" />
-                  <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#A77B4F]" />
+                  <span className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t border-l border-[#FFFFFF]/55" />
+                  <span className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t border-r border-[#FFFFFF]/55" />
+                  <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-[#FFFFFF]/55" />
+                  <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#FFFFFF]/55" />
 
                   {/* Top Coordinate Tag */}
                   <div className="absolute top-5 right-5 left-5 flex items-center justify-between font-mono-tech text-[9px] tracking-[0.2em] text-[#E8CFA9] uppercase">
@@ -209,10 +209,10 @@ export const AboutPage: React.FC = () => {
                   </div>
 
                   {/* Docked Official Logo & Credential Medallion */}
-                  <div className="absolute right-4 bottom-4 left-4 border border-[#A77B4F]/45 bg-[#0B1410]/94 p-4">
+                  <div className="absolute right-4 bottom-4 left-4 border border-[#FFFFFF]/25 bg-[#0B1410]/94 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <BrandLogo variant="wordmark" tone="light" size="sm" />
-                      <span className="border border-[#A77B4F]/50 bg-[#173F35]/60 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.18em] text-[#E8CFA9] uppercase">
+                      <span className="border border-[#FFFFFF]/25 bg-[#173F35]/60 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
                         Owner Authority First
                       </span>
                     </div>
@@ -455,14 +455,11 @@ export const AboutPage: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono-tech text-[10px] font-semibold tracking-[0.22em] text-[#173F35] uppercase">
-                      Principle Plate · {activeDiff.code} / 08
+                      Principle Plate
                     </span>
                     <Sparkles className="h-4 w-4 text-[#173F35]" />
                   </div>
-                  <p className="mt-6 font-display text-6xl font-semibold text-[#173F35] sm:text-7xl">
-                    {activeDiff.code}
-                  </p>
-                  <h3 className="mt-4 font-display text-3xl font-medium text-[#0E2821] sm:text-4xl">
+                  <h3 className="mt-6 font-display text-3xl font-medium text-[#0E2821] sm:text-4xl">
                     {activeDiff.title}
                   </h3>
                 </div>
@@ -547,7 +544,7 @@ export const AboutPage: React.FC = () => {
                     one illustrated company dossier.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                    <span className="inline-flex items-center gap-1.5 border border-[#A77B4F]/40 bg-[#F4F0E6] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#8E653B] uppercase">
+                    <span className="inline-flex items-center gap-1.5 border border-[#173F35]/25 bg-[#F4F0E6] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
                       <FileText className="h-3 w-3" />
                       4-Page PDF Edition
                     </span>
@@ -590,15 +587,15 @@ export const AboutPage: React.FC = () => {
                   }}
                 />
                 {/* Gold Corner Registration Marks */}
-                <span className="pointer-events-none absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#A77B4F]/65" />
-                <span className="pointer-events-none absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#A77B4F]/65" />
-                <span className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#A77B4F]/65" />
-                <span className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#A77B4F]/65" />
+                <span className="pointer-events-none absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#FFFFFF]/55" />
+                <span className="pointer-events-none absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#FFFFFF]/55" />
+                <span className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#FFFFFF]/55" />
+                <span className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#FFFFFF]/55" />
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-4">
                     <BrandLogo variant="wordmark" tone="light" size="sm" />
-                    <span className="border border-[#A77B4F]/50 bg-[#173F35]/60 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#E8CFA9] uppercase">
+                    <span className="border border-[#FFFFFF]/25 bg-[#173F35]/60 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
                       PDF · 4 Pages
                     </span>
                   </div>
@@ -617,7 +614,7 @@ export const AboutPage: React.FC = () => {
                     href={dossierUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 border border-[#A77B4F] bg-[#A77B4F] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#081612] uppercase transition-colors hover:bg-[#E8CFA9]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 border border-[#FFFFFF]/30 bg-[#A77B4F] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#081612] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF]"
                   >
                     <span>Know More · View Dossier</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -625,7 +622,7 @@ export const AboutPage: React.FC = () => {
                   <a
                     href={dossierUrl}
                     download="SD-Consulting-Company-Dossier.pdf"
-                    className="inline-flex items-center justify-center gap-2 border border-[#FFFFFF]/25 bg-[#101C17] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#E8CFA9]"
+                    className="inline-flex items-center justify-center gap-2 border border-[#FFFFFF]/30 bg-[#101C17] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Save PDF</span>
@@ -667,7 +664,7 @@ export const AboutPage: React.FC = () => {
                   label="Contact SD Consulting"
                   to="/contact"
                   variant="secondary"
-                  className="border-[#FFFFFF]/35 text-[#FFFFFF] hover:border-[#A77B4F]"
+                  className="border-[#FFFFFF]/35 text-[#FFFFFF] hover:border-[#FFFFFF]"
                   trackingLocation="about-page"
                 />
               </div>

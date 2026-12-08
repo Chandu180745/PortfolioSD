@@ -155,10 +155,7 @@ export const PropertyManagementPage: React.FC = () => {
                       quad.tone
                     )}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs font-semibold opacity-75">
-                        {quad.num}
-                      </span>
+                    <div className="flex items-center justify-end">
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4" />
                     </div>
                     <div className="mt-4 sm:mt-6">

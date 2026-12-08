@@ -97,7 +97,7 @@ export const ArchitecturalPreloader: React.FC<ArchitecturalPreloaderProps> = ({ 
         type="button"
         onClick={onComplete}
         className={cn(
-          'mt-12 border border-[#B8AD9B]/25 px-4 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] text-[#B8AD9B] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#F4F0E6]'
+          'mt-12 border border-[#FFFFFF]/30 px-4 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] text-[#FFFFFF]/80 uppercase transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]'
         )}
       >
         Enter

@@ -159,7 +159,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
          ========================================================= */}
       <section
         onMouseMove={handleHeroPointer}
-        className="relative overflow-hidden border-b border-[#A77B4F]/30 bg-[#081612] pt-24 pb-12 text-[#FFFFFF] sm:pt-36 sm:pb-22"
+        className="relative overflow-hidden border-b border-[#FFFFFF]/15 bg-[#081612] pt-24 pb-12 text-[#FFFFFF] sm:pt-36 sm:pb-22"
       >
         <motion.div
           aria-hidden="true"
@@ -301,7 +301,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
                 <line x1="102" y1="60" x2="118" y2="60" stroke="#A77B4F" strokeWidth="1" />
               </motion.svg>
 
-              <div className="relative z-10 overflow-hidden border border-[#A77B4F]/40 bg-[#0C211B]">
+              <div className="relative z-10 overflow-hidden border border-[#FFFFFF]/25 bg-[#0C211B]">
                 {/* Morphing Architectural Preview Plate */}
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#071410]">
                   <AnimatePresence mode="wait">
@@ -469,10 +469,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E18] via-[#0E2821]/85 to-[#0E2821]/75" />
 
                   <div className="relative z-10">
-                    <span className="font-display text-6xl font-semibold text-[#D9B68C]/35">
-                      {activeDivision.number}
-                    </span>
-                    <h3 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF] sm:text-4xl">
+                    <h3 className="font-display text-3xl font-medium text-[#FFFFFF] sm:text-4xl">
                       {activeDivision.title}
                     </h3>
                     <p className="mt-4 text-sm leading-relaxed text-[#EBF2EE] sm:text-base">
@@ -482,7 +479,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
 
                   <div className="relative z-10 mt-8 border-t border-[#FFFFFF]/15 pt-5">
                     {activeDivision.note && (
-                      <p className="mb-5 border-l-2 border-[#A77B4F] pl-3 text-xs leading-relaxed text-[#D8E7E0]">
+                      <p className="mb-5 border-l-2 border-[#FFFFFF]/40 pl-3 text-xs leading-relaxed text-[#D8E7E0]">
                         {activeDivision.note}
                       </p>
                     )}
@@ -537,7 +534,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
          ========================================================= */}
       <section
         id="sector-practice"
-        className="border-b border-[#A77B4F]/25 bg-[#0B1E18] py-16 text-[#FFFFFF] sm:py-24"
+        className="border-b border-[#FFFFFF]/15 bg-[#0B1E18] py-16 text-[#FFFFFF] sm:py-24"
       >
         <KineticScrollBand className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -549,7 +546,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
           />
 
           <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:flex xl:min-h-[34rem] xl:flex-row">
-            {CONSULTANCY_ASSET_PRACTICES.map((practice, idx) => {
+            {CONSULTANCY_ASSET_PRACTICES.map((practice) => {
               const img = ARCHITECTURAL_IMAGES[practice.imageKey];
               const isExpanded = activeSectorId === practice.id;
               return (
@@ -563,8 +560,8 @@ export const RealEstateConsultancyPage: React.FC = () => {
                   className={cn(
                     'relative flex cursor-pointer flex-col justify-between overflow-hidden border transition-colors duration-300',
                     isExpanded
-                      ? 'border-[#A77B4F] bg-[#123128] shadow-[0_24px_56px_rgba(4,12,9,0.55)] xl:flex-[2.35]'
-                      : 'border-[#FFFFFF]/15 bg-[#0E251E] hover:border-[#A77B4F]/50 xl:flex-1'
+                      ? 'border-[#FFFFFF] bg-[#123128] shadow-[0_24px_56px_rgba(4,12,9,0.55)] xl:flex-[2.35]'
+                      : 'border-[#FFFFFF]/15 bg-[#0E251E] hover:border-[#FFFFFF]/55 xl:flex-1'
                   )}
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#071410] xl:h-56 xl:aspect-auto">
@@ -578,9 +575,6 @@ export const RealEstateConsultancyPage: React.FC = () => {
                       )}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E18] via-[#0B1E18]/35 to-transparent" />
-                    <span className="absolute top-3.5 left-4 bg-[#FFFFFF] px-2.5 py-0.5 font-mono-tech text-[0.6875rem] font-semibold tracking-[0.18em] text-[#0E2821] uppercase">
-                      0{idx + 1}
-                    </span>
                     <h3 className="absolute right-5 bottom-4 left-5 font-display text-2xl text-[#FFFFFF] sm:text-3xl">
                       {practice.title}
                     </h3>
@@ -598,7 +592,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
                             className={cn(
                               'border px-2.5 py-1 text-xs',
                               isExpanded
-                                ? 'border-[#A77B4F]/50 bg-[#0B1E18]/75 text-[#FFFFFF]'
+                                ? 'border-[#FFFFFF]/35 bg-[#0B1E18]/75 text-[#FFFFFF]'
                                 : 'border-[#FFFFFF]/15 bg-[#081612]/60 text-[#D8E7E0]'
                             )}
                           >
@@ -630,7 +624,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
                           </ul>
 
                           {practice.note && (
-                            <div className="mt-4 flex items-start gap-2.5 border-l-2 border-[#A77B4F] bg-[#0B1E18]/80 p-3 text-xs text-[#EBF2EE]">
+                            <div className="mt-4 flex items-start gap-2.5 border-l-2 border-[#FFFFFF]/40 bg-[#0B1E18]/80 p-3 text-xs text-[#EBF2EE]">
                               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#D9B68C]" />
                               <p>{practice.note}</p>
                             </div>
@@ -702,10 +696,10 @@ export const RealEstateConsultancyPage: React.FC = () => {
                   className={cn(
                     'relative flex flex-col justify-between overflow-hidden border p-4 text-left transition-colors',
                     active
-                      ? 'border-[#A77B4F] text-[#0E2821]'
+                      ? 'border-[#FFFFFF] text-[#0E2821]'
                       : passed
-                        ? 'border-[#A77B4F]/40 bg-[#123128] text-[#FFFFFF]'
-                        : 'border-[#FFFFFF]/15 bg-[#0C201A] text-[#C2D6CD] hover:border-[#A77B4F]/50'
+                        ? 'border-[#FFFFFF]/40 bg-[#123128] text-[#FFFFFF]'
+                        : 'border-[#FFFFFF]/15 bg-[#0C201A] text-[#C2D6CD] hover:border-[#FFFFFF]/55'
                   )}
                 >
                   {active && (
@@ -752,11 +746,8 @@ export const RealEstateConsultancyPage: React.FC = () => {
                 exit={{ opacity: 0, x: -14 }}
                 transition={{ duration: 0.25 }}
               >
-                <p className="font-mono-tech text-[0.6875rem] tracking-[0.2em] text-[#D9B68C] uppercase">
-                  Stage {activeStep.step} / 06
-                </p>
-                <h3 className="mt-1 font-display text-3xl text-[#FFFFFF]">
-                  {activeStep.step} — {activeStep.title}
+                <h3 className="font-display text-3xl text-[#FFFFFF]">
+                  {activeStep.title}
                 </h3>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#D8E7E0] sm:text-base">
                   {activeStep.description}

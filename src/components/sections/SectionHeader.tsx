@@ -14,7 +14,6 @@ interface SectionHeaderProps {
 }
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
-  index,
   title,
   description,
   theme = 'dark',
@@ -35,19 +34,6 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         )}
       >
         <div className={cn(align === 'split' && 'lg:col-span-7')}>
-          {index && (
-            <div className="mb-3 flex items-center gap-3">
-              <span
-                className={cn(
-                  'font-display text-3xl leading-none font-semibold sm:text-4xl',
-                  isBotanical ? 'text-[#173F35]' : 'text-[#A77B4F]'
-                )}
-              >
-                {index}
-              </span>
-            </div>
-          )}
-
           <RevealText
             as="h2"
             className={cn(
@@ -95,11 +81,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           className={cn(
             'h-px w-full',
             visible || reducedMotion ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0',
-            isBotanical
-              ? 'bg-[#173F35]/20'
-              : isLight
-                ? 'bg-[#B8AD9B]/55'
-                : 'bg-[#B8AD9B]/20'
+            isBotanical ? 'bg-[#173F35]/20' : isLight ? 'bg-[#173F35]/20' : 'bg-[#FFFFFF]/15'
           )}
         />
       )}

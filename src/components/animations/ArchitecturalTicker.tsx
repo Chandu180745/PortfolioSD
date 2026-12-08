@@ -52,7 +52,7 @@ export const ArchitecturalTicker: React.FC<ArchitecturalTickerProps> = ({
         'relative overflow-hidden border-y py-4 select-none',
         isLight
           ? 'border-[#173F35]/15 bg-[#ebe4d5]'
-          : 'border-[#B8AD9B]/20 bg-[#0d1310]',
+          : 'border-[#FFFFFF]/18 bg-[#0d1310]',
         className
       )}
     >

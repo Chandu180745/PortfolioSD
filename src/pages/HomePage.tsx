@@ -42,7 +42,7 @@ export const HomePage: React.FC = () => {
       {/* 2. COMPANY INTRODUCTION (Light Editorial — Hidden strictly in mobile version) */}
       <section
         id="company-intro"
-        className="bg-architectural-grain-light relative hidden overflow-hidden border-b border-[#B8AD9B]/45 bg-[#F4F0E6] py-14 text-[#101613] sm:py-20 md:block"
+        className="bg-architectural-grain-light relative hidden overflow-hidden border-b border-[#173F35]/15 bg-[#F4F0E6] py-14 text-[#101613] sm:py-20 md:block"
       >
         <div
           aria-hidden="true"
@@ -107,15 +107,12 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={principle.title}
-                  className="liquid-glass-light p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#A77B4F]"
+                  className="liquid-glass-light p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#173F35]"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-3xl font-semibold text-[#A77B4F]">
-                      {principle.number}
-                    </span>
+                  <div className="flex items-center justify-end">
                     <Icon className="h-5 w-5 text-[#173F35]" />
                   </div>
-                  <h3 className="mt-5 font-display text-2xl font-medium text-[#101613]">
+                  <h3 className="mt-4 font-display text-2xl font-medium text-[#101613]">
                     {principle.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#173F35]/85">
@@ -131,7 +128,7 @@ export const HomePage: React.FC = () => {
       {/* 3. BUSINESS DIVISIONS — Dynamic Expanding Split Showcase (Dark Cinematic) */}
       <section
         id="business-divisions"
-        className="relative overflow-hidden border-b border-[#B8AD9B]/20 bg-[#101613] py-10 text-[#F4F0E6] sm:py-16 md:py-20"
+        className="relative overflow-hidden border-b border-[#FFFFFF]/15 bg-[#101613] py-10 text-[#F4F0E6] sm:py-16 md:py-20"
       >
         <div
           aria-hidden="true"
@@ -169,7 +166,7 @@ export const HomePage: React.FC = () => {
                   onFocus={() => setHoveredDivision(division.id)}
                   transition={{ type: 'spring', stiffness: 260, damping: 30 }}
                   className={cn(
-                    'liquid-glass-dark group relative flex flex-col justify-between overflow-hidden transition-colors duration-300 hover:border-[#A77B4F]',
+                    'liquid-glass-dark group relative flex flex-col justify-between overflow-hidden transition-colors duration-300 hover:border-[#FFFFFF]/55',
                     isExpanded
                       ? 'lg:flex-[1.35]'
                       : isCompressed
@@ -187,13 +184,10 @@ export const HomePage: React.FC = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#101613] via-[#101613]/40 to-transparent" />
                     <div className="absolute top-5 left-6 flex items-center gap-3">
-                      <span className="liquid-glass-dark px-3 py-1 font-mono-tech text-[0.6875rem] tracking-[0.2em] text-[#A77B4F] uppercase">
+                      <span className="liquid-glass-dark px-3 py-1 font-mono-tech text-[0.6875rem] tracking-[0.2em] text-[#E8CFA9] uppercase">
                         {division.label}
                       </span>
                     </div>
-                    <span className="pointer-events-none absolute right-6 bottom-3 font-display text-7xl leading-none font-semibold text-[#F4F0E6]/20 transition-transform duration-500 group-hover:-translate-y-1 sm:text-8xl">
-                      {division.number}
-                    </span>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5 sm:p-7 md:p-9">
@@ -205,7 +199,7 @@ export const HomePage: React.FC = () => {
                         {division.description}
                       </p>
 
-                      <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[#B8AD9B]/15 pt-5 sm:grid-cols-2">
+                      <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[#FFFFFF]/15 pt-5 sm:grid-cols-2">
                         {division.highlights.map((h) => (
                           <li
                             key={h}
@@ -237,7 +231,7 @@ export const HomePage: React.FC = () => {
       {/* 4. WHY SD CONSULTING & NRI SPOTLIGHT (Dark Forest / Obsidian) */}
       <section
         id="nri-oversight"
-        className="relative overflow-hidden border-b border-[#B8AD9B]/20 bg-[#101613] py-10 text-[#F4F0E6] sm:py-16 md:py-20"
+        className="relative overflow-hidden border-b border-[#FFFFFF]/15 bg-[#101613] py-12 text-[#F4F0E6] sm:py-16 md:py-20"
       >
         <div className="architectural-grid-lines pointer-events-none absolute inset-0 opacity-20" />
         <div
@@ -248,74 +242,65 @@ export const HomePage: React.FC = () => {
           }}
         />
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          {/* STRICT MOBILE VERSION: Minimalistic Single-Screen Architectural Fit */}
-          <div className="space-y-4 md:hidden">
+          {/* STRICT MOBILE VERSION: Ultra-Simple Minimalistic Editorial Stack */}
+          <div className="space-y-6 md:hidden">
             <div>
-              <h2 className="font-display text-3xl leading-[1.06] font-medium tracking-tight text-[#F4F0E6]">
+              <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#F4F0E6]">
                 ORGANISED OVERSIGHT.{' '}
                 <span className="text-[#A77B4F]">OWNER AUTHORITY PRESERVED.</span>
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#C2D6CD]">
-                Owner visibility, written approvals, and disciplined execution across Hyderabad.
+                Every aspect of SD Consulting is designed around owner visibility, documented
+                approvals, and disciplined execution in Hyderabad.
               </p>
             </div>
 
-            {/* Minimal 2x2 Architectural Core Guarantees */}
-            <div className="grid grid-cols-2 gap-2.5">
+            {/* Minimalist Divided Highlights List */}
+            <ul className="divide-y divide-[#FFFFFF]/12 border-y border-[#FFFFFF]/15">
               {[
-                { code: '01', label: 'Owner approval before repairs' },
-                { code: '02', label: 'Deposits retained by owner' },
-                { code: '03', label: 'Human vendor supervision' },
-                { code: '04', label: 'Monthly reconciled statements' },
-              ].map((item) => (
-                <div
-                  key={item.code}
-                  className="flex flex-col justify-between border border-[#A77B4F]/25 bg-[#15241E]/90 p-3.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-[10px] font-semibold text-[#A77B4F]">
-                      {item.code}
-                    </span>
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#A77B4F]/85" />
-                  </div>
-                  <p className="mt-2.5 font-display text-base leading-snug text-[#F4F0E6]">
-                    {item.label}
-                  </p>
-                </div>
+                'Written owner approval before major repairs',
+                'Security deposits retained directly by owner',
+                'Human vendor selection & on-site supervision',
+                'Monthly rent & expense reconciliation ledgers',
+              ].map((line) => (
+                <li key={line} className="flex items-center gap-3 py-3 text-sm text-[#F4F0E6]">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A77B4F]" />
+                  <span>{line}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {/* Compact NRI & Coverage Bar */}
-            <div className="border border-[#A77B4F]/35 bg-[#0D1A15] p-4">
+            {/* Minimalist NRI & Coverage Card (White Outline — No Bronze Border) */}
+            <div className="space-y-3 border border-[#FFFFFF]/25 bg-[#0B1410] p-4">
               <div>
                 <h3 className="font-display text-xl font-medium text-[#F4F0E6]">
                   {NRI_PROPERTY_MANAGEMENT.headline}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#B8AD9B]">
-                  Photo inspections, tenant coordination &amp; monthly reporting across 20
+                <p className="mt-1 text-xs leading-relaxed text-[#C2D6CD]">
+                  Remote inspections, tenant coordination, and monthly reporting across 20
                   Hyderabad localities.
                 </p>
               </div>
-              <div className="mt-3.5 grid grid-cols-2 gap-2">
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 <Link
                   to="/property-management#capabilities"
-                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 bg-[#A77B4F] px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#101613] uppercase"
+                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 border border-[#FFFFFF] bg-[#FFFFFF] px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#0E2821] uppercase"
                 >
-                  <span>NRI Care</span>
+                  <span>Property Care</span>
                   <ArrowRight className="h-3 w-3" />
                 </Link>
                 <Link
                   to="/locations"
-                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-[#B8AD9B]/35 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#F4F0E6] uppercase"
+                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 border border-[#FFFFFF]/35 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#F4F0E6] uppercase"
                 >
-                  <span>20 Localities</span>
+                  <span>Hyderabad Map</span>
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* DESKTOP & TABLET VERSION (Unchanged >= md) */}
+          {/* DESKTOP & TABLET VERSION (>= md) */}
           <div className="hidden grid-cols-1 gap-8 md:grid lg:grid-cols-12">
             <div className="lg:col-span-5">
               <RevealText
@@ -333,7 +318,7 @@ export const HomePage: React.FC = () => {
                 visibility, documented approvals, and disciplined local execution in Hyderabad.
               </RevealText>
 
-              <div className="liquid-glass-dark-elevated mt-8 p-6 transition-colors duration-300 hover:border-[#A77B4F]">
+              <div className="liquid-glass-dark-elevated mt-8 p-6 transition-colors duration-300 hover:border-[#FFFFFF]">
                 <h3 className="font-display text-2xl text-[#F4F0E6]">
                   {NRI_PROPERTY_MANAGEMENT.headline}
                 </h3>
@@ -353,25 +338,22 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-7">
               <StaggerGrid stagger={0.055} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {BRAND_DATA.whyHighlights.map((highlight, idx) => (
+                {BRAND_DATA.whyHighlights.map((highlight) => (
                   <div
                     key={highlight}
-                    className="liquid-glass-dark flex flex-col justify-between p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A77B4F]"
+                    className="liquid-glass-dark flex flex-col justify-between p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#FFFFFF]/60"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs text-[#A77B4F]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
+                    <div className="flex items-center justify-end">
                       <CheckCircle2 className="h-4 w-4 text-[#A77B4F]/80" />
                     </div>
-                    <p className="mt-6 font-display text-xl leading-snug text-[#F4F0E6]">
+                    <p className="mt-4 font-display text-xl leading-snug text-[#F4F0E6]">
                       {highlight}
                     </p>
                   </div>
                 ))}
               </StaggerGrid>
 
-              <div className="liquid-glass-dark mt-6 flex flex-wrap items-center justify-between gap-4 p-6 transition-colors hover:border-[#A77B4F]/60">
+              <div className="liquid-glass-dark mt-6 flex flex-wrap items-center justify-between gap-4 p-6 transition-colors hover:border-[#FFFFFF]/60">
                 <div>
                   <p className="font-mono-tech text-[0.6875rem] tracking-[0.18em] text-[#A77B4F] uppercase">
                     Hyderabad Coverage
@@ -383,7 +365,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to="/locations"
-                  className="group inline-flex items-center gap-2 border border-[#B8AD9B]/35 px-4 py-2.5 font-mono-tech text-[0.6875rem] tracking-[0.16em] text-[#F4F0E6] uppercase transition-colors hover:border-[#A77B4F] hover:text-[#A77B4F]"
+                  className="group inline-flex items-center gap-2 border border-[#FFFFFF]/35 px-4 py-2.5 font-mono-tech text-[0.6875rem] tracking-[0.16em] text-[#F4F0E6] uppercase transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
                 >
                   <span>View Hyderabad Map</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -417,7 +399,7 @@ export const HomePage: React.FC = () => {
             {BRAND_DATA.conversionSection.options.map((opt) => (
               <div
                 key={opt.title}
-                className="liquid-glass-light flex flex-col justify-between p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#A77B4F] sm:p-8"
+                className="liquid-glass-light flex flex-col justify-between p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#173F35] sm:p-8"
               >
                 <div>
                   <h3 className="font-display text-2xl font-medium text-[#101613] sm:text-3xl">
@@ -428,7 +410,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-5 flex flex-col gap-3 border-t border-[#B8AD9B]/40 pt-4 md:mt-8 md:pt-6">
+                <div className="mt-5 flex flex-col gap-3 border-t border-[#173F35]/15 pt-4 md:mt-8 md:pt-6">
                   <Link
                     to={opt.to}
                     className="group inline-flex min-h-[44px] items-center justify-between border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-all hover:bg-[#FFFFFF] hover:text-[#173F35] active:scale-[0.98]"

@@ -386,7 +386,7 @@ export const AssetOversightCommand: React.FC = () => {
                       className={cn(
                         'flex w-full items-center justify-between gap-3 border px-3.5 py-2.5 text-left transition-colors',
                         isZoneActive
-                          ? 'border-[#A77B4F] bg-[#173F35] text-[#FFFFFF]'
+                          ? 'border-[#FFFFFF] bg-[#173F35] text-[#FFFFFF]'
                           : 'border-[#FFFFFF]/15 bg-[#101613]/55 text-[#D8E7E0] hover:border-[#FFFFFF]/40'
                       )}
                     >
