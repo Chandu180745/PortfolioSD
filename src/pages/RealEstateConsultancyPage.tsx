@@ -796,7 +796,6 @@ export const RealEstateConsultancyPage: React.FC = () => {
       </section>
 
       <SeoFaqBand
-        sectionIndex="04"
         heading="CONSULTANCY QUESTIONS FOR BUYERS, SELLERS &amp; NRIs."
         description="Practical clarity on how SD Consulting coordinates shortlisting, site visits, leasing, and qualitative property decisions in Hyderabad."
         items={CONSULTANCY_FAQS}

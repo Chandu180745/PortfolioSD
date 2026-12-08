@@ -341,16 +341,13 @@ export const HomePage: React.FC = () => {
           />
 
           <StaggerGrid stagger={0.1} className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {BRAND_DATA.conversionSection.options.map((opt, idx) => (
+            {BRAND_DATA.conversionSection.options.map((opt) => (
               <div
                 key={opt.title}
                 className="liquid-glass-light flex flex-col justify-between p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#A77B4F]"
               >
                 <div>
-                  <span className="font-mono-tech text-xs tracking-[0.2em] text-[#A77B4F] uppercase">
-                    PATHWAY 0{idx + 1}
-                  </span>
-                  <h3 className="mt-4 font-display text-3xl font-medium text-[#101613]">
+                  <h3 className="font-display text-3xl font-medium text-[#101613]">
                     {opt.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#173F35]/85">

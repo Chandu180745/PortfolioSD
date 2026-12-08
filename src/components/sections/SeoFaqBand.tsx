@@ -8,7 +8,6 @@ export interface SeoFaqItem {
 }
 
 interface SeoFaqBandProps {
-  sectionIndex?: string;
   heading: string;
   description: string;
   items: readonly SeoFaqItem[];
@@ -16,7 +15,6 @@ interface SeoFaqBandProps {
 }
 
 export const SeoFaqBand: React.FC<SeoFaqBandProps> = ({
-  sectionIndex = '04',
   heading,
   description,
   items,
@@ -35,10 +33,7 @@ export const SeoFaqBand: React.FC<SeoFaqBandProps> = ({
       <div className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#A77B4F] uppercase">
-              {sectionIndex} · Common Questions
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-[#0E2821] sm:text-4xl">
+            <h2 className="font-display text-3xl font-medium tracking-tight text-[#0E2821] sm:text-4xl">
               {heading}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#173F35]">{description}</p>

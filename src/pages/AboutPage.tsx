@@ -537,17 +537,7 @@ export const AboutPage: React.FC = () => {
               {/* Left Narrative & Included Chapters */}
               <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="inline-flex items-center gap-1.5 border border-[#A77B4F]/40 bg-[#F4F0E6] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#8E653B] uppercase">
-                      <FileText className="h-3 w-3" />
-                      Company Dossier · 4-Page PDF Edition
-                    </span>
-                    <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
-                      SD Consulting · Hyderabad
-                    </span>
-                  </div>
-
-                  <h2 className="mt-4 font-display text-2xl font-medium tracking-tight text-[#0E2821] sm:text-3xl">
+                  <h2 className="font-display text-2xl font-medium tracking-tight text-[#0E2821] sm:text-3xl">
                     WANT TO EXPLORE OUR FULL OPERATIONAL METHODOLOGY &amp; CHARTER?
                   </h2>
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#173F35]">
@@ -556,6 +546,15 @@ export const AboutPage: React.FC = () => {
                     remote oversight scope, and 10-dimension consultancy framework—is compiled into
                     one illustrated company dossier.
                   </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 border border-[#A77B4F]/40 bg-[#F4F0E6] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#8E653B] uppercase">
+                      <FileText className="h-3 w-3" />
+                      4-Page PDF Edition
+                    </span>
+                    <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#265E50] uppercase">
+                      SD Consulting · Hyderabad
+                    </span>
+                  </div>
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-[#173F35]/12 pt-5 sm:grid-cols-4">
@@ -604,10 +603,7 @@ export const AboutPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <p className="mt-5 font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
-                    Official Practice Reference
-                  </p>
-                  <p className="mt-1.5 font-display text-2xl font-medium text-[#FFFFFF]">
+                  <p className="mt-5 font-display text-2xl font-medium text-[#FFFFFF]">
                     SD Consulting Company Dossier
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-[#C2D6CD]">

@@ -108,7 +108,6 @@ export interface QuickPresetPayload {
 
 interface EnquiryFormSuiteProps {
   activeTab: EnquiryTab;
-  onTabChange: (tab: EnquiryTab) => void;
   initialCategory?: string;
   initialLocality?: string;
   initialServices?: string;
@@ -244,52 +243,54 @@ function inferSectorFromText(input: string): AssetSectorId {
   return 'residential';
 }
 
-function submitViaHiddenFormRelay(
-  endpointUrl: string,
-  payload: Record<string, string>
-): Promise<void> {
-  return new Promise((resolve) => {
-    const actionUrl = endpointUrl.replace('/ajax/', '/');
-    const frameName = `sd-direct-relay-${Date.now()}`;
+interface DispatchAttemptResult {
+  delivered: boolean;
+  activationRequired?: boolean;
+  reason?: string;
+}
 
-    const iframe = document.createElement('iframe');
-    iframe.name = frameName;
-    iframe.style.display = 'none';
-    iframe.setAttribute('aria-hidden', 'true');
-
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = actionUrl;
-    form.target = frameName;
-    form.style.display = 'none';
-
-    Object.entries(payload).forEach(([key, value]) => {
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = key;
-      input.value = value;
-      form.appendChild(input);
+async function postJsonRelay(
+  url: string,
+  payload: Record<string, string>,
+  timeoutMs = 12000
+): Promise<DispatchAttemptResult> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
     });
 
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      window.setTimeout(() => {
-        iframe.remove();
-        form.remove();
-      }, 600);
-      resolve();
+    const result = (await response.json().catch(() => null)) as {
+      success?: string | boolean;
+      ok?: boolean;
+      message?: string;
+    } | null;
+
+    if (response.ok && (result?.success === true || result?.success === 'true' || result?.ok === true)) {
+      return { delivered: true };
+    }
+
+    const msg = typeof result?.message === 'string' ? result.message : `HTTP ${response.status}`;
+    if (msg.toLowerCase().includes('activation')) {
+      return { delivered: false, activationRequired: true, reason: msg };
+    }
+
+    return { delivered: false, reason: msg };
+  } catch (err) {
+    return {
+      delivered: false,
+      reason: err instanceof Error ? err.message : 'Network error during relay request',
     };
-
-    iframe.addEventListener('load', finish, { once: true });
-    document.body.appendChild(iframe);
-    document.body.appendChild(form);
-    form.submit();
-
-    // Fallback safety timer in case cross-origin iframe load is suppressed by privacy rules
-    window.setTimeout(finish, 2600);
-  });
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 const fieldLabelClass =
@@ -299,7 +300,6 @@ const fieldInputClass =
 
 export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   activeTab,
-  onTabChange,
   initialCategory = '',
   initialLocality = '',
   initialServices = '',
@@ -680,64 +680,62 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       appendIfSet('Advisory_Priorities', selectedConsultScopes.join(', '));
     }
 
-    try {
-      const response = await fetch(SITE_CONFIG.enquiryEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(emailPayload),
-      });
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const isGitHubMirror =
+      typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+    const customEnvEndpoint = (import.meta.env.VITE_ENQUIRY_ENDPOINT || '').trim();
 
-      const result = (await response.json().catch(() => null)) as {
-        success?: string | boolean;
-        message?: string;
-      } | null;
+    let activationPending = false;
+    let lastFailure = '';
 
-      if (response.ok && result?.success !== false && result?.success !== 'false') {
-        trackEvent('enquiry_submit_success', { label: data.enquiryMode });
+    // 1. Custom configured endpoint (e.g. Google Apps Script / Web3Forms / Formspree)
+    if (customEnvEndpoint && !customEnvEndpoint.includes('formsubmit.co')) {
+      const res = await postJsonRelay(customEnvEndpoint, emailPayload);
+      if (res.delivered) {
+        trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:custom` });
         setSubmitState({ status: 'submitted', referenceId, formattedSummary });
         reset();
         return;
       }
+      lastFailure = res.reason || 'Custom relay failed';
+    }
 
-      if (result?.message && result.message.toLowerCase().includes('activation')) {
-        // Triggering FormSubmit AJAX also dispatches the activation email to sdconsultingadvisory@gmail.com
-        trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:activation_pending` });
-        setSubmitState({
-          status: 'submitted',
-          referenceId,
-          formattedSummary,
-          activationNote:
-            'Initial endpoint activation request was dispatched to sdconsultingadvisory@gmail.com. Once approved once in that inbox, every submission delivers immediately.',
-        });
+    // 2. Hostinger same-origin PHP mailer (/api/send-brief.php) when running on sdconsulting.in
+    if (!isLocalHost && !isGitHubMirror) {
+      const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+      const phpRes = await postJsonRelay(`${basePrefix}/api/send-brief.php`, emailPayload);
+      if (phpRes.delivered) {
+        trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:php` });
+        setSubmitState({ status: 'submitted', referenceId, formattedSummary });
         reset();
         return;
       }
+      lastFailure = phpRes.reason || lastFailure;
+    }
 
-      // Secondary direct HTTP POST relay via offscreen iframe (no mail client popup)
-      await submitViaHiddenFormRelay(SITE_CONFIG.enquiryEndpoint, emailPayload);
-      trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:relay` });
+    // 3. FormSubmit AJAX endpoint (strictly verify HTTP 200 & success: true — never fake success)
+    const formSubmitRes = await postJsonRelay(SITE_CONFIG.enquiryEndpoint, emailPayload);
+    if (formSubmitRes.delivered) {
+      trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:formsubmit` });
       setSubmitState({ status: 'submitted', referenceId, formattedSummary });
       reset();
-    } catch {
-      try {
-        await submitViaHiddenFormRelay(SITE_CONFIG.enquiryEndpoint, emailPayload);
-        trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:relay` });
-        setSubmitState({ status: 'submitted', referenceId, formattedSummary });
-        reset();
-      } catch (err) {
-        setSubmitState({
-          status: 'error',
-          formattedSummary,
-          errorMessage:
-            err instanceof Error
-              ? err.message
-              : `Network transmission was interrupted. Please verify internet connectivity and slide again.`,
-        });
-      }
+      return;
     }
+
+    if (formSubmitRes.activationRequired) {
+      activationPending = true;
+    }
+    lastFailure = formSubmitRes.reason || lastFailure;
+
+    setSubmitState({
+      status: 'error',
+      formattedSummary,
+      errorMessage: activationPending
+        ? `FormSubmit activation is pending in ${SITE_CONFIG.email}. Check Spam/Promotions for the FormSubmit confirmation link, or configure the Google Apps Script endpoint.`
+        : `Direct mail relay did not accept the request (${lastFailure || 'relay unavailable'}). Configure the Hostinger mailer or Google Apps Script webhook so briefs land cleanly in ${SITE_CONFIG.email}.`,
+    });
   };
 
   const handleCopyBrief = async (text: string) => {
@@ -781,54 +779,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   return (
     <div className="flex h-full flex-col justify-between bg-[#FFFFFF] text-[#0E2821]">
       <div>
-        {/* Desk Mode Sub-Navigation inside Form Frame (Mobile + Quick Switch Sync) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#173F35]/15 bg-[#F4F8F6] px-6 py-4 sm:px-8">
-        <div>
-          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
-            {activeTab === 'general'
-              ? 'Desk 01 · General Consultation Form'
-              : activeTab === 'property-management'
-                ? 'Desk 02 · Sector-Tuned Property Management Form'
-                : 'Desk 03 · Sector-Tuned Consultancy Brief Form'}
-          </span>
-          <p className="mt-0.5 text-xs text-[#265E50]">
-            {activeTab === 'general'
-              ? 'Tailored for introductory questions, overseas time-zone scheduling, and multi-desk routing.'
-              : activeTab === 'property-management'
-                ? 'Dynamically adapts questions across Residential, Commercial, Industrial, and Land stewardship.'
-                : 'Adapts requirements dynamically around Buying, Selling, Leasing, or Qualitative Evaluation.'}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {(
-            [
-              { id: 'general', short: 'General' },
-              { id: 'property-management', short: 'Management' },
-              { id: 'consultancy', short: 'Consultancy' },
-            ] as const
-          ).map((item) => {
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onTabChange(item.id)}
-                className={cn(
-                  'border px-3 py-1.5 font-mono-tech text-[10px] font-semibold tracking-wider uppercase transition-all',
-                  active
-                    ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF]'
-                    : 'border-[#173F35]/20 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35]'
-                )}
-              >
-                {item.short}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="flex flex-1 flex-col justify-between space-y-6 p-6 sm:p-8">
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="flex flex-1 flex-col justify-between space-y-6 p-6 sm:p-9">
         <div className="space-y-6">
         <AnimatePresence mode="wait">
           {/* =====================================================
@@ -1842,36 +1793,6 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
         </div>
       )}
 
-      {/* Pinned Flush Bottom Practice Assurance Bar (Zero Void Underneath Short Forms) */}
-      <div className="grid grid-cols-1 gap-3 border-t border-[#173F35]/15 bg-[#F4F8F6] px-6 py-4 text-xs sm:grid-cols-3 sm:px-8">
-        <div className="flex items-start gap-2">
-          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-          <div>
-            <span className="block font-mono-tech text-[9px] font-semibold tracking-wider text-[#173F35] uppercase">
-              Direct Principal Review
-            </span>
-            <span className="text-[11px] text-[#265E50]">Zero automated broker blasts</span>
-          </div>
-        </div>
-        <div className="flex items-start gap-2">
-          <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-          <div>
-            <span className="block font-mono-tech text-[9px] font-semibold tracking-wider text-[#173F35] uppercase">
-              Tailored Written Scope
-            </span>
-            <span className="text-[11px] text-[#265E50]">Matched per property category</span>
-          </div>
-        </div>
-        <div className="flex items-start gap-2">
-          <Globe2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-          <div>
-            <span className="block font-mono-tech text-[9px] font-semibold tracking-wider text-[#173F35] uppercase">
-              Hyderabad &amp; NRI Ready
-            </span>
-            <span className="text-[11px] text-[#265E50]">Async &amp; multi-timezone coordination</span>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };

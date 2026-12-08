@@ -100,8 +100,8 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
       const finalDx = upEvent.clientX - startXRef.current;
       const finalProgress = Math.min(1, Math.max(0, startProgressRef.current + finalDx / travel));
 
-      // Treat short taps (< 6px drag) OR >= 70% slides as intentional dispatch
-      if (movedDistRef.current < 6 || finalProgress >= 0.7) {
+      // Treat short taps (< 12px drag) OR >= 50% slides as intentional dispatch
+      if (movedDistRef.current < 12 || finalProgress >= 0.5) {
         triggerCompleteSweep();
       } else {
         setProgress(0);

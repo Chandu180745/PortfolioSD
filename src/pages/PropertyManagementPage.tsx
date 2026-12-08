@@ -354,7 +354,6 @@ export const PropertyManagementPage: React.FC = () => {
       </section>
 
       <SeoFaqBand
-        sectionIndex="04"
         heading="FREQUENT QUESTIONS ON HYDERABAD PROPERTY MANAGEMENT."
         description="Key operational answers for resident and NRI owners evaluating structured property supervision in Hyderabad."
         items={PM_FAQS}

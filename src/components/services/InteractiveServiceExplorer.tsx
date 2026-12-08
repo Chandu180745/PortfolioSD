@@ -221,14 +221,9 @@ export const InteractiveServiceExplorer: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0E2821]/90 via-[#173F35]/30 to-transparent" />
                   <div className="absolute right-6 bottom-5 left-6 flex items-end justify-between gap-4">
-                    <div>
-                      <span className="font-mono-tech text-[10px] tracking-[0.22em] text-[#C2D6CD] uppercase">
-                        SERVICE MODULE {activeService.number} / 15
-                      </span>
-                      <h3 className="mt-1 font-display text-3xl font-medium text-[#FFFFFF] sm:text-4xl">
-                        {activeService.title}
-                      </h3>
-                    </div>
+                    <h3 className="font-display text-3xl font-medium text-[#FFFFFF] sm:text-4xl">
+                      {activeService.title}
+                    </h3>
                   </div>
                 </div>
 
