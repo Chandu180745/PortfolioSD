@@ -142,17 +142,19 @@ export const HomePage: React.FC = () => {
         />
 
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            index="02"
-            title="PROPERTY MANAGEMENT FIRST. REAL ESTATE CONSULTANCY ALONGSIDE."
-            description="Property management forms the core practice of SD Consulting, complemented by structured real estate consultancy for buying, selling, leasing, and evaluation."
-            theme="dark"
-            align="split"
-          />
+          <div className="hidden md:block">
+            <SectionHeader
+              index="02"
+              title="PROPERTY MANAGEMENT FIRST. REAL ESTATE CONSULTANCY ALONGSIDE."
+              description="Property management forms the core practice of SD Consulting, complemented by structured real estate consultancy for buying, selling, leasing, and evaluation."
+              theme="dark"
+              align="split"
+            />
+          </div>
 
           <div
             onMouseLeave={() => setHoveredDivision(null)}
-            className="mt-8 flex flex-col gap-6 lg:flex-row"
+            className="flex flex-col gap-5 md:mt-8 md:gap-6 lg:flex-row"
           >
             {BRAND_DATA.divisions.map((division) => {
               const img = ARCHITECTURAL_IMAGES[division.imageKey];
