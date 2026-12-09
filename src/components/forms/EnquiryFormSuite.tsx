@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,6 +16,7 @@ import {
   Info,
   Landmark,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import { SlideDispatchButton } from '@/components/forms/SlideDispatchButton';
 import { SITE_CONFIG } from '@/config/site';
@@ -275,7 +277,7 @@ interface DispatchAttemptResult {
 async function postJsonRelay(
   url: string,
   payload: Record<string, string>,
-  timeoutMs = 12000
+  timeoutMs = 60000
 ): Promise<DispatchAttemptResult> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
@@ -689,7 +691,6 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
     const emailPayload: Record<string, string> = {
       _subject: `[SD Consulting · ${referenceId}] ${data.enquiryType} — ${data.name}`,
       _replyto: data.email,
-      _template: 'table',
       _captcha: 'false',
       Reference_ID: referenceId,
       name: data.name,
@@ -768,21 +769,8 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       lastFailure = res.reason || 'Custom relay failed';
     }
 
-    // 2. Hostinger same-origin PHP mailer (/api/send-brief.php) when running on sdconsulting.in
-    if (!isLocalHost && !isGitHubMirror) {
-      const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
-      const phpRes = await postJsonRelay(`${basePrefix}/api/send-brief.php`, emailPayload);
-      if (phpRes.delivered) {
-        trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:php` });
-        setSubmitState({ status: 'submitted', referenceId, formattedSummary });
-        reset();
-        return;
-      }
-      lastFailure = phpRes.reason || lastFailure;
-    }
-
-    // 3. FormSubmit AJAX endpoint (strictly verify HTTP 200 & success: true — never fake success)
-    const formSubmitRes = await postJsonRelay(SITE_CONFIG.enquiryEndpoint, emailPayload);
+    // 2. FormSubmit AJAX endpoint first (authoritative delivery verification)
+    const formSubmitRes = await postJsonRelay(SITE_CONFIG.enquiryEndpoint, emailPayload, 60000);
     if (formSubmitRes.delivered) {
       trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:formsubmit` });
       setSubmitState({ status: 'submitted', referenceId, formattedSummary });
@@ -794,6 +782,22 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       activationPending = true;
     }
     lastFailure = formSubmitRes.reason || lastFailure;
+
+    // 3. Hostinger same-origin PHP cURL relay (/api/send-brief.php) when running on sdconsulting.in
+    if (!isLocalHost && !isGitHubMirror && !activationPending) {
+      const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+      const phpRes = await postJsonRelay(`${basePrefix}/api/send-brief.php`, emailPayload, 60000);
+      if (phpRes.delivered) {
+        trackEvent('enquiry_submit_success', { label: `${data.enquiryMode}:php` });
+        setSubmitState({ status: 'submitted', referenceId, formattedSummary });
+        reset();
+        return;
+      }
+      if (phpRes.activationRequired) {
+        activationPending = true;
+      }
+      lastFailure = phpRes.reason || lastFailure;
+    }
 
     setSubmitState({
       status: 'error',
@@ -1968,7 +1972,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       </form>
       </div>
 
-      {/* Conditional Submission Result Feedback (No Dead Padding When Idle) */}
+      {/* Conditional Submission Result Feedback (Desktop Inline Only for Success) */}
       {submitState.status !== 'idle' && (
         <div className="px-6 pb-6 sm:px-8">
         {submitState.status === 'submitted' && (
@@ -1976,12 +1980,12 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
             role="status"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="border border-[#173F35]/35 bg-[#EBF2EE] p-5 text-[#0E2821]"
+            className="hidden border border-[#173F35] bg-[#EBF2EE] p-5 text-[#0E2821] md:block"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 font-medium">
                 <CheckCircle2 className="h-5 w-5 text-[#173F35]" />
-                <span>Brief Sent Directly to SD Consulting</span>
+                <span>Brief sent successfully to SD Consulting</span>
               </div>
               <span className="border border-[#173F35]/25 bg-[#FFFFFF] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold tracking-widest text-[#173F35] uppercase">
                 Ref · {submitState.referenceId}
@@ -2008,6 +2012,72 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
             </div>
           </motion.div>
         )}
+
+        {/* MOBILE-ONLY FLOATING SUCCESS POP-UP MODAL (< md) */}
+        {typeof document !== 'undefined' &&
+          submitState.status === 'submitted' &&
+          createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Enquiry Sent Confirmation"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setSubmitState({ status: 'idle' });
+                }
+              }}
+              className="fixed inset-0 z-[120] flex items-center justify-center bg-[#030A07]/85 px-4 py-12 backdrop-blur-md md:hidden"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                className="w-full max-w-md border border-[#265E50] bg-[#FFFFFF] text-[#0E2821] shadow-[0_32px_90px_rgba(0,0,0,0.88)]"
+              >
+                <div className="flex items-center justify-between border-b border-[#265E50] bg-[#0E2821] px-4 py-3 text-[#FFFFFF]">
+                  <span className="font-mono-tech text-[10px] font-semibold tracking-[0.16em] uppercase">
+                    Ref · {submitState.referenceId}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitState({ status: 'idle' })}
+                    aria-label="Close confirmation"
+                    className="inline-flex items-center gap-1.5 border border-[#FFFFFF] bg-[#FFFFFF] px-3 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#0E2821] uppercase"
+                  >
+                    <span>Close</span>
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="space-y-4 p-5">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#173F35]" />
+                    <div>
+                      <h3 className="font-display text-2xl font-medium text-[#0E2821]">
+                        Brief sent successfully to SD Consulting
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#173F35]">
+                        All details from your brief have been transmitted directly to{' '}
+                        <strong className="text-[#0E2821]">{SITE_CONFIG.email}</strong>.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => handleCopyBrief(submitState.formattedSummary)}
+                      className="inline-flex w-full items-center justify-center gap-2 border border-[#173F35] bg-[#173F35] px-4 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase"
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>{copied ? 'Copied Confirmation Copy' : 'Copy Sent Brief'}</span>
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </div>,
+            document.body
+          )}
 
         {submitState.status === 'error' && (
           <div role="alert" className="border border-red-700/30 bg-red-50 p-5 text-red-950">

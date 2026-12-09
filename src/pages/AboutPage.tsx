@@ -89,11 +89,11 @@ export const AboutPage: React.FC = () => {
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="text-hero-fluid font-display font-medium tracking-tight text-[#F4F0E6]"
               >
-                <span className="block">STRUCTURED STEWARDSHIP</span>
-                <span className="block text-[#A77B4F]">FOR MODERN OWNERSHIP.</span>
+                <span className="block">OWNERSHIP</span>
+                <span className="block text-[#A77B4F]">REDEFINED</span>
               </motion.h1>
 
-              <div className="divide-y divide-[#265E50] border-y border-[#265E50]">
+              <div className="hidden divide-y divide-[#265E50] border-y border-[#265E50] md:block">
                 {ABOUT_LENSES.map((lens, idx) => {
                   const active = idx === activeLensIdx;
                   return (
@@ -155,8 +155,8 @@ export const AboutPage: React.FC = () => {
                     initial={reducedMotion ? false : { scale: 1.05, opacity: 0.85 }}
                     animate={{ scale: 1, opacity: 0.94 }}
                     transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                    src={ARCHITECTURAL_IMAGES.interiorLiving.src}
-                    alt={ARCHITECTURAL_IMAGES.interiorLiving.alt}
+                    src={ARCHITECTURAL_IMAGES.aboutStewardship.src}
+                    alt={ARCHITECTURAL_IMAGES.aboutStewardship.alt}
                     decoding="async"
                     className="h-full w-full object-cover"
                   />
@@ -168,8 +168,8 @@ export const AboutPage: React.FC = () => {
               <div className="relative z-10 mx-4 -mt-12 grid grid-cols-12 items-center gap-3 border border-[#265E50] bg-[#0B1410] p-3 shadow-[0_22px_50px_rgba(0,0,0,0.65)] sm:mx-6 sm:-mt-14">
                 <div className="col-span-4 aspect-[4/3] overflow-hidden border border-[#265E50]">
                   <img
-                    src={ARCHITECTURAL_IMAGES.heroVilla.src}
-                    alt={ARCHITECTURAL_IMAGES.heroVilla.alt}
+                    src={ARCHITECTURAL_IMAGES.aboutInset.src}
+                    alt={ARCHITECTURAL_IMAGES.aboutInset.alt}
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -305,7 +305,7 @@ export const AboutPage: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#265E50] pb-4">
               <BrandLogo variant="wordmark" tone="light" size="sm" />
               <span className="border border-[#265E50] bg-[#173F35] px-2.5 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
-                PDF · 4 Pages
+                Complete Dossier · 22 Pages
               </span>
             </div>
 

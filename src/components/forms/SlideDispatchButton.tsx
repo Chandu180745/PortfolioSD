@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, ChevronsRight, Loader2, Send } from 'lucide-react';
+import { ArrowRight, Check, ChevronsRight, GripVertical, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface SlideDispatchButtonProps {
@@ -9,7 +9,7 @@ interface SlideDispatchButtonProps {
   hasValidationError?: boolean;
 }
 
-const HANDLE_SIZE_PX = 48;
+const HANDLE_SIZE_PX = 52;
 const TRACK_PADDING_PX = 4;
 
 export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
@@ -41,7 +41,6 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
     return () => window.removeEventListener('resize', measureTrack);
   }, [measureTrack]);
 
-  // Reset slider cleanly when submission stops (e.g. validation failure or completion)
   useEffect(() => {
     if (!isSubmitting) {
       const resetTimer = setTimeout(() => {
@@ -100,8 +99,7 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
       const finalDx = upEvent.clientX - startXRef.current;
       const finalProgress = Math.min(1, Math.max(0, startProgressRef.current + finalDx / travel));
 
-      // Treat short taps (< 12px drag) OR >= 50% slides as intentional dispatch
-      if (movedDistRef.current < 12 || finalProgress >= 0.5) {
+      if (movedDistRef.current < 12 || finalProgress >= 0.48) {
         triggerCompleteSweep();
       } else {
         setProgress(0);
@@ -133,36 +131,43 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
       onKeyDown={handleKeyDown}
       style={{ touchAction: 'none' }}
       className={cn(
-        'group relative flex h-14 w-full cursor-pointer items-center overflow-hidden border bg-[#081612] select-none transition-colors sm:w-auto sm:min-w-[330px]',
-        hasValidationError ? 'border-red-600' : 'border-[#0E2821]',
+        'group relative flex h-[60px] w-full cursor-pointer items-center overflow-hidden border bg-[#0B1E18] p-1 shadow-[0_12px_28px_rgba(11,30,24,0.22)] select-none transition-colors sm:w-auto sm:min-w-[350px]',
+        hasValidationError ? 'border-red-600' : 'border-[#173F35]',
         isSubmitting && 'cursor-wait opacity-90'
       )}
     >
-      {/* Dynamic Progressive Gradient Fill */}
+      {/* Emerald Active Sweep Fill */}
       <div
         aria-hidden="true"
         style={{
           width: `${Math.min(100, Math.round(progress * 100) + 14)}%`,
           transition: isDragging ? 'none' : 'width 240ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className="pointer-events-none absolute inset-y-0 left-0 bg-gradient-to-r from-[#173F35] via-[#265E50] to-[#A77B4F]/85 opacity-90"
+        className="pointer-events-none absolute inset-y-0 left-0 bg-gradient-to-r from-[#173F35] to-[#265E50]"
       />
 
-      {/* Centered Slide Instruction Label */}
-      <div className="pointer-events-none relative z-10 flex w-full items-center justify-center gap-2 pr-4 pl-14 font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase sm:text-[11px]">
-        {isSubmitting ? (
-          <span>Sending Brief...</span>
-        ) : locked ? (
-          <span>Dispatching Brief...</span>
-        ) : (
-          <>
-            <span>Slide to {label}</span>
-            <ChevronsRight className="h-3.5 w-3.5 text-[#E8CFA9] transition-transform duration-300 group-hover:translate-x-1" />
-          </>
-        )}
+      {/* Centered Rail Prompt & Chevron Indicator */}
+      <div className="pointer-events-none relative z-10 flex w-full items-center justify-between pr-4 pl-16 font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase sm:text-[11px]">
+        <span className="truncate">
+          {isSubmitting
+            ? 'Sending to SD Consulting...'
+            : locked
+              ? 'Dispatching Brief...'
+              : `Slide or Tap · ${label}`}
+        </span>
+        <span className="ml-2 flex shrink-0 items-center gap-1 text-[#C2D6CD]">
+          {!isSubmitting && !locked && (
+            <>
+              <span className="hidden font-mono-tech text-[9px] sm:inline">
+                {progress > 0.05 ? `${Math.round(progress * 100)}%` : ''}
+              </span>
+              <ChevronsRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </>
+          )}
+        </span>
       </div>
 
-      {/* Sliding Architectural Handle */}
+      {/* Tactile Architectural Grip Handle */}
       <div
         aria-hidden="true"
         style={{
@@ -170,10 +175,8 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
           transition: isDragging ? 'none' : 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className={cn(
-          'absolute top-1 left-1 z-20 flex h-[46px] w-12 items-center justify-center border shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-colors',
-          locked || isSubmitting
-            ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#081612]'
-            : 'border-[#FFFFFF]/80 bg-[#FFFFFF] text-[#0E2821] group-hover:bg-[#EBF2EE]'
+          'absolute top-1 left-1 z-20 flex h-[50px] w-[52px] items-center justify-center gap-0.5 border border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] shadow-[0_6px_16px_rgba(0,0,0,0.28)] transition-colors group-hover:bg-[#EBF2EE]',
+          (locked || isSubmitting) && 'bg-[#FFFFFF] text-[#173F35]'
         )}
       >
         {isSubmitting ? (
@@ -181,7 +184,10 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
         ) : locked ? (
           <Check className="h-4 w-4 stroke-[2.5]" />
         ) : (
-          <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          <>
+            <GripVertical className="h-3.5 w-3.5 text-[#265E50]/70" />
+            <ArrowRight className="h-4 w-4" />
+          </>
         )}
       </div>
     </div>

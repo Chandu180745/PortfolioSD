@@ -21,7 +21,6 @@ if (!is_array($data)) {
     $data = $_POST;
 }
 
-// Honeypot guard against automated spam bots
 if (!empty($data['_honey']) || !empty($data['website'])) {
     echo json_encode(['success' => true, 'message' => 'Accepted']);
     exit;
@@ -52,32 +51,48 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $briefBody ===
 }
 
 $recipient = 'sdconsultingadvisory@gmail.com';
-$hostDomain = preg_replace('/^www\./i', '', strtolower((string)($_SERVER['HTTP_HOST'] ?? 'sdconsulting.in')));
-if (!preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $hostDomain)) {
-    $hostDomain = 'sdconsulting.in';
-}
-$fromAddress = 'noreply@' . $hostDomain;
+$formSubmitUrl = 'https://formsubmit.co/ajax/' . $recipient;
 
-$headers = [
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'From: SD Consulting Intake <' . $fromAddress . '>',
-    'Reply-To: ' . $name . ' <' . $email . '>',
-    'X-Mailer: SD-Consulting-Web-Intake',
-];
+// Forward cleanly via cURL to FormSubmit so delivery uses verified HTTPS transport rather than unauthenticated local mail()
+if (function_exists('curl_init')) {
+    $forwardPayload = $data;
+    unset($forwardPayload['_template']);
+    $forwardPayload['_captcha'] = 'false';
 
-$sent = @mail($recipient, $subjectRaw, $briefBody, implode("\r\n", $headers), '-f ' . $fromAddress);
-if (!$sent) {
-    $sent = @mail($recipient, $subjectRaw, $briefBody, implode("\r\n", $headers));
-}
+    $ch = curl_init($formSubmitUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 55,
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/json',
+            'Accept: application/json',
+            'Origin: https://sdconsulting.in',
+            'Referer: https://sdconsulting.in/contact',
+        ],
+        CURLOPT_POSTFIELDS => json_encode($forwardPayload),
+    ]);
 
-if ($sent) {
-    echo json_encode(['success' => true, 'message' => 'Dispatched directly to ' . $recipient]);
-    exit;
+    $respBody = curl_exec($ch);
+    $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($httpCode >= 200 && $httpCode < 300 && is_string($respBody)) {
+        $decoded = json_decode($respBody, true);
+        if (is_array($decoded) && ($decoded['success'] === true || $decoded['success'] === 'true')) {
+            echo json_encode(['success' => true, 'message' => 'Dispatched directly to ' . $recipient]);
+            exit;
+        }
+        if (is_array($decoded) && !empty($decoded['message'])) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => (string)$decoded['message']]);
+            exit;
+        }
+    }
 }
 
 http_response_code(502);
 echo json_encode([
     'success' => false,
-    'message' => 'Hostinger mail transport unavailable; falling back to secondary relay.',
+    'message' => 'Server relay requires client FormSubmit relay.',
 ]);

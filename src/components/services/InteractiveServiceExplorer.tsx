@@ -6,94 +6,14 @@ import { PROPERTY_MANAGEMENT_SERVICES } from '@/data/propertyManagement';
 import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { cn } from '@/lib/utils';
 
-const SERVICE_FILTERS = [
-  { id: 'all', label: 'All 15 Modules', ids: null },
-  {
-    id: 'tenancy',
-    label: 'Onboarding & Tenancy',
-    ids: [
-      'onboarding-assessment',
-      'tenant-sourcing-screening',
-      'rental-lease-administration',
-      'tenant-coordination-support',
-      'handover-exit-management',
-    ],
-  },
-  {
-    id: 'finance',
-    label: 'Finance & Documentation',
-    ids: [
-      'financial-rent-coordination',
-      'utilities-administration',
-      'documentation-agreement-management',
-      'owner-communication-reporting',
-    ],
-  },
-  {
-    id: 'upkeep',
-    label: 'Inspections & Upkeep',
-    ids: [
-      'property-inspections',
-      'repairs-maintenance',
-      'vendor-coordination',
-      'vacant-property-supervision',
-    ],
-  },
-  {
-    id: 'assets',
-    label: 'Commercial & Industrial',
-    ids: ['commercial-property-management', 'industrial-warehouse-management'],
-  },
-] as const;
-
 export const InteractiveServiceExplorer: React.FC = () => {
-  const [filterId, setFilterId] = useState<(typeof SERVICE_FILTERS)[number]['id']>('all');
   const [openId, setOpenId] = useState<string | null>(PROPERTY_MANAGEMENT_SERVICES[0].id);
 
-  const currentFilter = SERVICE_FILTERS.find((f) => f.id === filterId) ?? SERVICE_FILTERS[0];
-  const visibleServices = currentFilter.ids
-    ? PROPERTY_MANAGEMENT_SERVICES.filter((s) =>
-        (currentFilter.ids as readonly string[]).includes(s.id)
-      )
-    : PROPERTY_MANAGEMENT_SERVICES;
-
-  const handleFilterChange = (id: (typeof SERVICE_FILTERS)[number]['id']) => {
-    setFilterId(id);
-    const nextFilter = SERVICE_FILTERS.find((f) => f.id === id);
-    if (nextFilter?.ids && nextFilter.ids.length > 0) {
-      setOpenId(nextFilter.ids[0]);
-    } else {
-      setOpenId(PROPERTY_MANAGEMENT_SERVICES[0].id);
-    }
-  };
-
   return (
-    <div className="space-y-5">
-      {/* Minimal Filter Strip */}
-      <div className="flex flex-wrap gap-2">
-        {SERVICE_FILTERS.map((f) => {
-          const active = f.id === filterId;
-          return (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => handleFilterChange(f.id)}
-              className={cn(
-                'border px-3.5 py-2 font-mono-tech text-[10px] tracking-[0.16em] uppercase transition-colors',
-                active
-                  ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF]'
-                  : 'border-[#173F35] bg-[#FFFFFF] text-[#173F35] hover:bg-[#EBF2EE]'
-              )}
-            >
-              {f.label}
-            </button>
-          );
-        })}
-      </div>
-
+    <div>
       {/* Inline Dropdown Accordion Modules with Architectural Imagery */}
       <div className="divide-y divide-[#173F35]/20 border border-[#173F35] bg-[#FFFFFF]">
-        {visibleServices.map((service) => {
+        {PROPERTY_MANAGEMENT_SERVICES.map((service) => {
           const isOpen = openId === service.id;
           const img = ARCHITECTURAL_IMAGES[service.imageKey];
           return (

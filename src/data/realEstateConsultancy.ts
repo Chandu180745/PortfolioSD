@@ -104,7 +104,7 @@ export const CONSULTANCY_ASSET_PRACTICES = [
       'Selling assistance',
       'Rental assistance',
     ],
-    imageKey: 'residentialApartments' as const,
+    imageKey: 'sectorRes' as const,
   },
   {
     id: 'commercial-consultancy',
@@ -127,7 +127,7 @@ export const CONSULTANCY_ASSET_PRACTICES = [
       'Leasing assistance',
       'Transaction follow-up',
     ],
-    imageKey: 'commercialTower' as const,
+    imageKey: 'sectorComm' as const,
   },
   {
     id: 'industrial-consultancy',

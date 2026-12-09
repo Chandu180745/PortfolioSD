@@ -42,7 +42,7 @@ export const BRAND_DATA = {
         'Complete property management and administrative coordination for residential, commercial and industrial properties.',
       ctaLabel: 'Explore Property Management',
       to: '/property-management',
-      imageKey: 'interiorLiving' as const,
+      imageKey: 'divisionPm' as const,
       highlights: [
         'Onboarding & Condition Assessment',
         'Tenant Sourcing & Lease Administration',
@@ -59,7 +59,7 @@ export const BRAND_DATA = {
         'Property buying, selling, rental and investment-related consultancy to support better-informed decisions.',
       ctaLabel: 'Explore Real Estate Consultancy',
       to: '/real-estate-consultancy',
-      imageKey: 'commercialTower' as const,
+      imageKey: 'divisionConsultancy' as const,
       highlights: [
         'Buying & Selling Assistance',
         'Residential & Commercial Shortlisting',
@@ -76,7 +76,7 @@ export const BRAND_DATA = {
         'Targeted property improvement and valuation strategy under Property Management designed to grow capital value and recurring rental cash flows.',
       ctaLabel: 'Explore Asset Enhancement',
       to: '/property-management#asset-enhancement',
-      imageKey: 'heroVilla' as const,
+      imageKey: 'divisionEnhancement' as const,
       highlights: [
         'Asset Improvement & Valuation',
         'Recurring Cash-Flow Uplift',
@@ -180,7 +180,7 @@ export const BRAND_DATA = {
   },
   about: {
     eyebrow: 'ABOUT SD CONSULTING',
-    headline: 'STRUCTURED STEWARDSHIP FOR MODERN PROPERTY OWNERSHIP.',
+    headline: 'OWNERSHIP, REDEFINED',
     positioningSummary:
       'SD Consulting is an operational sole proprietorship based in Hyderabad, Telangana, delivering structured property management as its primary practice and real estate consultancy as its secondary practice.',
     promise:

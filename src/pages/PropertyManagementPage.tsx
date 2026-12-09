@@ -18,9 +18,9 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import type { ArchitecturalImageKey } from '@/types';
 
 const PM_HERO_PLATES: { id: string; label: string; imageKey: ArchitecturalImageKey }[] = [
-  { id: 'res', label: 'Apartments & Living', imageKey: 'residentialApartments' },
-  { id: 'villa', label: 'Independent Villas', imageKey: 'heroVilla' },
-  { id: 'comm', label: 'Commercial Spaces', imageKey: 'commercialTower' },
+  { id: 'res', label: 'Apartments & Living', imageKey: 'pmApartments' },
+  { id: 'villa', label: 'Independent Villas', imageKey: 'pmVillas' },
+  { id: 'comm', label: 'Commercial Spaces', imageKey: 'pmCommercial' },
 ];
 
 const PM_FAQS: readonly SeoFaqItem[] = [
@@ -89,11 +89,12 @@ export const PropertyManagementPage: React.FC = () => {
                 arrangement.
               </p>
 
-              <div className="mt-8">
+              <div className="mt-8 w-full sm:w-auto">
                 <ActionButton
                   label={PROPERTY_MANAGEMENT_HERO.ctaLabel}
                   to="/contact?tab=property-management"
                   variant="white"
+                  className="w-full sm:w-auto"
                   trackingLocation="hero-pm"
                 />
               </div>
@@ -147,14 +148,14 @@ export const PropertyManagementPage: React.FC = () => {
         </div>
       </section>
 
-      {/* DEDICATED VALUE-ADD VERTICAL: ASSET ENHANCEMENT (Asset Improvement & Valuation) */}
+      {/* DEDICATED VALUE-ADD VERTICAL: ASSET ENHANCEMENT (Minimal Redesign) */}
       <section
         id="asset-enhancement"
-        className="border-b border-[#173F35]/20 bg-[#FFFFFF] py-14 sm:py-18"
+        className="border-b border-[#173F35]/20 bg-[#FFFFFF] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 border border-[#173F35] bg-[#F4F8F6] p-6 sm:p-9 lg:grid-cols-12 lg:gap-10">
-            <div className="space-y-5 lg:col-span-7">
+          <div className="grid grid-cols-1 items-center gap-8 border border-[#173F35] bg-[#F4F8F6] p-5 sm:p-9 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-5 lg:col-span-6">
               <div className="inline-flex items-center gap-2 border border-[#173F35] bg-[#FFFFFF] px-3 py-1 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#173F35] uppercase">
                 <TrendingUp className="h-3.5 w-3.5" />
                 <span>{ASSET_ENHANCEMENT_OFFERING.subtitle}</span>
@@ -167,26 +168,26 @@ export const PropertyManagementPage: React.FC = () => {
                 {ASSET_ENHANCEMENT_OFFERING.description}
               </p>
 
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <ul className="divide-y divide-[#173F35]/15 border-t border-b border-[#173F35]/15">
                 {ASSET_ENHANCEMENT_OFFERING.pillars.map((pillar) => (
-                  <div
-                    key={pillar.title}
-                    className="border border-[#173F35]/25 bg-[#FFFFFF] p-4"
-                  >
-                    <h3 className="font-display text-lg font-medium text-[#0E2821]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#173F35]">
-                      {pillar.detail}
-                    </p>
-                  </div>
+                  <li key={pillar.title} className="flex items-start gap-3 py-3">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.04em] text-[#0E2821] uppercase sm:text-sm">
+                        {pillar.title}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#173F35]">
+                        {pillar.detail}
+                      </p>
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   to={ASSET_ENHANCEMENT_OFFERING.ctaTo}
-                  className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35] sm:w-auto"
                 >
                   <span>{ASSET_ENHANCEMENT_OFFERING.ctaLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -194,21 +195,13 @@ export const PropertyManagementPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 lg:col-span-5">
+            <div className="lg:col-span-6">
               <div className="overflow-hidden border border-[#173F35] bg-[#0E2821]">
                 <img
-                  src={ARCHITECTURAL_IMAGES.interiorLiving.src}
-                  alt={ARCHITECTURAL_IMAGES.interiorLiving.alt}
+                  src={ARCHITECTURAL_IMAGES.pmAssetEnhancement.src}
+                  alt={ARCHITECTURAL_IMAGES.pmAssetEnhancement.alt}
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover"
-                />
-              </div>
-              <div className="overflow-hidden border border-[#173F35] bg-[#0E2821]">
-                <img
-                  src={ARCHITECTURAL_IMAGES.heroVilla.src}
-                  alt={ARCHITECTURAL_IMAGES.heroVilla.alt}
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
             </div>

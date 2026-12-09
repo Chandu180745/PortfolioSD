@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
-import { ActionButton } from '@/components/animations/ActionButton';
 import { SeoFaqBand, type SeoFaqItem } from '@/components/sections/SeoFaqBand';
 import {
   CONSULTANCY_ASSET_PRACTICES,
@@ -39,10 +38,10 @@ const CONSULTANCY_FAQS: readonly SeoFaqItem[] = [
 ];
 
 const DIVISION_IMAGES: Record<string, ArchitecturalImageKey> = {
-  buying: 'residentialApartments',
-  selling: 'interiorLiving',
-  'rental-owners': 'heroVilla',
-  'rental-tenants': 'commercialTower',
+  buying: 'consultBuying',
+  selling: 'consultSelling',
+  'rental-owners': 'consultLeaseOwner',
+  'rental-tenants': 'consultLeaseTenant',
 };
 
 export const RealEstateConsultancyPage: React.FC = () => {
@@ -65,7 +64,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
   const [activeProcessIdx, setActiveProcessIdx] = useState(0);
 
   const activeDivision = CONSULTANCY_CORE_DIVISIONS[activeDivisionIdx] ?? CONSULTANCY_CORE_DIVISIONS[0];
-  const divisionImage = ARCHITECTURAL_IMAGES[DIVISION_IMAGES[activeDivision.id] ?? 'residentialApartments'];
+  const divisionImage = ARCHITECTURAL_IMAGES[DIVISION_IMAGES[activeDivision.id] ?? 'consultBuying'];
   const activeStep = CONSULTANCY_PROCESS_STEPS[activeProcessIdx] ?? CONSULTANCY_PROCESS_STEPS[0];
 
   return (
@@ -89,36 +88,21 @@ export const RealEstateConsultancyPage: React.FC = () => {
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#D8E7E0]">
                 {CONSULTANCY_HERO.introduction}
               </p>
-
-              <div className="mt-8 flex flex-wrap gap-3.5">
-                <ActionButton
-                  label={CONSULTANCY_HERO.ctaLabel}
-                  to="/contact?tab=consultancy"
-                  variant="primary"
-                  trackingLocation="hero-consultancy"
-                />
-                <ActionButton
-                  label="Explore Property Management"
-                  to="/property-management"
-                  variant="white"
-                  trackingLocation="hero-consultancy"
-                />
-              </div>
             </div>
 
             {/* Balanced Dual-Image Composition */}
             <div className="grid grid-cols-2 gap-3 lg:col-span-6">
               <div className="overflow-hidden border border-[#265E50] bg-[#0D231C]">
                 <img
-                  src={ARCHITECTURAL_IMAGES.residentialApartments.src}
-                  alt={ARCHITECTURAL_IMAGES.residentialApartments.alt}
+                  src={ARCHITECTURAL_IMAGES.consultHero1.src}
+                  alt={ARCHITECTURAL_IMAGES.consultHero1.alt}
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
               <div className="mt-6 overflow-hidden border border-[#265E50] bg-[#0D231C] sm:mt-8">
                 <img
-                  src={ARCHITECTURAL_IMAGES.commercialTower.src}
-                  alt={ARCHITECTURAL_IMAGES.commercialTower.alt}
+                  src={ARCHITECTURAL_IMAGES.consultHero2.src}
+                  alt={ARCHITECTURAL_IMAGES.consultHero2.alt}
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
@@ -127,7 +111,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. BUYING, SELLING & RENTAL ADVISORY SWITCHER (Clean Adaptive Panel) */}
+      {/* 2. BUYING, SELLING & RENTAL ADVISORY SWITCHER */}
       <section
         id="advisory-stage"
         className="border-b border-[#173F35]/20 bg-[#F4F0E6] py-14 sm:py-20"
@@ -142,7 +126,115 @@ export const RealEstateConsultancyPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-2">
+          {/* MOBILE-EXCLUSIVE CREATIVE SHOWCASE: Architectural Horizontal Snap Deck + Expandable Scope Sheet */}
+          <div className="mt-6 md:hidden">
+            <div className="no-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3">
+              {CONSULTANCY_CORE_DIVISIONS.map((div, idx) => {
+                const active = idx === activeDivisionIdx;
+                const img = ARCHITECTURAL_IMAGES[DIVISION_IMAGES[div.id] ?? 'consultBuying'];
+                return (
+                  <button
+                    key={div.id}
+                    type="button"
+                    onClick={() => setActiveDivisionIdx(idx)}
+                    className={cn(
+                      'w-[78vw] max-w-[290px] shrink-0 snap-start border text-left transition-all',
+                      active
+                        ? 'border-[#173F35] bg-[#0E2821] text-[#FFFFFF]'
+                        : 'border-[#173F35]/35 bg-[#FFFFFF] text-[#0E2821]'
+                    )}
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        className={cn(
+                          'h-full w-full object-cover transition-transform duration-500',
+                          active ? 'scale-105' : 'scale-100 opacity-90'
+                        )}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#081612]/80 via-transparent to-transparent" />
+                      <span
+                        className={cn(
+                          'absolute bottom-2.5 left-3 border px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.16em] uppercase',
+                          active
+                            ? 'border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#0E2821]'
+                            : 'border-[#FFFFFF]/60 bg-[#081612]/80 text-[#FFFFFF]'
+                        )}
+                      >
+                        {active ? 'Selected Practice' : 'Tap to Inspect'}
+                      </span>
+                    </div>
+                    <div className="p-4">
+                      <h3 className="font-display text-lg font-medium leading-snug">
+                        {div.title}
+                      </h3>
+                      <p
+                        className={cn(
+                          'mt-1.5 line-clamp-2 text-xs leading-relaxed',
+                          active ? 'text-[#C2D6CD]' : 'text-[#173F35]'
+                        )}
+                      >
+                        {div.description}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Mobile Scope Dossier Sheet */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`mob-${activeDivision.id}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="mt-3 border border-[#173F35] bg-[#FFFFFF] p-5"
+              >
+                <div className="flex items-start justify-between gap-3 border-b border-[#173F35]/15 pb-3.5">
+                  <div>
+                    <p className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#173F35] uppercase">
+                      Advisory Deliverables
+                    </p>
+                    <h3 className="mt-1 font-display text-xl font-medium text-[#0E2821]">
+                      {activeDivision.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <ul className="mt-3.5 space-y-2.5">
+                  {activeDivision.services.map((srv) => (
+                    <li
+                      key={srv}
+                      className="flex items-start gap-2.5 border border-[#173F35]/15 bg-[#F4F8F6] px-3 py-2 text-xs text-[#0E2821]"
+                    >
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+                      <span>{srv}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {activeDivision.note && (
+                  <p className="mt-3.5 border-l-2 border-[#173F35] bg-[#F4F8F6] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#173F35]">
+                    {activeDivision.note}
+                  </p>
+                )}
+
+                <Link
+                  to={`/contact?tab=consultancy&purpose=${encodeURIComponent(activeDivision.title)}`}
+                  className="mt-4 inline-flex w-full items-center justify-between border border-[#173F35] bg-[#173F35] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#0E2821]"
+                >
+                  <span>Enquire About {activeDivision.title}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* DESKTOP ADAPTIVE PANEL */}
+          <div className="mt-7 hidden flex-wrap gap-2 md:flex">
             {CONSULTANCY_CORE_DIVISIONS.map((div, idx) => {
               const active = idx === activeDivisionIdx;
               return (
@@ -163,65 +255,67 @@ export const RealEstateConsultancyPage: React.FC = () => {
             })}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeDivision.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24 }}
-              className="mt-6 grid grid-cols-1 border border-[#173F35] bg-[#FFFFFF] lg:grid-cols-12"
-            >
-              <div className="flex flex-col justify-between bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-8 lg:col-span-5">
-                <div>
-                  <div className="overflow-hidden border border-[#265E50]">
-                    <img
-                      src={divisionImage.src}
-                      alt={divisionImage.alt}
-                      className="aspect-[16/9] w-full object-cover"
-                    />
+          <div className="hidden md:block">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeDivision.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24 }}
+                className="mt-6 grid grid-cols-1 border border-[#173F35] bg-[#FFFFFF] lg:grid-cols-12"
+              >
+                <div className="flex flex-col justify-between bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-8 lg:col-span-5">
+                  <div>
+                    <div className="overflow-hidden border border-[#265E50]">
+                      <img
+                        src={divisionImage.src}
+                        alt={divisionImage.alt}
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    </div>
+                    <h3 className="mt-5 font-display text-2xl font-medium sm:text-3xl">
+                      {activeDivision.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#D8E7E0]">
+                      {activeDivision.description}
+                    </p>
                   </div>
-                  <h3 className="mt-5 font-display text-2xl font-medium sm:text-3xl">
-                    {activeDivision.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#D8E7E0]">
-                    {activeDivision.description}
-                  </p>
+
+                  <Link
+                    to={`/contact?tab=consultancy&purpose=${encodeURIComponent(activeDivision.title)}`}
+                    className="mt-6 inline-flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                  >
+                    <span>Enquire Now</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
 
-                <Link
-                  to={`/contact?tab=consultancy&purpose=${encodeURIComponent(activeDivision.title)}`}
-                  className="mt-6 inline-flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
-                >
-                  <span>Enquire Now</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-
-              <div className="p-6 sm:p-8 lg:col-span-7">
-                <p className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#173F35] uppercase">
-                  Included Support &amp; Deliverables
-                </p>
-                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {activeDivision.services.map((srv) => (
-                    <li
-                      key={srv}
-                      className="flex items-start gap-2.5 border border-[#173F35]/20 bg-[#F4F8F6] px-3.5 py-2.5 text-xs text-[#0E2821] sm:text-sm"
-                    >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-                      <span>{srv}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {activeDivision.note && (
-                  <p className="mt-5 border-l-2 border-[#173F35] bg-[#F4F8F6] px-4 py-3 text-xs text-[#173F35]">
-                    {activeDivision.note}
+                <div className="p-6 sm:p-8 lg:col-span-7">
+                  <p className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#173F35] uppercase">
+                    Included Support &amp; Deliverables
                   </p>
-                )}
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                  <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {activeDivision.services.map((srv) => (
+                      <li
+                        key={srv}
+                        className="flex items-start gap-2.5 border border-[#173F35]/20 bg-[#F4F8F6] px-3.5 py-2.5 text-xs text-[#0E2821] sm:text-sm"
+                      >
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+                        <span>{srv}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {activeDivision.note && (
+                    <p className="mt-5 border-l-2 border-[#173F35] bg-[#F4F8F6] px-4 py-3 text-xs text-[#173F35]">
+                      {activeDivision.note}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </section>
 
