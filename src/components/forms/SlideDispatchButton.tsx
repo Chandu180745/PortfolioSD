@@ -23,7 +23,6 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
   const activePointerIdRef = useRef<number | null>(null);
   const startXRef = useRef(0);
   const startProgressRef = useRef(0);
-  const movedDistRef = useRef(0);
   const progressRef = useRef(0);
   const lockedRef = useRef(false);
   const isSubmittingRef = useRef(isSubmitting);
@@ -143,7 +142,7 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
         Math.max(0, startProgressRef.current + finalDx / travel)
       );
 
-      if (movedDistRef.current < 10 || finalProgress >= 0.45) {
+      if (finalProgress >= 0.65) {
         completeDispatch();
       } else {
         setProgressSync(0);
@@ -168,7 +167,6 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
     setIsDragging(true);
     startXRef.current = e.clientX;
     startProgressRef.current = progressRef.current;
-    movedDistRef.current = 0;
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -177,7 +175,6 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
 
     const travel = measureTrack();
     const dx = e.clientX - startXRef.current;
-    movedDistRef.current = Math.max(movedDistRef.current, Math.abs(dx));
     setProgressSync(startProgressRef.current + dx / travel);
   };
 
@@ -202,7 +199,7 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === 'ArrowRight' || e.key === 'End') {
       e.preventDefault();
       completeDispatch();
     }
@@ -213,9 +210,12 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
   return (
     <div
       ref={trackRef}
-      role="button"
+      role="slider"
       tabIndex={0}
       aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress * 100)}
       aria-disabled={isSubmitting}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -224,7 +224,7 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
       onKeyDown={handleKeyDown}
       style={{ touchAction: 'none' }}
       className={cn(
-        'group relative flex h-[60px] w-full cursor-pointer items-center overflow-hidden border bg-[#0B1E18] p-1 shadow-[0_12px_28px_rgba(11,30,24,0.22)] select-none transition-colors sm:w-auto sm:min-w-[350px]',
+        'group relative flex h-[60px] w-full cursor-grab items-center overflow-hidden border bg-[#0B1E18] p-1 shadow-[0_12px_28px_rgba(11,30,24,0.22)] select-none transition-colors active:cursor-grabbing sm:w-auto sm:min-w-[350px]',
         hasValidationError ? 'border-red-600' : 'border-[#173F35]',
         isSubmitting && 'cursor-wait opacity-90'
       )}
@@ -246,7 +246,7 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
             ? 'Sending to SD Consulting...'
             : locked
               ? 'Dispatching Brief...'
-              : `Slide or Tap · ${label}`}
+              : label}
         </span>
         <span className="ml-2 flex shrink-0 items-center gap-1 text-[#C2D6CD]">
           {!isSubmitting && !locked && (

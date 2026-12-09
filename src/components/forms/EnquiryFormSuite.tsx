@@ -1986,7 +1986,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
           </div>
 
           <SlideDispatchButton
-            label={`Send ${activeTab.replace('-', ' ')} Brief`}
+            label="Slide to send brief"
             isSubmitting={submitState.status === 'submitting'}
             hasValidationError={validationAlert.length > 0}
             onDispatch={() => void handleSubmit(onSubmit, onInvalid)()}
