@@ -44,8 +44,9 @@ const enquirySchema = z.object({
   message: z
     .string()
     .trim()
-    .min(10, 'Please share a brief note (at least 10 characters).')
-    .max(4000, 'Message must be 4000 characters or fewer.'),
+    .max(4000, 'Notes must be 4000 characters or fewer.')
+    .optional()
+    .or(z.literal('')),
 
   // Shared context telemetry fields
   sector: z.enum(['residential', 'commercial', 'industrial', 'land']),
@@ -444,7 +445,13 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
     Boolean(watchedName && watchedName.trim().length >= 2),
     Boolean(watchedEmail && /\S+@\S+\.\S+/.test(watchedEmail)),
     Boolean(watchedTopic && watchedTopic.trim().length >= 1),
-    Boolean(watchedMessage && watchedMessage.trim().length >= 10),
+    Boolean(
+      watchedPmLocality ||
+        watchedConsultLocations ||
+        watchedEnhanceLocality ||
+        watchedGeneralLocality ||
+        (watchedMessage && watchedMessage.trim().length > 0)
+    ),
   ].filter(Boolean).length;
 
   useEffect(() => {
@@ -650,7 +657,12 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       );
     }
 
-    lines.push('', '--- Detailed Requirements / Message ---', data.message);
+    const notesText = (data.message ?? '').trim();
+    lines.push(
+      '',
+      '--- Detailed Requirements / Message ---',
+      notesText || 'No additional notes provided (submitted via structured selector brief).'
+    );
     return lines.filter((line): line is string => line !== null && line !== '').join('\n');
   };
 
@@ -668,7 +680,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       ? 'sd-name'
       : fieldErrors.email
         ? 'sd-email'
-        : 'sd-message';
+        : 'sd-name';
     const el = document.getElementById(firstFieldId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -700,7 +712,8 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       Client_Name: data.name,
       Client_Email: data.email,
       Primary_Subject: data.enquiryType,
-      Message_And_Requirements: data.message,
+      Message_And_Requirements:
+        (data.message ?? '').trim() || 'Not specified (submitted via structured brief)',
       Full_Structured_Brief: formattedSummary,
     };
 
@@ -1889,12 +1902,12 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
           <div className="mt-4">
             <label htmlFor="sd-message" className={fieldLabelClass}>
               {activeTab === 'property-management'
-                ? 'Asset Notes, Current Pain Points or Owner Expectations *'
+                ? 'Asset Notes, Current Pain Points or Owner Expectations (Optional)'
                 : activeTab === 'consultancy'
-                  ? 'Must-Have Criteria, Constraints or Questions for SD Consulting *'
+                  ? 'Must-Have Criteria, Constraints or Questions for SD Consulting (Optional)'
                   : activeTab === 'asset-enhancement'
-                    ? 'Current Condition, Valuation Target or Upgrade Expectations *'
-                    : 'Your Question or Context *'}
+                    ? 'Current Condition, Valuation Target or Upgrade Expectations (Optional)'
+                    : 'Additional Notes or Context (Optional)'}
             </label>
             <textarea
               id="sd-message"

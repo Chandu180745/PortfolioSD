@@ -20,101 +20,191 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
 }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
+  const activePointerIdRef = useRef<number | null>(null);
   const startXRef = useRef(0);
   const startProgressRef = useRef(0);
   const movedDistRef = useRef(0);
+  const progressRef = useRef(0);
+  const lockedRef = useRef(false);
+  const isSubmittingRef = useRef(isSubmitting);
+  isSubmittingRef.current = isSubmitting;
+
+  const onDispatchRef = useRef(onDispatch);
+  onDispatchRef.current = onDispatch;
+
+  const dispatchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const failSafeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [maxTravel, setMaxTravel] = useState(240);
   const [isDragging, setIsDragging] = useState(false);
   const [progress, setProgress] = useState(0);
   const [locked, setLocked] = useState(false);
 
+  const setProgressSync = useCallback((value: number) => {
+    const clamped = Math.min(1, Math.max(0, value));
+    progressRef.current = clamped;
+    setProgress(clamped);
+  }, []);
+
+  const setLockedSync = useCallback((value: boolean) => {
+    lockedRef.current = value;
+    setLocked(value);
+  }, []);
+
+  const clearTimers = useCallback(() => {
+    if (dispatchTimerRef.current) {
+      clearTimeout(dispatchTimerRef.current);
+      dispatchTimerRef.current = null;
+    }
+    if (failSafeTimerRef.current) {
+      clearTimeout(failSafeTimerRef.current);
+      failSafeTimerRef.current = null;
+    }
+  }, []);
+
   const measureTrack = useCallback(() => {
     const el = trackRef.current;
-    if (!el) return;
-    setMaxTravel(Math.max(120, el.clientWidth - HANDLE_SIZE_PX - TRACK_PADDING_PX * 2));
+    if (!el) return 240;
+    const travel = Math.max(80, el.clientWidth - HANDLE_SIZE_PX - TRACK_PADDING_PX * 2);
+    setMaxTravel(travel);
+    return travel;
   }, []);
 
   useEffect(() => {
+    const el = trackRef.current;
     measureTrack();
     window.addEventListener('resize', measureTrack);
-    return () => window.removeEventListener('resize', measureTrack);
+    let ro: ResizeObserver | null = null;
+    if (el && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => measureTrack());
+      ro.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', measureTrack);
+      ro?.disconnect();
+    };
   }, [measureTrack]);
 
   useEffect(() => {
     if (!isSubmitting) {
       const resetTimer = setTimeout(() => {
-        setLocked(false);
-        setProgress(0);
-      }, 280);
+        setLockedSync(false);
+        setProgressSync(0);
+      }, 220);
       return () => clearTimeout(resetTimer);
     }
-    const lockTimer = setTimeout(() => {
-      setLocked(true);
-      setProgress(1);
-    }, 0);
-    return () => clearTimeout(lockTimer);
-  }, [isSubmitting]);
+    clearTimers();
+    setLockedSync(true);
+    setProgressSync(1);
+  }, [isSubmitting, clearTimers, setLockedSync, setProgressSync]);
 
-  const triggerCompleteSweep = () => {
-    if (isSubmitting || locked) return;
-    setLocked(true);
-    setProgress(1);
-    setTimeout(() => {
-      onDispatch();
-    }, 220);
-  };
+  // Immediately unlock if parent reports validation failure
+  useEffect(() => {
+    if (hasValidationError && !isSubmitting) {
+      clearTimers();
+      setLockedSync(false);
+      setProgressSync(0);
+    }
+  }, [hasValidationError, isSubmitting, clearTimers, setLockedSync, setProgressSync]);
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isSubmitting || locked) return;
-    measureTrack();
-    const travel =
-      trackRef.current != null
-        ? Math.max(120, trackRef.current.clientWidth - HANDLE_SIZE_PX - TRACK_PADDING_PX * 2)
-        : maxTravel;
+  useEffect(() => () => clearTimers(), [clearTimers]);
 
-    draggingRef.current = true;
-    setIsDragging(true);
-    startXRef.current = e.clientX;
-    startProgressRef.current = progress;
-    movedDistRef.current = 0;
+  const completeDispatch = useCallback(() => {
+    if (isSubmittingRef.current || lockedRef.current) return;
+    clearTimers();
+    setLockedSync(true);
+    setProgressSync(1);
 
-    const onMove = (moveEvent: PointerEvent) => {
-      if (!draggingRef.current) return;
-      const dx = moveEvent.clientX - startXRef.current;
-      movedDistRef.current = Math.max(movedDistRef.current, Math.abs(dx));
-      const nextProgress = Math.min(1, Math.max(0, startProgressRef.current + dx / travel));
-      setProgress(nextProgress);
-    };
+    dispatchTimerRef.current = setTimeout(() => {
+      onDispatchRef.current();
+    }, 120);
 
-    const onUp = (upEvent: PointerEvent) => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
+    // Crucial fail-safe: if form validation prevented submission (isSubmitting stayed false),
+    // never leave the slider stuck in a permanent locked state.
+    failSafeTimerRef.current = setTimeout(() => {
+      if (!isSubmittingRef.current) {
+        setLockedSync(false);
+        setProgressSync(0);
+      }
+    }, 450);
+  }, [clearTimers, setLockedSync, setProgressSync]);
 
+  const finishInteraction = useCallback(
+    (clientX: number) => {
       if (!draggingRef.current) return;
       draggingRef.current = false;
+      activePointerIdRef.current = null;
       setIsDragging(false);
 
-      const finalDx = upEvent.clientX - startXRef.current;
-      const finalProgress = Math.min(1, Math.max(0, startProgressRef.current + finalDx / travel));
+      const travel = measureTrack();
+      const finalDx = clientX - startXRef.current;
+      const finalProgress = Math.min(
+        1,
+        Math.max(0, startProgressRef.current + finalDx / travel)
+      );
 
-      if (movedDistRef.current < 12 || finalProgress >= 0.48) {
-        triggerCompleteSweep();
+      if (movedDistRef.current < 10 || finalProgress >= 0.45) {
+        completeDispatch();
       } else {
-        setProgress(0);
+        setProgressSync(0);
       }
-    };
+    },
+    [measureTrack, completeDispatch, setProgressSync]
+  );
 
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isSubmittingRef.current || lockedRef.current) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    measureTrack();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore synthetic events where pointer capture is unavailable
+    }
+
+    draggingRef.current = true;
+    activePointerIdRef.current = e.pointerId;
+    setIsDragging(true);
+    startXRef.current = e.clientX;
+    startProgressRef.current = progressRef.current;
+    movedDistRef.current = 0;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    if (activePointerIdRef.current !== null && e.pointerId !== activePointerIdRef.current) return;
+
+    const travel = measureTrack();
+    const dx = e.clientX - startXRef.current;
+    movedDistRef.current = Math.max(movedDistRef.current, Math.abs(dx));
+    setProgressSync(startProgressRef.current + dx / travel);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (activePointerIdRef.current !== null && e.pointerId !== activePointerIdRef.current) return;
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Safe fallback
+    }
+    finishInteraction(e.clientX);
+  };
+
+  const handlePointerCancel = () => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    activePointerIdRef.current = null;
+    setIsDragging(false);
+    setProgressSync(0);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      triggerCompleteSweep();
+      completeDispatch();
     }
   };
 
@@ -128,6 +218,9 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
       aria-label={label}
       aria-disabled={isSubmitting}
       onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
       onKeyDown={handleKeyDown}
       style={{ touchAction: 'none' }}
       className={cn(
@@ -175,7 +268,7 @@ export const SlideDispatchButton: React.FC<SlideDispatchButtonProps> = ({
           transition: isDragging ? 'none' : 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className={cn(
-          'absolute top-1 left-1 z-20 flex h-[50px] w-[52px] items-center justify-center gap-0.5 border border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] shadow-[0_6px_16px_rgba(0,0,0,0.28)] transition-colors group-hover:bg-[#EBF2EE]',
+          'pointer-events-none absolute top-1 left-1 z-20 flex h-[50px] w-[52px] items-center justify-center gap-0.5 border border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821] shadow-[0_6px_16px_rgba(0,0,0,0.28)] transition-colors group-hover:bg-[#EBF2EE]',
           (locked || isSubmitting) && 'bg-[#FFFFFF] text-[#173F35]'
         )}
       >
