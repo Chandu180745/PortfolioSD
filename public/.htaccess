@@ -20,7 +20,7 @@
     ExpiresByType image/jpeg "access plus 6 months"
     ExpiresByType image/png "access plus 6 months"
     ExpiresByType image/svg+xml "access plus 6 months"
-    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 hour"
 </IfModule>
 
 <IfModule mod_rewrite.c>

@@ -64,7 +64,7 @@ export const AboutPage: React.FC = () => {
     );
   };
 
-  const dossierUrl = `${import.meta.env.BASE_URL}SD-Consulting-Company-Dossier.pdf`;
+  const dossierUrl = `${import.meta.env.BASE_URL}SD-Consulting-Company-Dossier.pdf?v=20261209`;
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
@@ -87,10 +87,9 @@ export const AboutPage: React.FC = () => {
                 initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="text-hero-fluid font-display font-medium tracking-tight text-[#F4F0E6]"
+                className="font-display text-[clamp(1.65rem,5.4vw,4.25rem)] leading-[1.08] font-medium tracking-tight whitespace-nowrap text-[#F4F0E6]"
               >
-                <span className="block">OWNERSHIP</span>
-                <span className="block text-[#A77B4F]">REDEFINED</span>
+                OWNERSHIP, <span className="text-[#A77B4F]">REDEFINED</span>
               </motion.h1>
 
               <div className="hidden divide-y divide-[#265E50] border-y border-[#265E50] md:block">
@@ -305,7 +304,7 @@ export const AboutPage: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#265E50] pb-4">
               <BrandLogo variant="wordmark" tone="light" size="sm" />
               <span className="border border-[#265E50] bg-[#173F35] px-2.5 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
-                Complete Dossier · 22 Pages
+                Company Dossier · PDF
               </span>
             </div>
 

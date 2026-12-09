@@ -245,6 +245,7 @@ const html = `<!DOCTYPE html>
     border-bottom: 1.5px solid #173F35;
     padding-bottom: 6px;
     margin-bottom: 12px;
+    break-inside: avoid;
     break-after: avoid;
   }
   .sec-kicker {
@@ -284,8 +285,13 @@ const html = `<!DOCTYPE html>
   .card {
     border: 1px solid #173F35;
     background: #FFFFFF;
-    padding: 10px 12px;
+    padding: 9px 11px;
     break-inside: avoid;
+  }
+  .card-flow {
+    border: 1px solid #173F35;
+    background: #FFFFFF;
+    padding: 9px 11px;
   }
   .card-tint {
     border: 1px solid #173F35;
@@ -500,7 +506,7 @@ const html = `<!DOCTYPE html>
 </section>
 
 <!-- ==================== PART 2: SUPERVISED MANAGEMENT, WORKFLOWS & LIFECYCLE ==================== -->
-<section class="section section-break">
+<section class="section">
   <div class="sec-header">
     <div class="mono sec-kicker">Part II · Operating Philosophy, Approvals &amp; Workflows</div>
     <h2 class="sec-title">${esc(APPROACH_DATA.headline)}</h2>
@@ -697,7 +703,7 @@ const html = `<!DOCTYPE html>
 </section>
 
 <!-- ==================== PART 5: PACKAGES & ILLUSTRATIVE REPORTS ==================== -->
-<section class="section section-break">
+<section class="section">
   <div class="sec-header">
     <div class="mono sec-kicker">Part V · Management Packages &amp; Sample Reporting Formats</div>
     <h2 class="sec-title">STRUCTURED PACKAGES, SAMPLE INSPECTION &amp; SETTLEMENT LEDGER.</h2>
@@ -844,14 +850,14 @@ const html = `<!DOCTYPE html>
 </section>
 
 <!-- ==================== PART 7: ASSET CATEGORIES, COMPARISON, LOCATIONS & CONTACT ==================== -->
-<section class="section section-break">
+<section class="section">
   <div class="sec-header">
     <div class="mono sec-kicker">Part VII · Coverage Across Asset Classes, Hyderabad Corridors &amp; Visitor Pathways</div>
     <h2 class="sec-title">COVERAGE ACROSS EVERY PROPERTY CATEGORY &amp; HYDERABAD MICRO-MARKET.</h2>
   </div>
 
-  <div class="card" style="margin-bottom: 10px;">
-    <div class="mono small-label">All 11 Asset Classes — Management vs Consultancy Scope</div>
+  <div class="card-flow" style="margin-bottom: 10px;">
+    <div class="mono small-label" style="break-after: avoid;">All 11 Asset Classes — Management vs Consultancy Scope</div>
     <table>
       <thead><tr><th>Group</th><th>Property Category</th><th>Management Scope</th><th>Consultancy Scope</th></tr></thead>
       <tbody>

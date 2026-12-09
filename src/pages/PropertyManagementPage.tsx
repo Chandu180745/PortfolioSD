@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, TrendingUp } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { RevealText } from '@/components/animations/RevealText';
 import { InteractiveServiceExplorer } from '@/components/services/InteractiveServiceExplorer';
 import { ActionButton } from '@/components/animations/ActionButton';
@@ -148,61 +148,60 @@ export const PropertyManagementPage: React.FC = () => {
         </div>
       </section>
 
-      {/* DEDICATED VALUE-ADD VERTICAL: ASSET ENHANCEMENT (Minimal Redesign) */}
+      {/* DEDICATED VALUE-ADD VERTICAL: ASSET ENHANCEMENT (Minimalist & Mobile-First) */}
       <section
         id="asset-enhancement"
-        className="border-b border-[#173F35]/20 bg-[#FFFFFF] py-12 sm:py-16"
+        className="border-b border-[#173F35]/20 bg-[#FFFFFF] py-10 sm:py-16"
       >
         <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 border border-[#173F35] bg-[#F4F8F6] p-5 sm:p-9 lg:grid-cols-12 lg:gap-10">
-            <div className="space-y-5 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 border border-[#173F35] bg-[#FFFFFF] px-3 py-1 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#173F35] uppercase">
-                <TrendingUp className="h-3.5 w-3.5" />
-                <span>{ASSET_ENHANCEMENT_OFFERING.subtitle}</span>
-              </div>
-
-              <h2 className="text-section-fluid font-display font-medium tracking-tight text-[#0E2821]">
-                {ASSET_ENHANCEMENT_OFFERING.title}
-              </h2>
-              <p className="text-sm leading-relaxed text-[#173F35] sm:text-base">
-                {ASSET_ENHANCEMENT_OFFERING.description}
-              </p>
-
-              <ul className="divide-y divide-[#173F35]/15 border-t border-b border-[#173F35]/15">
-                {ASSET_ENHANCEMENT_OFFERING.pillars.map((pillar) => (
-                  <li key={pillar.title} className="flex items-start gap-3 py-3">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-                    <div>
-                      <p className="text-xs font-semibold tracking-[0.04em] text-[#0E2821] uppercase sm:text-sm">
-                        {pillar.title}
-                      </p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-[#173F35]">
-                        {pillar.detail}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-1">
-                <Link
-                  to={ASSET_ENHANCEMENT_OFFERING.ctaTo}
-                  className="inline-flex w-full items-center justify-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35] sm:w-auto"
-                >
-                  <span>{ASSET_ENHANCEMENT_OFFERING.ctaLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-6 border border-[#173F35] bg-[#FFFFFF] p-4 sm:p-8 lg:grid-cols-12 lg:gap-10">
+            {/* Architectural Visual Frame */}
+            <div className="lg:order-2 lg:col-span-5">
               <div className="overflow-hidden border border-[#173F35] bg-[#0E2821]">
                 <img
                   src={ARCHITECTURAL_IMAGES.pmAssetEnhancement.src}
                   alt={ARCHITECTURAL_IMAGES.pmAssetEnhancement.alt}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover sm:aspect-[4/3]"
                 />
+              </div>
+            </div>
+
+            {/* Minimal Editorial Scope */}
+            <div className="space-y-4 lg:order-1 lg:col-span-7">
+              <div className="space-y-2">
+                <p className="font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#173F35] uppercase">
+                  {ASSET_ENHANCEMENT_OFFERING.subtitle}
+                </p>
+                <h2 className="text-section-fluid font-display font-medium tracking-tight text-[#0E2821]">
+                  {ASSET_ENHANCEMENT_OFFERING.title}
+                </h2>
+                <p className="max-w-xl text-sm leading-relaxed text-[#173F35]">
+                  Systematic interior, functional, and market repositioning upgrades designed to grow
+                  capital valuation and recurring rental cash flows.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {ASSET_ENHANCEMENT_OFFERING.pillars.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="flex items-start gap-2.5 border border-[#173F35]/20 bg-[#F4F8F6] px-3.5 py-2.5"
+                  >
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+                    <span className="text-xs font-medium text-[#0E2821]">{pillar.title}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  to={ASSET_ENHANCEMENT_OFFERING.ctaTo}
+                  className="inline-flex w-full items-center justify-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#0E2821] sm:w-auto"
+                >
+                  <span>{ASSET_ENHANCEMENT_OFFERING.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
           </div>

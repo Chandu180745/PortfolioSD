@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { SeoFaqBand, type SeoFaqItem } from '@/components/sections/SeoFaqBand';
 import {
   CONSULTANCY_ASSET_PRACTICES,
@@ -61,11 +62,23 @@ export const RealEstateConsultancyPage: React.FC = () => {
   });
 
   const [activeDivisionIdx, setActiveDivisionIdx] = useState(0);
+  const [mobileModalDivisionId, setMobileModalDivisionId] = useState<string | null>(null);
   const [activeProcessIdx, setActiveProcessIdx] = useState(0);
 
   const activeDivision = CONSULTANCY_CORE_DIVISIONS[activeDivisionIdx] ?? CONSULTANCY_CORE_DIVISIONS[0];
+  const mobileModalDivision =
+    CONSULTANCY_CORE_DIVISIONS.find((div) => div.id === mobileModalDivisionId) ?? null;
   const divisionImage = ARCHITECTURAL_IMAGES[DIVISION_IMAGES[activeDivision.id] ?? 'consultBuying'];
   const activeStep = CONSULTANCY_PROCESS_STEPS[activeProcessIdx] ?? CONSULTANCY_PROCESS_STEPS[0];
+
+  useEffect(() => {
+    if (!mobileModalDivisionId) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileModalDivisionId]);
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
@@ -126,112 +139,157 @@ export const RealEstateConsultancyPage: React.FC = () => {
             </p>
           </div>
 
-          {/* MOBILE-EXCLUSIVE CREATIVE SHOWCASE: Architectural Horizontal Snap Deck + Expandable Scope Sheet */}
-          <div className="mt-6 md:hidden">
-            <div className="no-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3">
-              {CONSULTANCY_CORE_DIVISIONS.map((div, idx) => {
-                const active = idx === activeDivisionIdx;
-                const img = ARCHITECTURAL_IMAGES[DIVISION_IMAGES[div.id] ?? 'consultBuying'];
-                return (
-                  <button
-                    key={div.id}
-                    type="button"
-                    onClick={() => setActiveDivisionIdx(idx)}
-                    className={cn(
-                      'w-[78vw] max-w-[290px] shrink-0 snap-start border text-left transition-all',
-                      active
-                        ? 'border-[#173F35] bg-[#0E2821] text-[#FFFFFF]'
-                        : 'border-[#173F35]/35 bg-[#FFFFFF] text-[#0E2821]'
-                    )}
-                  >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        className={cn(
-                          'h-full w-full object-cover transition-transform duration-500',
-                          active ? 'scale-105' : 'scale-100 opacity-90'
-                        )}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#081612]/80 via-transparent to-transparent" />
-                      <span
-                        className={cn(
-                          'absolute bottom-2.5 left-3 border px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.16em] uppercase',
-                          active
-                            ? 'border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#0E2821]'
-                            : 'border-[#FFFFFF]/60 bg-[#081612]/80 text-[#FFFFFF]'
-                        )}
-                      >
-                        {active ? 'Selected Practice' : 'Tap to Inspect'}
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <h3 className="font-display text-lg font-medium leading-snug">
+          {/* MOBILE-EXCLUSIVE INTERACTIVE TYPE CARDS (Info Opens in Pop-Up Modal on Click) */}
+          <div className="mt-6 grid grid-cols-1 gap-3.5 md:hidden">
+            {CONSULTANCY_CORE_DIVISIONS.map((div) => {
+              const img = ARCHITECTURAL_IMAGES[DIVISION_IMAGES[div.id] ?? 'consultBuying'];
+              return (
+                <button
+                  key={div.id}
+                  type="button"
+                  onClick={() => setMobileModalDivisionId(div.id)}
+                  className="group overflow-hidden border border-[#173F35] bg-[#FFFFFF] text-left transition-colors active:scale-[0.99]"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0E2821]">
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#081612]/80 via-[#081612]/20 to-transparent" />
+                    <span className="absolute bottom-2.5 left-3.5 border border-[#FFFFFF] bg-[#FFFFFF] px-2.5 py-0.5 font-mono-tech text-[9px] font-semibold tracking-[0.16em] text-[#0E2821] uppercase">
+                      Tap to View Scope
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-4">
+                    <div>
+                      <h3 className="font-display text-xl font-medium text-[#0E2821]">
                         {div.title}
                       </h3>
-                      <p
-                        className={cn(
-                          'mt-1.5 line-clamp-2 text-xs leading-relaxed',
-                          active ? 'text-[#C2D6CD]' : 'text-[#173F35]'
-                        )}
-                      >
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#173F35]">
                         {div.description}
                       </p>
                     </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Mobile Scope Dossier Sheet */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`mob-${activeDivision.id}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
-                className="mt-3 border border-[#173F35] bg-[#FFFFFF] p-5"
-              >
-                <div className="flex items-start justify-between gap-3 border-b border-[#173F35]/15 pb-3.5">
-                  <div>
-                    <p className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#173F35] uppercase">
-                      Advisory Deliverables
-                    </p>
-                    <h3 className="mt-1 font-display text-xl font-medium text-[#0E2821]">
-                      {activeDivision.title}
-                    </h3>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#173F35]" />
                   </div>
-                </div>
-
-                <ul className="mt-3.5 space-y-2.5">
-                  {activeDivision.services.map((srv) => (
-                    <li
-                      key={srv}
-                      className="flex items-start gap-2.5 border border-[#173F35]/15 bg-[#F4F8F6] px-3 py-2 text-xs text-[#0E2821]"
-                    >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-                      <span>{srv}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {activeDivision.note && (
-                  <p className="mt-3.5 border-l-2 border-[#173F35] bg-[#F4F8F6] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#173F35]">
-                    {activeDivision.note}
-                  </p>
-                )}
-
-                <Link
-                  to={`/contact?tab=consultancy&purpose=${encodeURIComponent(activeDivision.title)}`}
-                  className="mt-4 inline-flex w-full items-center justify-between border border-[#173F35] bg-[#173F35] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#0E2821]"
-                >
-                  <span>Enquire About {activeDivision.title}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </motion.div>
-            </AnimatePresence>
+                </button>
+              );
+            })}
           </div>
+
+          {typeof document !== 'undefined' &&
+            createPortal(
+              <AnimatePresence>
+                {mobileModalDivision && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="fixed inset-0 z-[120] flex items-center justify-center bg-[#081612]/82 px-4 py-8 backdrop-blur-sm md:hidden"
+                    onClick={() => setMobileModalDivisionId(null)}
+                  >
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                      transition={{ duration: 0.22 }}
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label={mobileModalDivision.title}
+                      onClick={(e) => e.stopPropagation()}
+                      className="relative flex max-h-[calc(100dvh-4rem)] w-full max-w-lg flex-col overflow-hidden border border-[#FFFFFF]/25 bg-[#FFFFFF] shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
+                    >
+                      {/* Fixed Top Header with Close Button */}
+                      <div className="flex items-start justify-between gap-3 border-b border-[#173F35]/20 bg-[#0E2821] px-5 py-4 text-[#FFFFFF]">
+                        <div>
+                          <p className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#C2D6CD] uppercase">
+                            Consultancy Scope
+                          </p>
+                          <h3 className="mt-1 font-display text-xl font-medium leading-snug text-[#FFFFFF]">
+                            {mobileModalDivision.title}
+                          </h3>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setMobileModalDivisionId(null)}
+                          aria-label="Close consultancy popup"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#FFFFFF]/40 bg-[#173F35] text-[#FFFFFF] transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+
+                      {/* Scrollable Pop-up Content */}
+                      <div className="flex-1 overflow-y-auto overscroll-contain p-5">
+                        <div className="overflow-hidden border border-[#173F35] bg-[#0E2821]">
+                          <img
+                            src={
+                              ARCHITECTURAL_IMAGES[
+                                DIVISION_IMAGES[mobileModalDivision.id] ?? 'consultBuying'
+                              ].src
+                            }
+                            alt={
+                              ARCHITECTURAL_IMAGES[
+                                DIVISION_IMAGES[mobileModalDivision.id] ?? 'consultBuying'
+                              ].alt
+                            }
+                            className="aspect-[16/9] w-full object-cover"
+                          />
+                        </div>
+
+                        <p className="mt-4 text-xs leading-relaxed text-[#173F35]">
+                          {mobileModalDivision.description}
+                        </p>
+
+                        <p className="mt-4 font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#173F35] uppercase">
+                          Included Support &amp; Deliverables
+                        </p>
+                        <ul className="mt-2.5 space-y-2">
+                          {mobileModalDivision.services.map((srv) => (
+                            <li
+                              key={srv}
+                              className="flex items-start gap-2.5 border border-[#173F35]/15 bg-[#F4F8F6] px-3 py-2 text-xs text-[#0E2821]"
+                            >
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+                              <span>{srv}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {mobileModalDivision.note && (
+                          <p className="mt-4 border-l-2 border-[#173F35] bg-[#F4F8F6] px-3.5 py-2.5 text-[11px] leading-relaxed text-[#173F35]">
+                            {mobileModalDivision.note}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Sticky Bottom Action + Close Bar */}
+                      <div className="flex flex-col gap-2 border-t border-[#173F35]/20 bg-[#F4F8F6] p-4">
+                        <Link
+                          to={`/contact?tab=consultancy&purpose=${encodeURIComponent(
+                            mobileModalDivision.title
+                          )}`}
+                          onClick={() => setMobileModalDivisionId(null)}
+                          className="inline-flex w-full items-center justify-between border border-[#173F35] bg-[#173F35] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#0E2821]"
+                        >
+                          <span>Enquire Now</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileModalDivisionId(null)}
+                          className="w-full border border-[#173F35] bg-[#FFFFFF] px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-[#173F35] uppercase"
+                        >
+                          Close
+                        </button>
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                )}
+              </AnimatePresence>,
+              document.body
+            )}
 
           {/* DESKTOP ADAPTIVE PANEL */}
           <div className="mt-7 hidden flex-wrap gap-2 md:flex">

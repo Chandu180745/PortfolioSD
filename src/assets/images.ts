@@ -188,7 +188,7 @@ export const ARCHITECTURAL_IMAGES: Record<ArchitecturalImageKey, ArchitecturalIm
   },
   mod04Financial: {
     src: mod04Financial,
-    alt: 'Clean architectural glass facade symbolizing transparent monthly reconciliation',
+    alt: 'Organized wooden desk workspace for transparent rent reconciliation and financial tracking',
     caption: 'Financial & Rent Coordination',
   },
   mod05Inspections: {
@@ -228,7 +228,7 @@ export const ARCHITECTURAL_IMAGES: Record<ArchitecturalImageKey, ArchitecturalIm
   },
   mod12Reporting: {
     src: mod12Reporting,
-    alt: 'Structured walnut study interior representing periodic owner reporting',
+    alt: 'Contemporary multi-balcony apartment facade overseen with regular owner reporting',
     caption: 'Owner Communication & Reporting',
   },
   mod13CommercialMgmt: {
