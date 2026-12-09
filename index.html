@@ -54,9 +54,14 @@
     <meta name="twitter:image" content="https://sdconsulting.in/og-cover.jpg" />
 
     <meta name="theme-color" content="#101613" />
-    <link rel="icon" type="image/png" href="%BASE_URL%sd-logo.png" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="48x48" />
+    <link rel="shortcut icon" href="%BASE_URL%favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon-192x192.png" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <link rel="apple-touch-icon" href="%BASE_URL%sd-logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +79,12 @@
         "name": "SD Consulting",
         "alternateName": "SD Consulting Hyderabad",
         "url": "https://sdconsulting.in/",
-        "logo": "https://sdconsulting.in/sd-logo.png",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://sdconsulting.in/sd-logo.png",
+          "width": 512,
+          "height": 512
+        },
         "image": "https://sdconsulting.in/og-cover.jpg",
         "email": "sdconsultingadvisory@gmail.com",
         "description": "Operational property management and real estate consultancy practice in Hyderabad covering residential, commercial, industrial, land, and NRI remote property oversight.",
@@ -129,7 +139,7 @@
             <li><a href="/locations">Hyderabad Corridors &amp; 20 Localities</a></li>
             <li><a href="/about">About SD Consulting</a></li>
             <li><a href="/contact">Contact &amp; Enquiry Studio</a></li>
-            <li><a href="/SD-Consulting-Company-Dossier.pdf">Download Company Dossier (PDF)</a></li>
+            <li><a href="/SD-Consulting-Company-Dossier.pdf?v=20261209r2">Download Company Dossier (PDF)</a></li>
           </ul>
         </nav>
         <p>Contact: sdconsultingadvisory@gmail.com | Hyderabad, Telangana, India</p>

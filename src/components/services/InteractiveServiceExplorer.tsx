@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
@@ -8,6 +8,25 @@ import { cn } from '@/lib/utils';
 
 export const InteractiveServiceExplorer: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(PROPERTY_MANAGEMENT_SERVICES[0].id);
+  const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const handleToggle = (id: string) => {
+    const nextId = openId === id ? null : id;
+    setOpenId(nextId);
+
+    if (nextId && typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches) {
+      window.setTimeout(() => {
+        const el = itemRefs.current[nextId];
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < 72 || rect.top > window.innerHeight * 0.68) {
+            const top = window.scrollY + rect.top - 78;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          }
+        }
+      }, 190);
+    }
+  };
 
   return (
     <div>
@@ -17,35 +36,51 @@ export const InteractiveServiceExplorer: React.FC = () => {
           const isOpen = openId === service.id;
           const img = ARCHITECTURAL_IMAGES[service.imageKey];
           return (
-            <div key={service.id} id={service.id}>
+            <div
+              key={service.id}
+              id={service.id}
+              ref={(el) => {
+                itemRefs.current[service.id] = el;
+              }}
+            >
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => setOpenId(isOpen ? null : service.id)}
+                onClick={() => handleToggle(service.id)}
                 className={cn(
-                  'flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors sm:px-6',
+                  'flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-colors active:scale-[0.995] sm:px-6',
                   isOpen
                     ? 'bg-[#173F35] text-[#FFFFFF]'
                     : 'bg-[#FFFFFF] text-[#0E2821] hover:bg-[#F4F8F6]'
                 )}
               >
-                <div className="min-w-0">
-                  <h3 className="font-display text-xl font-medium sm:text-2xl">{service.title}</h3>
-                  {service.subtitle && (
-                    <p
-                      className={cn(
-                        'mt-0.5 text-xs',
-                        isOpen ? 'text-[#C2D6CD]' : 'text-[#265E50]'
-                      )}
-                    >
-                      {service.subtitle}
-                    </p>
-                  )}
+                <div className="flex min-w-0 items-start gap-3">
+                  <span
+                    className={cn(
+                      'mt-1 shrink-0 font-mono-tech text-[10px] font-semibold tracking-[0.14em]',
+                      isOpen ? 'text-[#E8CFA9]' : 'text-[#A77B4F]'
+                    )}
+                  >
+                    {service.number}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl font-medium sm:text-2xl">{service.title}</h3>
+                    {service.subtitle && (
+                      <p
+                        className={cn(
+                          'mt-0.5 text-xs',
+                          isOpen ? 'text-[#C2D6CD]' : 'text-[#265E50]'
+                        )}
+                      >
+                        {service.subtitle}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <ChevronDown
                   className={cn(
-                    'h-4 w-4 shrink-0 transition-transform duration-200',
+                    'h-4 w-4 shrink-0 transition-transform duration-300',
                     isOpen ? 'rotate-180 text-[#FFFFFF]' : 'text-[#173F35]'
                   )}
                 />
@@ -57,10 +92,15 @@ export const InteractiveServiceExplorer: React.FC = () => {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden border-t border-[#173F35]/20 bg-[#F4F8F6]"
                   >
-                    <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-12">
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.24, delay: 0.04 }}
+                      className="grid grid-cols-1 gap-5 p-4 sm:gap-6 sm:p-6 lg:grid-cols-12"
+                    >
                       <div className="lg:col-span-4">
                         <div className="overflow-hidden border border-[#173F35] bg-[#0E2821]">
                           <img
@@ -90,22 +130,24 @@ export const InteractiveServiceExplorer: React.FC = () => {
                         </ul>
 
                         {service.importantNotes && service.importantNotes.length > 0 && (
-                          <div className="border-l-2 border-[#173F35] bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#173F35]">
-                            {service.importantNotes[0]}
+                          <div className="space-y-1.5 border-l-2 border-[#173F35] bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#173F35]">
+                            {service.importantNotes.map((note) => (
+                              <p key={note}>{note}</p>
+                            ))}
                           </div>
                         )}
 
                         <div className="pt-1">
                           <Link
                             to={service.ctaTo}
-                            className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
+                            className="inline-flex w-full items-center justify-center gap-2 border border-[#173F35] bg-[#173F35] px-4 py-2.5 text-xs font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35] sm:w-auto"
                           >
                             <span>{service.ctaLabel}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
                           </Link>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   </motion.div>
                 )}
               </AnimatePresence>

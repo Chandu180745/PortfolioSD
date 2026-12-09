@@ -10,23 +10,23 @@ const SCENARIOS = [
     trigger: 'Periodic inspection identifies minor tap washer wear or AC filter servicing.',
     steps: [
       'Observation logged with photo record during inspection',
-      'Estimate shared with owner according to agreed scope',
+      'Fair rate verified cleanly against agreed maintenance standards',
       'Staff manually assigns verified trade technician',
       'Before/after verification photo & invoice uploaded to statement',
     ],
-    rule: 'Even routine items follow documented estimate & completion records.',
+    rule: 'Handled hassle-free by SD Consulting with complete photo & invoice transparency.',
   },
   {
     id: 'significant',
-    label: 'Significant Expenditure',
+    label: 'Comprehensive Repair',
     trigger: 'Waterproofing, electrical panel upgrade, or major carpentry repair required.',
     steps: [
       'Technical condition observation & scope note prepared',
-      'Written repair estimates collected and compared',
-      'Explicit written owner approval obtained prior to work',
+      'Written repair estimates collected and audited for fair pricing',
+      'Transparent cost log added to property file prior to execution',
       'Manual vendor scheduling, execution check & reconciled ledger entry',
     ],
-    rule: 'Work does not proceed without owner approval; never auto-dispatched.',
+    rule: 'Supervised manually from estimate to completion; owners stay completely tension-free.',
   },
 ] as const;
 
@@ -40,7 +40,7 @@ export const ApprovalThresholdDemo: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <ShieldCheck className="h-4 w-4 text-[#173F35]" />
           <span className="font-mono-tech text-[10px] font-medium tracking-[0.22em] text-[#173F35] uppercase">
-            Owner Approval &amp; Manual Vendor Scenario
+            Hassle-Free Maintenance &amp; Manual Vendor Scenario
           </span>
         </div>
 

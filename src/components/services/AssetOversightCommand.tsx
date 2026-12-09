@@ -40,7 +40,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
     imageKey: 'residentialApartments',
     cadence: 'Scheduled Quarterly & Transition Checks',
     photoStandard: 'Room-by-Room Timestamped Photo Set',
-    custodyNote: 'Owner Holds Security Deposit Directly',
+    custodyNote: 'SD Consulting Handles Rent & Deposits',
     summary:
       'Structured apartment supervision balancing tenant privacy, society coordination, and preventive interior upkeep.',
     zones: [
@@ -53,7 +53,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
           'Main door locks, balcony sliders, and window latches tested',
           'Modular kitchen cabinetry hinges and countertop seals verified',
         ],
-        escalationRule: 'Cosmetic wear logged; structural or carpentry quotes sent for owner sign-off.',
+        escalationRule: 'Cosmetic wear logged; structural or carpentry upkeep scheduled seamlessly by SD Consulting.',
         evidenceOutput: 'Zone photo log + condition observation note',
       },
       {
@@ -89,7 +89,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
           'Lease renewal timelines and occupant compliance verified',
           'Key custody register and parking bay allocation updated',
         ],
-        escalationRule: 'Lease renewals and deposit adjustments require explicit owner approval.',
+        escalationRule: 'Lease renewals, rent maintenance, and deposit adjustments handled end-to-end with owner visibility.',
         evidenceOutput: 'Monthly statement + document status summary',
       },
     ],
@@ -101,7 +101,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
     imageKey: 'heroVilla',
     cadence: 'Periodic Exterior + Interior Walkthroughs',
     photoStandard: 'Perimeter, Terrace & Interior Visual Log',
-    custodyNote: 'Owner Authorises Every Major Expense',
+    custodyNote: 'End-to-End Rent & Upkeep Care',
     summary:
       'Comprehensive supervision tailored for independent houses and gated villas with exterior, terrace, and utility systems.',
     zones: [
@@ -175,7 +175,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
           'Main electrical panel load balance and UPS room ventilation checked',
           'Fire extinguisher refilling dates and smoke detector status noted',
         ],
-        escalationRule: 'AMC renewals and MEP repair estimates submitted for owner sign-off.',
+        escalationRule: 'AMC renewals and MEP repair estimates audited and executed cleanly by SD Consulting.',
         evidenceOutput: 'MEP compliance check + AMC invoice archive',
       },
       {
@@ -199,7 +199,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
           'Building CAM bills, parking passes, and utility meters reconciled',
           'Commercial property tax and trade compliance reminders logged',
         ],
-        escalationRule: 'Notice periods and rent revision drafts shared exclusively with owner.',
+        escalationRule: 'Notice periods, rent collection, and deposit records managed cleanly by SD Consulting.',
         evidenceOutput: 'Monthly commercial ledger + renewal calendar',
       },
       {
@@ -211,7 +211,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
           'Alteration approvals verified against agreed lease terms',
           'Exit reinstatement checklist coordinated prior to deposit settlement',
         ],
-        escalationRule: 'Deposit deductions or reinstatement quotes decided solely by owner.',
+        escalationRule: 'Deposit deductions and reinstatement quotes handled cleanly by SD Consulting with full photo records.',
         evidenceOutput: 'Signed entry/exit dilapidation dossier',
       },
     ],
@@ -223,7 +223,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
     imageKey: 'hyderabadSkyline',
     cadence: 'Asynchronous Time-Zone Bridged Checks',
     photoStandard: 'High-Resolution Walkthrough + Video Note',
-    custodyNote: 'Zero Blind Auto-Dispatch · Full Remote Control',
+    custodyNote: 'Register Once · Stay Tension-Free',
     summary:
       'Designed specifically for overseas owners needing verified Hyderabad eyes on the ground, clear photo proof, and clean records.',
     zones: [
@@ -248,7 +248,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
           'Wardrobes, false ceilings, and corners checked for moisture or pests',
           'Pre-arrival readiness check coordinated ahead of owner Hyderabad visits',
         ],
-        escalationRule: 'Deep-cleaning or pest control arranged only upon owner approval.',
+        escalationRule: 'Deep-cleaning or pest control scheduled automatically under agreed upkeep care.',
         evidenceOutput: 'Preventive care summary + readiness confirmation',
       },
       {
@@ -260,7 +260,7 @@ const ASSET_PROFILES: AssetOversightProfile[] = [
           'Accompanied property walkthroughs conducted locally by staff',
           'Move-in inventory and key handover signed on site',
         ],
-        escalationRule: 'Final tenant selection rests 100% with the overseas property owner.',
+        escalationRule: 'End-to-end tenant screening and onboarding handled reliably by SD Consulting.',
         evidenceOutput: 'Verified tenant dossier + handover record',
       },
       {

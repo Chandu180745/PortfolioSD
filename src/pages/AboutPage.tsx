@@ -41,10 +41,10 @@ export const AboutPage: React.FC = () => {
   useDocumentMeta({
     title: 'About SD Consulting | Supervised Property Stewardship — Hyderabad',
     description:
-      'Learn about SD Consulting in Hyderabad—an owner-first property management & consultancy sole proprietorship built on transparency, documentation, and owner control.',
+      'Learn about SD Consulting in Hyderabad—a trusted property management & consultancy sole proprietorship offering tension-free ownership through security, transparency, and end-to-end care.',
     canonicalPath: '/about',
     keywords:
-      'About SD Consulting Hyderabad, Property Management Philosophy, Owner Authority Property Management, Transparent Asset Stewardship Telangana',
+      'About SD Consulting Hyderabad, Hassle Free Property Management, Tension Free Property Ownership, Transparent Asset Stewardship Telangana',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'About SD Consulting', path: '/about' },
@@ -64,7 +64,8 @@ export const AboutPage: React.FC = () => {
     );
   };
 
-  const dossierUrl = `${import.meta.env.BASE_URL}SD-Consulting-Company-Dossier.pdf?v=20261209`;
+  const dossierUrl = `${import.meta.env.BASE_URL}SD-Consulting-Company-Dossier.pdf?v=20261209r2`;
+  const activeLens = ABOUT_LENSES[activeLensIdx] ?? ABOUT_LENSES[0];
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
@@ -91,6 +92,55 @@ export const AboutPage: React.FC = () => {
               >
                 OWNERSHIP, <span className="text-[#A77B4F]">REDEFINED</span>
               </motion.h1>
+
+              {/* Mobile Interactive Lens Switcher (< md) */}
+              <div className="space-y-3 md:hidden">
+                <div className="grid grid-cols-3 gap-1.5">
+                  {ABOUT_LENSES.map((lens, idx) => {
+                    const active = idx === activeLensIdx;
+                    return (
+                      <button
+                        key={lens.id}
+                        type="button"
+                        onClick={() => setActiveLensIdx(idx)}
+                        className={cn(
+                          'relative overflow-hidden border px-2 py-2 font-mono-tech text-[9px] font-semibold tracking-[0.1em] uppercase transition-colors',
+                          active
+                            ? 'border-[#FFFFFF] text-[#0E2821]'
+                            : 'border-[#265E50] bg-[#101C17]/70 text-[#C2D6CD]'
+                        )}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="about-lens-mobile"
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                            className="absolute inset-0 bg-[#FFFFFF]"
+                          />
+                        )}
+                        <span className="relative z-10">{lens.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeLens.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22 }}
+                    className="border border-[#265E50] bg-[#101C17]/90 p-4"
+                  >
+                    <p className="font-mono-tech text-[9px] tracking-[0.16em] text-[#E8CFA9] uppercase">
+                      {activeLens.title}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#EBF2EE]">
+                      {activeLens.body}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
               <div className="hidden divide-y divide-[#265E50] border-y border-[#265E50] md:block">
                 {ABOUT_LENSES.map((lens, idx) => {
@@ -175,7 +225,7 @@ export const AboutPage: React.FC = () => {
                 <div className="col-span-8 flex flex-col justify-between gap-1.5 px-1">
                   <BrandLogo variant="wordmark" tone="light" size="sm" />
                   <p className="text-xs leading-snug text-[#C2D6CD]">
-                    Owner-governed oversight for residential, commercial &amp; land holdings.
+                    Trusted start-to-end care for residential, commercial &amp; land holdings.
                   </p>
                 </div>
               </div>
@@ -187,11 +237,11 @@ export const AboutPage: React.FC = () => {
       <ArchitecturalTicker
         theme="dark"
         items={[
-          'OWNER AUTHORITY PRESERVED',
-          'SUPERVISED MANAGEMENT',
-          'MANUAL VENDOR SELECTION',
+          'HASSLE-FREE END-TO-END CARE',
+          'RENT & DEPOSIT HANDLING',
+          'SECURITY & COMPLETE TRUST',
           'RECONCILED STATEMENTS',
-          'TRANSPARENT DOCUMENTATION',
+          'TENSION-FREE OWNERSHIP',
         ]}
       />
 
@@ -203,7 +253,7 @@ export const AboutPage: React.FC = () => {
               EIGHT PRINCIPLES GUIDING EVERY ENGAGEMENT.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#C2D6CD] sm:text-base">
-              Select a principle to inspect how operational clarity and owner authority shape our
+              Select a principle to inspect how security, trust, and hassle-free execution shape our
               practice.
             </p>
           </div>
@@ -217,13 +267,20 @@ export const AboutPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveDiffIdx(idx)}
                   className={cn(
-                    'border px-3 py-3 text-left font-mono-tech text-[10px] tracking-[0.12em] uppercase transition-colors',
+                    'relative overflow-hidden border px-3 py-3 text-left font-mono-tech text-[10px] tracking-[0.12em] uppercase transition-colors active:scale-[0.98]',
                     active
-                      ? 'border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#0E2821]'
+                      ? 'border-[#FFFFFF] font-semibold text-[#0E2821]'
                       : 'border-[#265E50] bg-[#173F35]/60 text-[#FFFFFF] hover:border-[#FFFFFF]'
                   )}
                 >
-                  <span className="line-clamp-2">{diff.title}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="about-diff-active"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 bg-[#FFFFFF]"
+                    />
+                  )}
+                  <span className="relative z-10 line-clamp-2">{diff.title}</span>
                 </button>
               );
             })}
@@ -243,23 +300,28 @@ export const AboutPage: React.FC = () => {
                   {activeDiff.title}
                 </h3>
 
-                <div className="mt-8 flex items-center gap-3 border-t border-[#173F35]/20 pt-5">
-                  <button
-                    type="button"
-                    onClick={() => stepPrinciple(-1)}
-                    aria-label="Previous principle"
-                    className="flex h-10 w-10 items-center justify-center border border-[#173F35] bg-[#FFFFFF] text-[#0E2821] transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => stepPrinciple(1)}
-                    aria-label="Next principle"
-                    className="flex h-10 w-10 items-center justify-center border border-[#173F35] bg-[#FFFFFF] text-[#0E2821] transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                <div className="mt-8 flex items-center justify-between gap-3 border-t border-[#173F35]/20 pt-5">
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => stepPrinciple(-1)}
+                      aria-label="Previous principle"
+                      className="flex h-10 w-10 items-center justify-center border border-[#173F35] bg-[#FFFFFF] text-[#0E2821] transition-colors active:scale-95 hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepPrinciple(1)}
+                      aria-label="Next principle"
+                      className="flex h-10 w-10 items-center justify-center border border-[#173F35] bg-[#FFFFFF] text-[#0E2821] transition-colors active:scale-95 hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                    >
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <span className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[#173F35]">
+                    {activeDiff.code} / 0{BRAND_DATA.differentiators.length}
+                  </span>
                 </div>
               </div>
 
@@ -271,11 +333,11 @@ export const AboutPage: React.FC = () => {
                 <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#265E50] pt-6 sm:grid-cols-2">
                   <div className="border border-[#265E50] bg-[#0E2821]/70 p-4">
                     <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#C2D6CD] uppercase">
-                      Owner Control
+                      Security &amp; Trust
                     </p>
                     <p className="mt-1.5 text-xs text-[#EBF2EE]">
-                      Major maintenance decisions and expenditure approvals remain explicitly with
-                      the property owner.
+                      Simply register your property near SD Consulting—we handle rents, deposits,
+                      tenants, and upkeep cleanly so you stay tension-free.
                     </p>
                   </div>
                   <div className="border border-[#265E50] bg-[#0E2821]/70 p-4">
@@ -283,8 +345,8 @@ export const AboutPage: React.FC = () => {
                       Operational Standard
                     </p>
                     <p className="mt-1.5 text-xs text-[#EBF2EE]">
-                      Scoped specifically per asset without overstated promises or automated vendor
-                      routing.
+                      Backed by a clear signed agreement, transparent monthly statements, and
+                      manual staff supervision.
                     </p>
                   </div>
                 </div>
@@ -304,7 +366,7 @@ export const AboutPage: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#265E50] pb-4">
               <BrandLogo variant="wordmark" tone="light" size="sm" />
               <span className="border border-[#265E50] bg-[#173F35] px-2.5 py-0.5 font-mono-tech text-[9px] tracking-[0.18em] text-[#FFFFFF] uppercase">
-                Company Dossier · PDF
+                Complete Dossier · PDF
               </span>
             </div>
 

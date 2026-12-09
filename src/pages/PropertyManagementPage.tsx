@@ -27,19 +27,24 @@ const PM_HERO_PLATES: { id: string; label: string; imageKey: ArchitecturalImageK
 
 const PM_FAQS: readonly SeoFaqItem[] = [
   {
-    question: 'How is maintenance approved and coordinated?',
+    question: 'How does SD Consulting handle maintenance and repairs?',
     answer:
-      'Written estimates are shared with the owner before execution, with on-site staff supervision and photo verification.',
+      'Once registered under our management agreement, SD Consulting handles all routine, preventive, and urgent repairs end-to-end—auditing fair estimates, manually assigning vetted technicians, supervising work, and sharing before-and-after photo proof with invoices so you stay tension-free.',
   },
   {
-    question: 'Who holds tenant security deposits and rent records?',
+    question: 'How are rent collection and tenant security deposits handled?',
     answer:
-      'Owners retain direct custody of security deposits while rent and approved expenses are reconciled monthly.',
+      'Everything starts by registering your property with SD Consulting and signing the management agreement. From start to end, SD Consulting handles everything hassle-free—collecting and maintaining monthly rents, holding and administering security deposits, managing upkeep, and settling net proceeds to you every month with full security and trust.',
+  },
+  {
+    question: 'What does an owner need to do to get started?',
+    answer:
+      'You simply register your property with SD Consulting and sign the management agreement. After an effortless handover, SD Consulting manages the entire property—tenants, rents, deposits, inspections, maintenance, and reporting—so you enjoy complete peace of mind.',
   },
   {
     question: 'Which properties are managed?',
     answer:
-      'Apartments, villas, independent houses, offices, retail spaces, warehouses, industrial premises, and open plots.',
+      'Apartments, villas, independent houses, offices, retail spaces, warehouses, industrial premises, and open plots across Hyderabad.',
   },
 ];
 
@@ -60,6 +65,7 @@ export const PropertyManagementPage: React.FC = () => {
   });
 
   const [heroPlateIdx, setHeroPlateIdx] = useState(0);
+  const [expandedPkgId, setExpandedPkgId] = useState<string | null>(null);
   const activePlate = PM_HERO_PLATES[heroPlateIdx] ?? PM_HERO_PLATES[0];
   const heroImage = ARCHITECTURAL_IMAGES[activePlate.imageKey];
 
@@ -86,9 +92,10 @@ export const PropertyManagementPage: React.FC = () => {
                 {PROPERTY_MANAGEMENT_HERO.headline}
               </RevealText>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#EBF2EE]">
-                Structured property management covering tenant coordination, inspections,
-                maintenance supervision, documentation, and monthly reporting under one accountable
-                arrangement.
+                Simply register your property with SD Consulting and sign the management agreement—then
+                relax completely tension-free. We handle rents, security deposits, tenants,
+                inspections, maintenance, and monthly reporting end-to-end with complete security and
+                trust.
               </p>
 
               <div className="mt-8 w-full sm:w-auto">
@@ -133,19 +140,67 @@ export const PropertyManagementPage: React.FC = () => {
                         type="button"
                         onClick={() => setHeroPlateIdx(idx)}
                         className={cn(
-                          'border px-2.5 py-2 font-mono-tech text-[9px] tracking-[0.12em] uppercase transition-colors sm:text-[10px]',
+                          'relative overflow-hidden border px-2.5 py-2 font-mono-tech text-[9px] tracking-[0.12em] uppercase transition-colors active:scale-[0.98] sm:text-[10px]',
                           active
-                            ? 'border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#0E2821]'
+                            ? 'border-[#FFFFFF] font-semibold text-[#0E2821]'
                             : 'border-[#265E50] bg-[#0E2821] text-[#C2D6CD] hover:border-[#FFFFFF] hover:text-[#FFFFFF]'
                         )}
                       >
-                        {plate.label}
+                        {active && (
+                          <motion.span
+                            layoutId="pm-hero-plate"
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                            className="absolute inset-0 bg-[#FFFFFF]"
+                          />
+                        )}
+                        <span className="relative z-10">{plate.label}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* START-TO-END EFFORTLESS HANDOVER PROMISE */}
+      <section className="border-b border-[#173F35]/20 bg-[#F4F0E6] py-10 sm:py-12">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+            {[
+              {
+                step: '01 / REGISTER & SIGN AGREEMENT',
+                title: 'Simple Registration',
+                detail:
+                  'Register your property once near SD Consulting and sign a clear start-to-end management agreement.',
+              },
+              {
+                step: '02 / EFFORTLESS HANDOVER',
+                title: 'Stay Tension-Free',
+                detail:
+                  'Hand over keys and documents effortlessly—no tenant follow-ups, repair worries, or daily headaches.',
+              },
+              {
+                step: '03 / SECURITY & TRUST',
+                title: 'SD Consulting Handles All',
+                detail:
+                  'We maintain rents, handle security deposits, supervise upkeep, and remit clean monthly settlements with full trust.',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="border border-[#173F35]/25 bg-[#FFFFFF] p-4 transition-transform duration-200 active:scale-[0.99] sm:p-5"
+              >
+                <span className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#A77B4F] uppercase">
+                  {item.step}
+                </span>
+                <h2 className="mt-1.5 font-display text-xl font-medium text-[#0E2821] sm:text-2xl">
+                  {item.title}
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#173F35]">{item.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -245,37 +300,54 @@ export const PropertyManagementPage: React.FC = () => {
           </div>
 
           <StaggerGrid stagger={0.07} className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {PROPERTY_MANAGEMENT_PACKAGES.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="flex h-full flex-col justify-between border border-[#265E50] bg-[#0E2821] p-6 text-[#FFFFFF] transition-transform duration-200 active:scale-[0.985] sm:p-7"
-              >
-                <div>
-                  <h3 className="font-display text-2xl font-medium">{pkg.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#C2D6CD]">{pkg.tagline}</p>
-
-                  <ul className="mt-5 space-y-2 border-t border-[#265E50] pt-4">
-                    {pkg.inclusions.slice(0, 4).map((inc) => (
-                      <li key={inc} className="flex items-start gap-2 text-xs sm:text-sm">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C2D6CD]" />
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  to={`/contact?tab=property-management&package=${encodeURIComponent(pkg.name)}`}
-                  onClick={() =>
-                    trackEvent('package_select', { label: pkg.name, location: 'pm-packages' })
-                  }
-                  className="mt-6 inline-flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+            {PROPERTY_MANAGEMENT_PACKAGES.map((pkg) => {
+              const showAll = expandedPkgId === pkg.id;
+              const visibleInclusions = showAll ? pkg.inclusions : pkg.inclusions.slice(0, 4);
+              const hasMore = pkg.inclusions.length > 4;
+              return (
+                <div
+                  key={pkg.id}
+                  className="flex h-full flex-col justify-between border border-[#265E50] bg-[#0E2821] p-6 text-[#FFFFFF] transition-transform duration-200 active:scale-[0.985] sm:p-7"
                 >
-                  <span>{pkg.ctaLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            ))}
+                  <div>
+                    <h3 className="font-display text-2xl font-medium">{pkg.name}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#C2D6CD]">{pkg.tagline}</p>
+
+                    <ul className="mt-5 space-y-2 border-t border-[#265E50] pt-4">
+                      {visibleInclusions.map((inc) => (
+                        <li key={inc} className="flex items-start gap-2 text-xs sm:text-sm">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C2D6CD]" />
+                          <span>{inc}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {hasMore && (
+                      <button
+                        type="button"
+                        onClick={() => setExpandedPkgId(showAll ? null : pkg.id)}
+                        className="mt-3 font-mono-tech text-[10px] tracking-[0.14em] text-[#E8CFA9] uppercase underline-offset-4 hover:underline"
+                      >
+                        {showAll
+                          ? 'Show fewer'
+                          : `+ ${pkg.inclusions.length - 4} more inclusions`}
+                      </button>
+                    )}
+                  </div>
+
+                  <Link
+                    to={`/contact?tab=property-management&package=${encodeURIComponent(pkg.name)}`}
+                    onClick={() =>
+                      trackEvent('package_select', { label: pkg.name, location: 'pm-packages' })
+                    }
+                    className="mt-6 inline-flex w-full items-center justify-between border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#0E2821] uppercase transition-colors hover:bg-[#173F35] hover:text-[#FFFFFF]"
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              );
+            })}
           </StaggerGrid>
         </div>
       </section>

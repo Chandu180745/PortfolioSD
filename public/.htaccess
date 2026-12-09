@@ -20,8 +20,16 @@
     ExpiresByType image/jpeg "access plus 6 months"
     ExpiresByType image/png "access plus 6 months"
     ExpiresByType image/svg+xml "access plus 6 months"
-    ExpiresByType application/pdf "access plus 1 hour"
+    ExpiresByType application/pdf "access plus 0 seconds"
 </IfModule>
+
+<FilesMatch "\.pdf$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </IfModule>
+</FilesMatch>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On

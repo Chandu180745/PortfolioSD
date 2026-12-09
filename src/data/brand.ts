@@ -14,9 +14,9 @@ export const BRAND_DATA = {
     principles: [
       {
         number: '01',
-        title: 'Responsible Property Management',
+        title: 'Hassle-Free End-to-End Management',
         description:
-          'Structured oversight across inspections, maintenance coordination, tenancy administration, and documentation with owner approval at the centre.',
+          'Register once and sign the management agreement—SD Consulting takes full responsibility for inspections, maintenance, tenancy, rent collection, security deposits, and documentation.',
       },
       {
         number: '02',
@@ -39,13 +39,13 @@ export const BRAND_DATA = {
       label: 'PRIMARY DIVISION',
       title: 'PROPERTY MANAGEMENT',
       description:
-        'Complete property management and administrative coordination for residential, commercial and industrial properties.',
+        'Start-to-end property management after signing an agreement—handling rents, security deposits, tenants, upkeep, and reporting so owners enjoy effortless, hassle-free care.',
       ctaLabel: 'Explore Property Management',
       to: '/property-management',
       imageKey: 'divisionPm' as const,
       highlights: [
-        'Onboarding & Condition Assessment',
-        'Tenant Sourcing & Lease Administration',
+        'Agreement-Backed Effortless Handover',
+        'End-to-End Rent & Deposit Handling',
         'Supervised Repairs & Inspections',
         'NRI Remote Property Oversight',
       ],
@@ -86,28 +86,28 @@ export const BRAND_DATA = {
     },
   ],
   whyHighlights: [
-    'Owner-focused management',
-    'Supervised decision-making',
-    'Transparent financial records',
-    'Structured maintenance coordination',
+    'Register once, stay tension-free',
+    'Complete security & trust',
+    'Rent & deposits handled by SD',
+    'End-to-end maintenance care',
     'Documentation management',
     'Periodic property inspections',
-    'Clear reporting',
-    'Local coordination',
-    'Comprehensive property support',
+    'Clear monthly settlements',
+    'Local Hyderabad supervision',
+    'Hassle-free property handover',
   ],
   differentiators: [
     {
       code: '01',
       title: 'ONE POINT OF COORDINATION',
       description:
-        'Property-related requirements are organised through a structured management arrangement.',
+        'Register your property once and let SD Consulting handle every operational requirement seamlessly.',
     },
     {
       code: '02',
-      title: 'OWNER CONTROL',
+      title: 'SECURITY & TRUST',
       description:
-        'Important decisions and significant expenditure remain subject to owner approval.',
+        'Signed agreement, verified rent and deposit handling, and documented accountability so owners remain completely tension-free.',
     },
     {
       code: '03',
@@ -184,22 +184,22 @@ export const BRAND_DATA = {
     positioningSummary:
       'SD Consulting is an operational sole proprietorship based in Hyderabad, Telangana, delivering structured property management as its primary practice and real estate consultancy as its secondary practice.',
     promise:
-      'Property ownership involves responsibilities beyond the initial purchase. It requires regular attention, proper documentation, tenant coordination, financial tracking, maintenance, communication and informed decisions. SD Consulting brings these responsibilities together through an organised, owner-focused and transparent management practice.',
+      'Property ownership should bring peace of mind, not daily stress. Simply register your property with SD Consulting and sign the management agreement—we handle and maintain everything from start to end including rents, security deposits, tenants, inspections, and upkeep with complete security and trust.',
     pillars: [
-      'Responsibility',
-      'Transparency',
+      'Security & trust',
+      'Tension-free ownership',
       'Property protection',
-      'Owner control',
-      'Professional coordination',
+      'Hassle-free handover',
+      'End-to-end rent & deposits',
       'Structured reporting',
       'Informed property decisions',
       'Long-term property care',
     ],
     disclosures: [
       'SD Consulting operates in Hyderabad, Telangana, India as a dedicated sole proprietorship focused on property management and real estate consultancy.',
-      'Service scopes and fee terms are finalised individually after physical property assessment, ownership verification, and mutually agreed requirements.',
+      'Engagement begins with a formal signed management agreement tailored to the property, enabling owners to effortlessly hand over day-to-day responsibilities including rent, deposits, utilities, and upkeep.',
       'SD Consulting does not provide independent legal, tax, structural engineering, or regulated financial investment advice; qualified professionals should be engaged where statutory or legal verification is required.',
-      'No guaranteed returns, rental yields, capital appreciation, automatic vendor selection, or automated bank payout claims are made.',
+      'No speculative capital appreciation or guaranteed rental yield promises are made; all management and vendor execution is supervised directly by our team.',
     ],
   },
 } as const;

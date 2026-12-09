@@ -276,11 +276,11 @@ export const OwnerReportPreview: React.FC = () => {
               <div className="liquid-glass-sage p-4">
                 <div className="flex items-center gap-2 font-mono-tech text-[10px] font-medium tracking-[0.18em] text-[#173F35] uppercase">
                   <ShieldCheck className="h-4 w-4 text-[#173F35]" />
-                  <span>Deposit Custody</span>
+                  <span>Rent &amp; Deposit Handling</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[#173F35]">
-                  Security deposits remain directly with the property owner according to the agreed
-                  management and lease arrangement.
+                  Once the management agreement is signed, SD Consulting collects monthly rent and
+                  maintains security deposits end-to-end for hassle-free ownership.
                 </p>
               </div>
               <div className="liquid-glass-sage p-4">
@@ -296,11 +296,11 @@ export const OwnerReportPreview: React.FC = () => {
               <div className="liquid-glass-white p-4">
                 <div className="flex items-center gap-2 font-mono-tech text-[10px] font-medium tracking-[0.18em] text-[#173F35] uppercase">
                   <FileSpreadsheet className="h-4 w-4 text-[#173F35]" />
-                  <span>Manual Authorisation</span>
+                  <span>Scheduled Owner Settlement</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[#173F35]">
-                  Statements are reviewed and authorised before payout recording. SD Consulting does
-                  not claim automatic bank transfers or regulated payment services.
+                  Statements, supporting invoices, and net rental proceeds are reconciled and
+                  settled cleanly to the owner every month per the management agreement.
                 </p>
               </div>
             </motion.div>

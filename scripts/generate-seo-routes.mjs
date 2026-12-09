@@ -18,7 +18,7 @@ const ROUTE_SEO = [
     route: 'about',
     title: 'About SD Consulting | Supervised Property Stewardship — Hyderabad',
     description:
-      'Learn about SD Consulting in Hyderabad—an owner-first property management & consultancy sole proprietorship built on transparency, documentation, and owner control.',
+      'Learn about SD Consulting in Hyderabad—a trusted property management & consultancy sole proprietorship offering tension-free ownership through security, transparency, and end-to-end care.',
     canonical: `${SITE_URL}/about`,
     crumbName: 'About SD Consulting',
     schemaType: 'AboutPage',
@@ -35,12 +35,12 @@ const ROUTE_SEO = [
       {
         question: 'How does SD Consulting coordinate property maintenance for NRI owners in Hyderabad?',
         answer:
-          'Every repair begins with an on-site check and a written cost estimate sent to the owner for approval before execution. SD Consulting staff manually supervise local vendors and provide before-and-after photographic verification once completed.',
+          'Once you register your property and sign the management agreement, SD Consulting handles all repairs and preventive upkeep end-to-end. Our staff inspect the issue, audit fair estimates, supervise vetted local vendors manually, and share before-and-after photographic proof with clean invoices—so you stay completely tension-free.',
       },
       {
-        question: 'Who holds tenant security deposits and collects rent?',
+        question: 'How does SD Consulting handle rent collection, security deposits, and overall property care?',
         answer:
-          'Property owners retain 100% authority and direct custody over security deposits. Rent receipts, utility checks, and owner-approved expenses are reconciled monthly in clean itemised statements.',
+          'Everything starts by registering with SD Consulting and signing a clear management agreement. From start to end, SD Consulting handles everything hassle-free—collecting and maintaining monthly rents, holding and managing security deposits, coordinating tenants, utilities, and upkeep, and transferring reconciled net settlements to the owner every month.',
       },
       {
         question: 'Which types of properties are covered under property management?',

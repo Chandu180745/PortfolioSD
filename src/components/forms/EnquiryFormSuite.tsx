@@ -173,7 +173,7 @@ const PM_SCOPE_MODULES: Record<AssetSectorId, readonly string[]> = {
   residential: [
     'Periodic Photo Inspections',
     'Tenant Sourcing & Screening',
-    'Rent & Receipt Ledger',
+    'Rent, Deposits & Net Settlement',
     'Approved Repair Supervision',
     'Move-In / Exit Handover Audit',
     'Utility & Society Coordination',
@@ -323,7 +323,7 @@ async function postJsonRelay(
 const fieldLabelClass =
   'mb-1.5 block font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#173F35] uppercase';
 const fieldInputClass =
-  'w-full border border-[#173F35]/25 bg-[#F4F8F6] px-4 py-3 text-sm text-[#0E2821] placeholder:text-[#265E50]/55 transition-colors focus:border-[#0E2821] focus:bg-[#FFFFFF] focus:outline-none';
+  'w-full border border-[#173F35]/25 bg-[#F4F8F6] px-4 py-3 text-base text-[#0E2821] placeholder:text-[#265E50]/55 transition-colors focus:border-[#0E2821] focus:bg-[#FFFFFF] focus:outline-none sm:text-sm';
 
 export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   activeTab,

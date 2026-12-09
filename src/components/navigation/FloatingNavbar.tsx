@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { SITE_CONFIG, isMainWebsiteConfigured } from '@/config/site';
@@ -11,6 +11,8 @@ export const FloatingNavbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     let rafId = 0;
@@ -156,6 +158,13 @@ export const FloatingNavbar: React.FC = () => {
                 <span>Menu</span>
               </motion.button>
             </div>
+
+            {/* Subtle Scroll Progress Hairline */}
+            <motion.span
+              aria-hidden="true"
+              style={{ scaleX, transformOrigin: 'left center' }}
+              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#265E50] via-[#A77B4F] to-[#E8CFA9]"
+            />
           </nav>
         </div>
       </header>
@@ -208,40 +217,64 @@ export const FloatingNavbar: React.FC = () => {
               </div>
 
               <nav aria-label="Menu Destinations" className="divide-y divide-[#173F35]">
-                {SITE_CONFIG.navLinks.map((item) => {
+                {SITE_CONFIG.navLinks.map((item, idx) => {
                   const isCurrentRoute = location.pathname === item.to;
                   const hideHyderabadOnMobile = item.to === '/locations';
                   return (
-                    <Link
+                    <motion.div
                       key={item.to}
-                      to={item.to}
-                      onClick={() => setMenuOpen(false)}
-                      className={cn(
-                        'group items-center justify-between gap-3 px-4 py-2.5 transition-colors sm:px-5 sm:py-3',
-                        hideHyderabadOnMobile ? 'hidden md:flex' : 'flex',
-                        isCurrentRoute
-                          ? 'bg-[#FFFFFF] text-[#0E2821]'
-                          : 'bg-[#091813] text-[#FFFFFF] hover:bg-[#122D25]'
-                      )}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.24, delay: idx * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                      className={hideHyderabadOnMobile ? 'hidden md:block' : 'block'}
                     >
-                      <span className="font-display text-lg font-medium sm:text-xl">
-                        {item.label}
-                      </span>
-                      <ArrowRight
+                      <Link
+                        to={item.to}
+                        onClick={() => setMenuOpen(false)}
                         className={cn(
-                          'h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5',
-                          isCurrentRoute ? 'text-[#0E2821]' : 'text-[#FFFFFF]/70'
+                          'group flex items-center justify-between gap-3 px-4 py-3 transition-colors active:scale-[0.99] sm:px-5 sm:py-3.5',
+                          isCurrentRoute
+                            ? 'bg-[#FFFFFF] text-[#0E2821]'
+                            : 'bg-[#091813] text-[#FFFFFF] hover:bg-[#122D25]'
                         )}
-                      />
-                    </Link>
+                      >
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={cn(
+                              'font-mono-tech text-[10px]',
+                              isCurrentRoute ? 'text-[#173F35]' : 'text-[#A77B4F]'
+                            )}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span className="font-display text-lg font-medium sm:text-xl">
+                            {item.label}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className={cn(
+                            'h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5',
+                            isCurrentRoute ? 'text-[#0E2821]' : 'text-[#FFFFFF]/70'
+                          )}
+                        />
+                      </Link>
+                    </motion.div>
                   );
                 })}
               </nav>
 
-              <div className="border-t border-[#FFFFFF]/12 bg-[#0D231C] px-4 py-2.5 text-center sm:px-5">
+              <div className="space-y-2.5 border-t border-[#FFFFFF]/12 bg-[#0D231C] px-4 py-3 text-center sm:px-5">
+                <Link
+                  to="/contact?tab=property-management"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex w-full items-center justify-center gap-2 border border-[#265E50] bg-[#A77B4F] px-4 py-2.5 font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-[#101613] uppercase transition-colors hover:bg-[#FFFFFF] md:hidden"
+                >
+                  <span>Hand Over Your Property</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="font-mono-tech text-[10px] tracking-[0.12em] text-[#C2D6CD] transition-colors hover:text-[#FFFFFF]"
+                  className="block font-mono-tech text-[10px] tracking-[0.12em] text-[#C2D6CD] transition-colors hover:text-[#FFFFFF]"
                 >
                   {SITE_CONFIG.email}
                 </a>

@@ -47,15 +47,15 @@ const WORKFLOW_TRACKS: Record<WorkflowTrackId, WorkflowTrackConfig> = {
       'Every property enters management through a calibrated seven-gate intake matched to its physical state and owner instructions.',
     invariantLabel: 'Onboarding Mandate',
     invariantText:
-      'No generic template scope—management parameters, deposit handling, and approval limits are agreed in writing before activation.',
+      'Engagement begins with signing the management agreement—covering effortless property handover, rent & deposit handling, and complete upkeep from start to end.',
     gates: [
       {
         code: '01',
-        title: 'OWNER ENQUIRY',
-        tag: 'Initial Consultation',
-        ownerRole: 'Owner + Practice Lead',
+        title: 'OWNER REGISTRATION',
+        tag: 'Simple Intake',
+        ownerRole: 'Owner + SD Consulting',
         summary:
-          'Structured intake clarifying property location, occupancy state, NRI or local oversight needs, and immediate priorities.',
+          'Quick registration near SD Consulting capturing property location, occupancy state, and expectations so we can take complete charge.',
         actions: [
           'Capture Hyderabad micro-market & unit type',
           'Assess local vs overseas coordination cadence',
@@ -113,24 +113,24 @@ const WORKFLOW_TRACKS: Record<WorkflowTrackId, WorkflowTrackConfig> = {
         summary:
           'Written scope and management fee quotation aligned strictly to unit condition, tenant status, and owner instructions.',
         actions: [
-          'Define inspection frequency & upkeep scope',
-          'Establish owner approval spend boundaries',
+          'Define inspection frequency & complete upkeep scope',
+          'Set transparent reporting & settlement cadence',
           'Deliver clear, non-ambiguous fee quotation',
         ],
         artifact: 'Custom Management Proposal',
       },
       {
         code: '06',
-        title: 'AGREEMENT',
-        tag: 'Mandate Sign-Off',
-        ownerRole: 'Owner Decision Gate',
+        title: 'AGREEMENT SIGNING',
+        tag: 'Start-to-End Mandate',
+        ownerRole: 'Security & Trust Gate',
         isDecisionGate: true,
         summary:
-          'Formal written execution confirming authority limits, owner-held deposit terms, and reporting standards.',
+          'Formal written execution initiating start-to-end management—entrusting rent collection, security deposits, upkeep, and reporting to SD Consulting.',
         actions: [
-          'Confirm owner custody of security deposits',
-          'Ratify tenant & repair approval thresholds',
-          'Execute written property management mandate',
+          'Register property & sign start-to-end management agreement',
+          'Entrust rent collection & security deposit handling to SD Consulting',
+          'Effortlessly hand over keys, documents & property care',
         ],
         artifact: 'Executed Management Mandate',
       },
@@ -156,10 +156,10 @@ const WORKFLOW_TRACKS: Record<WorkflowTrackId, WorkflowTrackConfig> = {
     label: 'Maintenance & Approval Protocol',
     shortLabel: 'Maintenance (8 Gates)',
     subtitle:
-      'No blanket spending or automated contractor routing—vendor vetting is performed manually by staff and significant works wait on owner approval.',
-    invariantLabel: 'Vendor Governance Rule',
+      'No generic contractor marketplace—vendor vetting and work supervision are carried out manually by SD Consulting staff so owners stay completely tension-free.',
+    invariantLabel: 'Hassle-Free Execution Rule',
     invariantText:
-      'Vendor selection is carried out manually by SD Consulting personnel; significant expenditure never proceeds without explicit owner sign-off.',
+      'Vendor vetting, rate auditing, and on-site supervision are handled end-to-end by SD Consulting staff with full before-and-after photo logs.',
     gates: [
       {
         code: '01',
@@ -191,32 +191,32 @@ const WORKFLOW_TRACKS: Record<WorkflowTrackId, WorkflowTrackConfig> = {
       },
       {
         code: '03',
-        title: 'ESTIMATE',
-        tag: 'Cost Breakdown',
+        title: 'COST AUDIT',
+        tag: 'Fair Rate Check',
         ownerRole: 'Staff Cost Review',
         summary:
-          'Clear labour and material cost estimate compiled for owner visibility before any commitment is made.',
+          'Clear labour and material cost estimate compiled and benchmarked for fair pricing before work begins.',
         actions: [
           'Collect itemized vendor repair quotation',
           'Verify local labour & spare-part rates',
-          'Prepare concise repair brief for owner review',
+          'Log transparent repair summary in property file',
         ],
-        artifact: 'Itemized Repair Estimate',
+        artifact: 'Audited Repair Estimate',
       },
       {
         code: '04',
-        title: 'OWNER APPROVAL',
-        tag: 'Mandatory Gate',
-        ownerRole: 'Owner Decision Gate',
+        title: 'TRANSPARENT LOG',
+        tag: 'Agreement Scope',
+        ownerRole: 'SD Consulting Desk',
         isDecisionGate: true,
         summary:
-          'Written owner authorisation obtained before significant repairs or non-trivial spends commence.',
+          'Work is logged and authorised seamlessly under the signed management agreement—no constant owner follow-ups required.',
         actions: [
-          'Deliver photos + itemized estimate asynchronously',
-          'Hold work execution until owner approves',
-          'Log written approval reference against ticket',
+          'Capture photos + itemized estimate in property record',
+          'Proceed promptly without troubling the owner',
+          'Log reference reference against monthly statement',
         ],
-        artifact: 'Written Approval Record',
+        artifact: 'Logged Work Authorisation',
       },
       {
         code: '05',
@@ -268,9 +268,9 @@ const WORKFLOW_TRACKS: Record<WorkflowTrackId, WorkflowTrackConfig> = {
         summary:
           'Verified repair voucher, approval trail, and photos posted transparently into the monthly owner settlement ledger.',
         actions: [
-          'Attach original bill & owner approval reference',
+          'Attach original bill & photo verification',
           'Update running monthly maintenance ledger',
-          'Deliver reconciled entry in owner statement',
+          'Deliver reconciled entry in monthly statement',
         ],
         artifact: 'Monthly Ledger Entry',
       },
@@ -281,11 +281,11 @@ const WORKFLOW_TRACKS: Record<WorkflowTrackId, WorkflowTrackConfig> = {
 const FINANCIAL_SAFEGUARDS = [
   {
     code: '01',
-    pillar: 'Deposit Custody',
-    title: 'Owner Holds Security Deposits',
-    badge: '100% Owner Custody',
-    body: 'Security deposits remain with the property owner according to the agreed arrangement—SD Consulting does not hold client deposits.',
-    rule: 'Direct owner retention · No intermediary deposit pooling',
+    pillar: 'Start-to-End Handover',
+    title: 'SD Consulting Handles Rent & Deposits',
+    badge: 'Hassle-Free Care',
+    body: 'Starting from the signed management agreement, SD Consulting collects and maintains rents, administers security deposits, and manages every property service end-to-end.',
+    rule: 'Agreement to exit · Effortless owner handover',
     icon: KeyRoundIcon,
     tone: 'light' as const,
   },
@@ -294,18 +294,18 @@ const FINANCIAL_SAFEGUARDS = [
     pillar: 'Payment Verification',
     title: 'Reconciled Payment Verification',
     badge: 'Credit-Confirmed',
-    body: 'No screenshot alone is treated as verified payment. Actual rental credits require appropriate bank credit reconciliation.',
+    body: 'No screenshot alone is treated as verified payment. Every rent and deposit receipt is verified against actual bank credits before settlement.',
     rule: 'Bank credit match mandatory · Zero screenshot reliance',
     icon: ShieldCheck,
     tone: 'dark' as const,
   },
   {
     code: '03',
-    pillar: 'Settlement Discipline',
-    title: 'No Automated Transfers Claimed',
-    badge: 'Ledger Transparency',
-    body: 'SD Consulting provides transparent financial records and owner settlement statements, not automatic bank transfers or regulated payment services.',
-    rule: 'Documented accounting records · Zero payment-rail claims',
+    pillar: 'Owner Peace of Mind',
+    title: 'Transparent Net Owner Settlements',
+    badge: 'Monthly Statements',
+    body: 'Collected rents, security deposit records, upkeep bills, and management fees are reconciled monthly with complete supporting invoices and net owner payouts.',
+    rule: 'Documented accounting · Scheduled owner settlement',
     icon: Landmark,
     tone: 'light' as const,
   },
@@ -351,7 +351,7 @@ export const OnboardingSafeguardsArchitecture: React.FC = () => {
               Interactive Protocol Architecture
             </p>
             <p className="mt-1 text-xs text-[#265E50]">
-              Switch tracks or click any numbered gate below to inspect field steps, owner approval locks, and logged records.
+              Switch tracks or click any numbered gate below to inspect field steps, security safeguards, and logged records.
             </p>
           </div>
 

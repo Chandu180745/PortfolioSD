@@ -191,19 +191,19 @@ export const RealEstateConsultancyPage: React.FC = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="fixed inset-0 z-[120] flex items-center justify-center bg-[#081612]/82 px-4 py-8 backdrop-blur-sm md:hidden"
+                    className="fixed inset-0 z-[120] flex items-end justify-center bg-[#081612]/82 px-3 pt-10 pb-3 backdrop-blur-sm sm:items-center sm:px-4 sm:py-8 md:hidden"
                     onClick={() => setMobileModalDivisionId(null)}
                   >
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.94, y: 18 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.96, y: 14 }}
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      initial={{ opacity: 0, y: 42, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 36, scale: 0.98 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                       role="dialog"
                       aria-modal="true"
                       aria-label={mobileModalDivision.title}
                       onClick={(e) => e.stopPropagation()}
-                      className="relative flex max-h-[calc(100dvh-4rem)] w-full max-w-lg flex-col overflow-hidden border border-[#FFFFFF]/25 bg-[#FFFFFF] shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
+                      className="relative flex max-h-[calc(100dvh-3.5rem)] w-full max-w-lg flex-col overflow-hidden border border-[#FFFFFF]/25 bg-[#FFFFFF] shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
                     >
                       {/* Fixed Top Header with Close Button */}
                       <div className="flex items-start justify-between gap-3 border-b border-[#173F35]/20 bg-[#0E2821] px-5 py-4 text-[#FFFFFF]">
@@ -480,13 +480,28 @@ export const RealEstateConsultancyPage: React.FC = () => {
                   type="button"
                   onClick={() => setActiveProcessIdx(idx)}
                   className={cn(
-                    'border p-4 text-left transition-colors',
+                    'relative overflow-hidden border p-4 text-left transition-colors active:scale-[0.98]',
                     active
-                      ? 'border-[#173F35] bg-[#173F35] text-[#FFFFFF]'
+                      ? 'border-[#173F35] text-[#FFFFFF]'
                       : 'border-[#173F35]/25 bg-[#F4F8F6] text-[#0E2821] hover:border-[#173F35]'
                   )}
                 >
-                  <p className="font-mono-tech text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  {active && (
+                    <motion.span
+                      layoutId="consultancy-process-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 bg-[#173F35]"
+                    />
+                  )}
+                  <span
+                    className={cn(
+                      'relative z-10 block font-mono-tech text-[9px] font-semibold tracking-[0.16em]',
+                      active ? 'text-[#E8CFA9]' : 'text-[#A77B4F]'
+                    )}
+                  >
+                    {item.step}
+                  </span>
+                  <p className="relative z-10 mt-1 font-mono-tech text-[11px] font-semibold tracking-[0.14em] uppercase">
                     {item.title}
                   </p>
                 </button>
@@ -494,24 +509,36 @@ export const RealEstateConsultancyPage: React.FC = () => {
             })}
           </div>
 
-          <div className="mt-5 flex flex-col items-start justify-between gap-4 border border-[#173F35] bg-[#F4F8F6] p-6 sm:flex-row sm:items-center">
-            <div>
-              <h3 className="font-display text-2xl font-medium text-[#0E2821]">
-                {activeStep.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#173F35]">
-                {activeStep.description}
-              </p>
-            </div>
-
-            <Link
-              to="/contact?tab=consultancy"
-              className="inline-flex shrink-0 items-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeStep.step}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 flex flex-col items-start justify-between gap-4 border border-[#173F35] bg-[#F4F8F6] p-6 sm:flex-row sm:items-center"
             >
-              <span>Discuss Requirements</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+              <div>
+                <span className="font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-[#A77B4F] uppercase">
+                  Stage {activeStep.step} / 0{CONSULTANCY_PROCESS_STEPS.length}
+                </span>
+                <h3 className="mt-1 font-display text-2xl font-medium text-[#0E2821]">
+                  {activeStep.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#173F35]">
+                  {activeStep.description}
+                </p>
+              </div>
+
+              <Link
+                to="/contact?tab=consultancy"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-2 border border-[#173F35] bg-[#173F35] px-5 py-3 text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35] sm:w-auto"
+              >
+                <span>Discuss Requirements</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 

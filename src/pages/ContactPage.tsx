@@ -218,7 +218,7 @@ export const ContactPage: React.FC = () => {
                 role="dialog"
                 aria-modal="true"
                 aria-label={`${activeMobileOption.label} Form`}
-                className="fixed inset-0 z-[100] flex items-center justify-center bg-[#030A07]/85 px-4 py-12 backdrop-blur-md md:hidden"
+                className="fixed inset-0 z-[100] flex items-end justify-center bg-[#030A07]/85 px-3 pt-12 pb-3 backdrop-blur-md sm:items-center sm:px-4 sm:py-12 md:hidden"
                 onClick={(e) => {
                   if (e.target === e.currentTarget) {
                     setMobileModalTab(null);
@@ -226,11 +226,11 @@ export const ContactPage: React.FC = () => {
                 }}
               >
                 <motion.div
-                  initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 40, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 16, scale: 0.96 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                  className="flex max-h-[calc(100dvh-6rem)] w-full max-w-lg flex-col overflow-hidden border border-[#265E50] bg-[#FFFFFF] shadow-[0_32px_90px_rgba(0,0,0,0.88)]"
+                  exit={{ opacity: 0, y: 32, scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 340, damping: 30 }}
+                  className="flex max-h-[calc(100dvh-4rem)] w-full max-w-lg flex-col overflow-hidden border border-[#265E50] bg-[#FFFFFF] shadow-[0_32px_90px_rgba(0,0,0,0.88)]"
                 >
                   <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#265E50] bg-[#0F231C] px-4 py-3 text-[#FFFFFF]">
                     <h2 className="truncate font-display text-xl font-medium text-[#FFFFFF]">

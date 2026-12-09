@@ -115,7 +115,7 @@ export const PROPERTY_CATEGORIES_DATA: PropertyCategoryItem[] = [
     title: 'Industrial Properties & Manufacturing Premises',
     shortDescription: 'Industrial sheds, manufacturing premises, and industrial plots.',
     description:
-      'Administrative oversight, documentation tracking, and owner-approved maintenance coordination. Specialist safety and statutory inspections require qualified professionals.',
+      'Administrative oversight, documentation tracking, and supervised maintenance coordination. Specialist safety and statutory inspections require qualified professionals.',
     managementAvailable: 'Periodic inspections, documentation tracking, utility & vendor coordination.',
     consultancyAvailable: 'Industrial corridor comparison, site evaluation, and transaction support.',
     imageKey: 'industrialWarehouse',

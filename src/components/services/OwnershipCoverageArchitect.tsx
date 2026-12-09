@@ -60,28 +60,28 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
     stages: [
       {
         stageCode: 'STAGE 01',
-        stageTitle: 'Onboarding & Tenant Vetting',
-        ownerGate: 'Owner Final Tenant Selection',
+        stageTitle: 'Registration & Tenant Vetting',
+        ownerGate: 'Signed Agreement & Handover',
         actions: [
-          'Physical condition walkthrough with photo baseline & key count',
-          'Authorised rental promotion, applicant screening & document intake',
+          'Simple registration near SD Consulting with physical walkthrough & key count',
+          'End-to-end rental promotion, applicant screening & verified onboarding',
         ],
         output: 'Baseline Inspection Dossier',
       },
       {
         stageCode: 'STAGE 02',
         stageTitle: 'Occupancy, Rent & Maintenance',
-        ownerGate: 'Written Spend Sign-Off',
+        ownerGate: 'Hassle-Free SD Supervision',
         actions: [
-          'Rent tracking reconciled against bank credits & society billing coordination',
-          'Manual staff vendor vetting for approved plumbing, electrical & wet-area work',
+          'Rent collection, deposit handling & society billing managed end-to-end',
+          'Manual staff vendor vetting for plumbing, electrical & wet-area upkeep',
         ],
         output: 'Reconciled Monthly Owner Statement',
       },
       {
         stageCode: 'STAGE 03',
         stageTitle: 'Renewal, Readiness & Exit',
-        ownerGate: 'Owner Deposit Custody',
+        ownerGate: 'SD Consulting Deposit Settlement',
         actions: [
           'Escalation notice tracking, lease renewal terms & vacant unit readiness checks',
           'Move-out dilapidation verification comparing condition against entry log',
@@ -90,7 +90,7 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
       },
     ],
     boundaryNote:
-      'Tailored for single apartments, villas, multi-property portfolios, and overseas NRI owners—with security deposits held by the owner.',
+      'Tailored for single apartments, villas, multi-property portfolios, and overseas NRI owners—with SD Consulting handling rent, deposits, and complete upkeep from agreement signing onwards.',
   },
   {
     id: 'commercial',
@@ -113,7 +113,7 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
       {
         stageCode: 'STAGE 01',
         stageTitle: 'Lease Readiness & Space Positioning',
-        ownerGate: 'Owner Commercial Terms Sign-Off',
+        ownerGate: 'Signed Commercial Mandate',
         actions: [
           'Warm-shell vs fitted state audit, CAM structure capture & statutory ID logging',
           'Requirement-led tenant search or acquisition comparison across corridors',
@@ -123,7 +123,7 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
       {
         stageCode: 'STAGE 02',
         stageTitle: 'Escalations, CAM & MEP Checks',
-        ownerGate: 'Owner Approval On AMC / Capital Work',
+        ownerGate: 'Supervised MEP & Upkeep',
         actions: [
           'Periodic site visits covering HVAC ducting, common areas & utility reconciliation',
           'Automated lock-in, rent escalation & renewal calendar milestone alerts',
@@ -133,9 +133,9 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
       {
         stageCode: 'STAGE 03',
         stageTitle: 'Reinstatement & Portfolio Pivot',
-        ownerGate: 'Owner Settlement Determination',
+        ownerGate: 'SD Consulting Settlement',
         actions: [
-          'Fit-out alteration checks upon tenant exit before owner deposit settlement',
+          'Fit-out alteration checks upon tenant exit prior to SD Consulting deposit settlement',
           'Repositioning consultancy between hold, re-leasing, or disposition',
         ],
         output: 'Exit Dilapidation Report',
@@ -164,7 +164,7 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
       {
         stageCode: 'STAGE 01',
         stageTitle: 'Facility Intake & Corridor Screening',
-        ownerGate: 'Owner Scope Confirmation',
+        ownerGate: 'Signed Facility Mandate',
         actions: [
           'Documentation collection covering occupancy permits, sheds & power-load records',
           'Location, road-access & warehouse requirement shortlisting for lease/acquisition',
@@ -177,14 +177,14 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
         ownerGate: 'Specialist Certification When Required',
         actions: [
           'Scheduled visual checks on roofing sheets, drainage, shutters & perimeter gates',
-          'Itemized civil maintenance estimation submitted for owner approval',
+          'Itemized civil maintenance estimation logged and supervised by SD Consulting',
         ],
         output: 'Site Observation & Bill Trail',
       },
       {
         stageCode: 'STAGE 03',
         stageTitle: 'Industrial Handover & Renewal',
-        ownerGate: 'Owner Reinstatement Decision',
+        ownerGate: 'Tension-Free Exit Handling',
         actions: [
           'Flooring, bay doors & transformer bay condition documented at lease end',
           'Renewal escalation or replacement industrial tenant search coordination',
@@ -230,7 +230,7 @@ const SECTOR_SPECS: readonly SectorCoverageSpec[] = [
       {
         stageCode: 'STAGE 03',
         stageTitle: 'Long-Term Hold Or Disposition',
-        ownerGate: 'Owner Decision Authority',
+        ownerGate: 'Transparent Hold / Exit',
         actions: [
           'Periodic holding-suitability discussion as surrounding infrastructure matures',
           'Buyer walkthrough coordination & transaction milestone support if divesting',
