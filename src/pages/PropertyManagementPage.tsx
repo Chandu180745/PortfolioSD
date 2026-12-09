@@ -164,47 +164,6 @@ export const PropertyManagementPage: React.FC = () => {
         </div>
       </section>
 
-      {/* START-TO-END EFFORTLESS HANDOVER PROMISE */}
-      <section className="border-b border-[#173F35]/20 bg-[#F4F0E6] py-10 sm:py-12">
-        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
-            {[
-              {
-                step: '01 / REGISTER & SIGN AGREEMENT',
-                title: 'Simple Registration',
-                detail:
-                  'Register your property once near SD Consulting and sign a clear start-to-end management agreement.',
-              },
-              {
-                step: '02 / EFFORTLESS HANDOVER',
-                title: 'Stay Tension-Free',
-                detail:
-                  'Hand over keys and documents effortlessly—no tenant follow-ups, repair worries, or daily headaches.',
-              },
-              {
-                step: '03 / SECURITY & TRUST',
-                title: 'SD Consulting Handles All',
-                detail:
-                  'We maintain rents, handle security deposits, supervise upkeep, and remit clean monthly settlements with full trust.',
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className="border border-[#173F35]/25 bg-[#FFFFFF] p-4 transition-transform duration-200 active:scale-[0.99] sm:p-5"
-              >
-                <span className="font-mono-tech text-[9px] font-semibold tracking-[0.18em] text-[#A77B4F] uppercase">
-                  {item.step}
-                </span>
-                <h2 className="mt-1.5 font-display text-xl font-medium text-[#0E2821] sm:text-2xl">
-                  {item.title}
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#173F35]">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* DEDICATED VALUE-ADD VERTICAL: ASSET ENHANCEMENT (Minimalist & Mobile-First) */}
       <section
         id="asset-enhancement"

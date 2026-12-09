@@ -138,15 +138,6 @@ export const HomePage: React.FC = () => {
         />
 
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 md:hidden">
-            <p className="font-mono-tech text-[10px] tracking-[0.2em] text-[#E8CFA9] uppercase">
-              01 / Practice Divisions
-            </p>
-            <h2 className="mt-1.5 font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#F4F0E6]">
-              PROPERTY MANAGEMENT FIRST. CONSULTANCY ALONGSIDE.
-            </h2>
-          </div>
-
           <div className="hidden md:block">
             <SectionHeader
               index="02"
@@ -261,23 +252,17 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-7">
               <StaggerGrid
                 stagger={0.04}
-                className="grid grid-cols-2 gap-2.5 lg:grid-cols-3 lg:gap-3"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
-                {BRAND_DATA.whyHighlights.map((highlight, idx) => {
-                  const isLast = idx === BRAND_DATA.whyHighlights.length - 1;
-                  return (
-                    <div
-                      key={highlight}
-                      className={cn(
-                        'flex h-full items-start gap-2 border border-[#265E50] bg-[#0D1E18] p-3.5 text-xs text-[#F4F0E6] transition-transform duration-200 active:scale-[0.985] sm:p-4 sm:text-sm',
-                        isLast && 'col-span-2 lg:col-span-1'
-                      )}
-                    >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A77B4F] sm:h-4 sm:w-4 sm:text-[#C2D6CD]" />
-                      <span>{highlight}</span>
-                    </div>
-                  );
-                })}
+                {BRAND_DATA.whyHighlights.map((highlight) => (
+                  <div
+                    key={highlight}
+                    className="flex h-full items-start gap-2.5 border border-[#265E50] bg-[#0D1E18] p-4 text-sm text-[#F4F0E6] transition-transform duration-200 active:scale-[0.985]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C2D6CD]" />
+                    <span>{highlight}</span>
+                  </div>
+                ))}
               </StaggerGrid>
             </div>
           </div>
