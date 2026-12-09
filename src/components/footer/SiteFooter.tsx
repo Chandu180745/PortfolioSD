@@ -195,7 +195,7 @@ export const SiteFooter: React.FC = () => {
 
             className="inline-flex min-h-[36px] items-center gap-1.5 border border-[#265E50] bg-[#173F35] px-3.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0E2821]"
           >
-            <span></span>
+            <span>BACK TO TOP</span>
             <ArrowUp className="h-3 w-3" />
           </motion.button>
         </div>

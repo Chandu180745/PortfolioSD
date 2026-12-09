@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { PROPERTY_MANAGEMENT_SERVICES } from '@/data/propertyManagement';
+import { ARCHITECTURAL_IMAGES } from '@/assets/images';
 import { cn } from '@/lib/utils';
 
 const SERVICE_FILTERS = [
@@ -90,10 +91,11 @@ export const InteractiveServiceExplorer: React.FC = () => {
         })}
       </div>
 
-      {/* Inline Dropdown Accordion Modules */}
+      {/* Inline Dropdown Accordion Modules with Architectural Imagery */}
       <div className="divide-y divide-[#173F35]/20 border border-[#173F35] bg-[#FFFFFF]">
         {visibleServices.map((service) => {
           const isOpen = openId === service.id;
+          const img = ARCHITECTURAL_IMAGES[service.imageKey];
           return (
             <div key={service.id} id={service.id}>
               <button
@@ -138,37 +140,50 @@ export const InteractiveServiceExplorer: React.FC = () => {
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden border-t border-[#173F35]/20 bg-[#F4F8F6]"
                   >
-                    <div className="space-y-5 p-5 sm:p-6">
-                      <p className="text-sm leading-relaxed text-[#173F35]">
-                        {service.description}
-                      </p>
-
-                      <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-                        {service.services.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs text-[#0E2821] sm:text-sm"
-                          >
-                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {service.importantNotes && service.importantNotes.length > 0 && (
-                        <div className="border-l-2 border-[#173F35] bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#173F35]">
-                          {service.importantNotes[0]}
+                    <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-12">
+                      <div className="lg:col-span-4">
+                        <div className="overflow-hidden border border-[#173F35] bg-[#0E2821]">
+                          <img
+                            src={img.src}
+                            alt={img.alt}
+                            loading="lazy"
+                            className="aspect-[16/10] w-full object-cover"
+                          />
                         </div>
-                      )}
+                      </div>
 
-                      <div className="pt-1">
-                        <Link
-                          to={service.ctaTo}
-                          className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
-                        >
-                          <span>{service.ctaLabel}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
+                      <div className="space-y-4 lg:col-span-8">
+                        <p className="text-sm leading-relaxed text-[#173F35]">
+                          {service.description}
+                        </p>
+
+                        <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+                          {service.services.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2 text-xs text-[#0E2821] sm:text-sm"
+                            >
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#173F35]" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {service.importantNotes && service.importantNotes.length > 0 && (
+                          <div className="border-l-2 border-[#173F35] bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#173F35]">
+                            {service.importantNotes[0]}
+                          </div>
+                        )}
+
+                        <div className="pt-1">
+                          <Link
+                            to={service.ctaTo}
+                            className="inline-flex items-center gap-2 border border-[#173F35] bg-[#173F35] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
+                          >
+                            <span>{service.ctaLabel}</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </motion.div>

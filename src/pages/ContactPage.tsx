@@ -8,7 +8,12 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { cn } from '@/lib/utils';
 import type { EnquiryTab } from '@/types';
 
-const VALID_TABS: EnquiryTab[] = ['general', 'property-management', 'consultancy'];
+const VALID_TABS: EnquiryTab[] = [
+  'general',
+  'property-management',
+  'consultancy',
+  'asset-enhancement',
+];
 
 const FORM_OPTIONS: {
   id: EnquiryTab;
@@ -29,6 +34,11 @@ const FORM_OPTIONS: {
     id: 'consultancy',
     label: 'Real Estate Consultancy',
     subtitle: 'Buying, selling & leasing advisory',
+  },
+  {
+    id: 'asset-enhancement',
+    label: 'Asset Enhancement',
+    subtitle: 'Property improvement, valuation & cash-flow growth',
   },
 ];
 
@@ -99,7 +109,7 @@ export const ContactPage: React.FC = () => {
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-[#C2D6CD]">
             Select an enquiry form below. All briefs are sent directly to{' '}
-            <span className="text-[#FFFFFF]">sdconsultingadvisory@gmail.com</span>.
+            <span className="text-[#FFFFFF]">SD Consulting Firm</span>.
           </p>
         </div>
 
@@ -129,7 +139,7 @@ export const ContactPage: React.FC = () => {
           <div
             role="tablist"
             aria-label="Enquiry Form Options"
-            className="grid grid-cols-3 border-b border-[#173F35]/15 bg-[#0F231C]"
+            className="grid grid-cols-2 border-b border-[#173F35]/15 bg-[#0F231C] lg:grid-cols-4"
           >
             {FORM_OPTIONS.map((option) => {
               const selected = activeTab === option.id;

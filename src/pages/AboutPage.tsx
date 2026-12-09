@@ -56,7 +56,6 @@ export const AboutPage: React.FC = () => {
   const [activeLensIdx, setActiveLensIdx] = useState<number>(0);
   const [activeDiffIdx, setActiveDiffIdx] = useState<number>(0);
 
-  const activeLens = ABOUT_LENSES[activeLensIdx] ?? ABOUT_LENSES[0];
   const activeDiff = BRAND_DATA.differentiators[activeDiffIdx] ?? BRAND_DATA.differentiators[0];
 
   const stepPrinciple = (delta: number) => {
@@ -69,71 +68,88 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div className="bg-[#FFFFFF] text-[#0E2821]">
-      {/* MINIMALISTIC ARCHITECTURAL HERO: STRUCTURED STEWARDSHIP FOR MODERN OWNERSHIP */}
-      <section className="relative overflow-hidden border-b border-[#265E50] bg-[#0B1410] pt-28 pb-14 text-[#F4F0E6] sm:pt-36 sm:pb-20">
+      {/* CREATIVE ARCHITECTURAL OPENING: STRUCTURED STEWARDSHIP FOR MODERN OWNERSHIP */}
+      <section className="relative overflow-hidden border-b border-[#265E50] bg-[#0B1410] pt-28 pb-16 text-[#F4F0E6] sm:pt-36 sm:pb-22">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 20% 20%, rgba(23, 63, 53, 0.45) 0%, transparent 50%)',
+              'radial-gradient(circle at 18% 24%, rgba(23, 63, 53, 0.52) 0%, transparent 52%), radial-gradient(circle at 86% 76%, rgba(38, 94, 80, 0.25) 0%, transparent 48%)',
           }}
         />
 
         <div className="relative mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Left 6 Columns: Monumental Statement + Sleek Interactive Vertical Lens */}
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left 6 Columns: Kinetic Display Title & Interactive Accordion Focus Stack */}
             <div className="space-y-8 lg:col-span-6">
-              <h1 className="text-hero-fluid font-display font-medium tracking-tight text-[#F4F0E6]">
+              <motion.h1
+                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="text-hero-fluid font-display font-medium tracking-tight text-[#F4F0E6]"
+              >
                 <span className="block">STRUCTURED STEWARDSHIP</span>
                 <span className="block text-[#A77B4F]">FOR MODERN OWNERSHIP.</span>
-              </h1>
+              </motion.h1>
 
-              <div className="border-t border-[#265E50] pt-6">
-                <div className="flex flex-wrap gap-2">
-                  {ABOUT_LENSES.map((lens, idx) => {
-                    const active = idx === activeLensIdx;
-                    return (
-                      <button
-                        key={lens.id}
-                        type="button"
-                        onClick={() => setActiveLensIdx(idx)}
-                        className={cn(
-                          'border px-3.5 py-1.5 font-mono-tech text-[10px] font-medium tracking-[0.16em] uppercase transition-colors',
-                          active
-                            ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#0E2821]'
-                            : 'border-[#265E50] bg-[#101C17] text-[#C2D6CD] hover:border-[#FFFFFF] hover:text-[#FFFFFF]'
+              <div className="divide-y divide-[#265E50] border-y border-[#265E50]">
+                {ABOUT_LENSES.map((lens, idx) => {
+                  const active = idx === activeLensIdx;
+                  return (
+                    <button
+                      key={lens.id}
+                      type="button"
+                      onClick={() => setActiveLensIdx(idx)}
+                      className={cn(
+                        'w-full py-4 text-left transition-colors',
+                        active ? 'bg-[#101C17]/80 px-4' : 'px-2 hover:bg-[#101C17]/40'
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span
+                          className={cn(
+                            'font-display text-xl font-medium transition-colors sm:text-2xl',
+                            active ? 'text-[#FFFFFF]' : 'text-[#C2D6CD]'
+                          )}
+                        >
+                          {lens.label}
+                        </span>
+                        <span
+                          className={cn(
+                            'h-2 w-2 rounded-full transition-colors',
+                            active ? 'bg-[#FFFFFF]' : 'bg-[#265E50]'
+                          )}
+                        />
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {active && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.25 }}
+                            className="overflow-hidden"
+                          >
+                            <p className="mt-2 font-mono-tech text-[10px] tracking-[0.16em] text-[#C2D6CD] uppercase">
+                              {lens.title}
+                            </p>
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#EBF2EE]">
+                              {lens.body}
+                            </p>
+                          </motion.div>
                         )}
-                      >
-                        {lens.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeLens.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2 }}
-                    className="mt-5 border-l-2 border-[#265E50] pl-4"
-                  >
-                    <p className="font-display text-xl font-medium text-[#FFFFFF]">
-                      {activeLens.title}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-[#C2D6CD] sm:text-base">
-                      {activeLens.body}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
+                      </AnimatePresence>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right 6 Columns: Quiet Framed Architectural Plate */}
-            <div className="lg:col-span-6">
-              <div className="relative overflow-hidden border border-[#265E50] bg-[#101C17] p-2.5 sm:p-3">
+            {/* Right 6 Columns: Layered Architectural Dual-Plate Visual Composition */}
+            <div className="relative pb-6 lg:col-span-6 lg:pb-10">
+              <div className="relative border border-[#265E50] bg-[#101C17] p-2.5 sm:p-3">
                 <div className="relative aspect-[5/4] overflow-hidden bg-[#0E2821]">
                   <motion.img
                     initial={reducedMotion ? false : { scale: 1.05, opacity: 0.85 }}
@@ -144,13 +160,24 @@ export const AboutPage: React.FC = () => {
                     decoding="async"
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1410]/85 via-transparent to-transparent" />
-                  <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3 border border-[#265E50] bg-[#0B1410]/90 px-4 py-3">
-                    <BrandLogo variant="wordmark" tone="light" size="sm" />
-                    <span className="font-mono-tech text-[9px] tracking-[0.16em] text-[#C2D6CD] uppercase">
-                      Owner Authority First
-                    </span>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1410]/80 via-transparent to-transparent" />
+                </div>
+              </div>
+
+              {/* Overlapping Architectural Inset Plate + Brand Seal */}
+              <div className="relative z-10 mx-4 -mt-12 grid grid-cols-12 items-center gap-3 border border-[#265E50] bg-[#0B1410] p-3 shadow-[0_22px_50px_rgba(0,0,0,0.65)] sm:mx-6 sm:-mt-14">
+                <div className="col-span-4 aspect-[4/3] overflow-hidden border border-[#265E50]">
+                  <img
+                    src={ARCHITECTURAL_IMAGES.heroVilla.src}
+                    alt={ARCHITECTURAL_IMAGES.heroVilla.alt}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="col-span-8 flex flex-col justify-between gap-1.5 px-1">
+                  <BrandLogo variant="wordmark" tone="light" size="sm" />
+                  <p className="text-xs leading-snug text-[#C2D6CD]">
+                    Owner-governed oversight for residential, commercial &amp; land holdings.
+                  </p>
                 </div>
               </div>
             </div>

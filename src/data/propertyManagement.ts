@@ -633,3 +633,35 @@ export const ILLUSTRATIVE_OWNER_REPORT = {
     'Security deposit remains held directly by the owner per agreed arrangement.',
   ],
 };
+
+export const ASSET_ENHANCEMENT_OFFERING = {
+  id: 'asset-enhancement',
+  title: 'ASSET ENHANCEMENT',
+  subtitle: 'Asset Improvement & Valuation · Value-Add Vertical',
+  description:
+    'Improving a property systematically to strengthen capital value and recurring rental cash flows—structured as a dedicated vertical under SD Consulting Property Management.',
+  pillars: [
+    {
+      title: 'Property Improvement & Upgradation',
+      detail:
+        'Scope-driven interior refreshes, lighting, wet-area sealing, facade care, and turnkey fit-out upgrades aligned with tenant expectations.',
+    },
+    {
+      title: 'Valuation & Market Repositioning',
+      detail:
+        'Comparative locality benchmarking to position underperforming residential or commercial units for higher capital attractiveness.',
+    },
+    {
+      title: 'Recurring Cash-Flow Enhancement',
+      detail:
+        'Space reconfiguration, furnish-tier evaluation, and commercial CAM/yield structuring to lift sustainable monthly rent realisation.',
+    },
+    {
+      title: 'Supervised CapEx & Owner Sign-Off',
+      detail:
+        'Itemised improvement budgets, vendor execution oversight, and photographic completion tracking with full owner approval.',
+    },
+  ],
+  ctaLabel: 'Enquire for Asset Enhancement',
+  ctaTo: '/contact?tab=asset-enhancement',
+} as const;

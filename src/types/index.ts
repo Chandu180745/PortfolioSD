@@ -68,7 +68,11 @@ export interface VisitorJourney {
   enquiryPreset: EnquiryTab;
 }
 
-export type EnquiryTab = 'general' | 'property-management' | 'consultancy';
+export type EnquiryTab =
+  | 'general'
+  | 'property-management'
+  | 'consultancy'
+  | 'asset-enhancement';
 
 export type ArchitecturalImageKey =
   | 'heroVilla'

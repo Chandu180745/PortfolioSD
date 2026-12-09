@@ -26,7 +26,7 @@ import type { EnquiryTab } from '@/types';
 export type AssetSectorId = 'residential' | 'commercial' | 'industrial' | 'land';
 
 const enquirySchema = z.object({
-  enquiryMode: z.enum(['general', 'property-management', 'consultancy']),
+  enquiryMode: z.enum(['general', 'property-management', 'consultancy', 'asset-enhancement']),
   name: z
     .string()
     .trim()
@@ -76,6 +76,13 @@ const enquirySchema = z.object({
   consultPossessionOrDoc: z.string().optional(),
   consultCorridor: z.string().optional(),
   consultLocations: z.string().optional(),
+
+  // Asset Enhancement specifics
+  enhanceGoal: z.string().optional(),
+  enhanceCondition: z.string().optional(),
+  enhanceBudgetBand: z.string().optional(),
+  enhanceTimeline: z.string().optional(),
+  enhanceLocality: z.string().optional(),
 });
 
 type EnquiryFormValues = z.infer<typeof enquirySchema>;
@@ -210,6 +217,22 @@ const CONSULTANCY_FOCUS_CHIPS = [
   'Ownership Cost vs Lease Discussion',
 ] as const;
 
+const ENHANCEMENT_GOALS = [
+  { id: 'Capital Valuation Uplift', label: 'Valuation Uplift', note: 'Strengthen resale & market appeal' },
+  { id: 'Recurring Cash-Flow Growth', label: 'Cash-Flow Uplift', note: 'Position for higher monthly rent' },
+  { id: 'Interior & Turnkey Refurbishment', label: 'Refurbishment', note: 'Modernise finishes & fixtures' },
+  { id: 'Commercial Yield Repositioning', label: 'Yield Positioning', note: 'Upgrade layout & tenant readiness' },
+] as const;
+
+const ENHANCEMENT_SCOPES = [
+  'Valuation & Rental Benchmark Audit',
+  'Interior Refresh & Furnishing Plan',
+  'Kitchen / Bath & MEP Upgrades',
+  'Facade & Exterior Envelope Care',
+  'Tenant-Ready Fit-Out Coordination',
+  'Supervised Contractor Estimates',
+] as const;
+
 const QUICK_LOCALITIES = [
   'Gachibowli',
   'Financial District',
@@ -323,6 +346,9 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
     'Curated Property Shortlist',
     'Accompanied Site Visits',
   ]);
+  const [selectedEnhanceScopes, setSelectedEnhanceScopes] = useState<string[]>([
+    'Valuation & Rental Benchmark Audit',
+  ]);
 
   const [submitState, setSubmitState] = useState<
     | { status: 'idle' }
@@ -352,7 +378,9 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
           ? 'Property Management Intake'
           : activeTab === 'consultancy'
             ? 'Real Estate Consultancy Brief'
-            : GENERAL_TOPICS[0],
+            : activeTab === 'asset-enhancement'
+              ? 'Asset Enhancement & Valuation Brief'
+              : GENERAL_TOPICS[0],
       message: '',
       sector: inferredInitialSector,
       residency: 'Based in Hyderabad',
@@ -378,6 +406,11 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       consultPossessionOrDoc: '',
       consultCorridor: '',
       consultLocations: initialLocality,
+      enhanceGoal: 'Recurring Cash-Flow Growth',
+      enhanceCondition: 'Older Occupied / Needs Refresh',
+      enhanceBudgetBand: 'Flexible · Based on Audit Estimate',
+      enhanceTimeline: 'Next 1–3 Months',
+      enhanceLocality: initialLocality,
     },
   });
 
@@ -397,6 +430,8 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   const watchedConsultLocations = watch('consultLocations') || '';
   const watchedConsultCorridor = watch('consultCorridor') || '';
   const watchedGeneralLocality = watch('generalLocalityHint') || '';
+  const watchedEnhanceGoal = watch('enhanceGoal') || 'Recurring Cash-Flow Growth';
+  const watchedEnhanceLocality = watch('enhanceLocality') || '';
 
   const isOverseasGeneral =
     activeTab === 'general' && watchedCallerCapacity.includes('NRI');
@@ -416,12 +451,14 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       setValue('enquiryType', watch('generalDepartment') || GENERAL_TOPICS[0]);
     } else if (activeTab === 'property-management') {
       setValue('enquiryType', `Property Management · ${watchedSector.toUpperCase()}`);
+    } else if (activeTab === 'asset-enhancement') {
+      setValue('enquiryType', `Asset Enhancement (${watchedEnhanceGoal}) · ${watchedSector.toUpperCase()}`);
     } else {
       setValue('enquiryType', `${watchedConsultPurpose} Advisory · ${watchedSector.toUpperCase()}`);
     }
     setSubmitState({ status: 'idle' });
     setValidationAlert([]);
-  }, [activeTab, watchedSector, watchedConsultPurpose, setValue, watch]);
+  }, [activeTab, watchedSector, watchedConsultPurpose, watchedEnhanceGoal, setValue, watch]);
 
   useEffect(() => {
     if (!quickPreset) return;
@@ -526,13 +563,21 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
     );
   };
 
+  const toggleEnhanceScope = (item: string) => {
+    setSelectedEnhanceScopes((prev) =>
+      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
+    );
+  };
+
   const buildFormattedBrief = (data: EnquiryFormValues): string => {
     const modeLabel =
       data.enquiryMode === 'property-management'
         ? 'Property Management Studio'
         : data.enquiryMode === 'consultancy'
           ? 'Real Estate Consultancy Desk'
-          : 'General Enquiry Desk';
+          : data.enquiryMode === 'asset-enhancement'
+            ? 'Asset Enhancement & Valuation Desk'
+            : 'General Enquiry Desk';
 
     const lines: (string | null)[] = [
       `SD CONSULTING HYDERABAD — ${modeLabel.toUpperCase()}`,
@@ -568,6 +613,20 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
         data.nriTimezone ? `NRI Time Zone: ${data.nriTimezone}` : null,
         selectedPmScopes.length > 0 ? `Requested Scope: ${selectedPmScopes.join(', ')}` : null,
         data.pmPriorityNote ? `Selected Tier / Reference: ${data.pmPriorityNote}` : null
+      );
+    } else if (data.enquiryMode === 'asset-enhancement') {
+      lines.push(
+        '',
+        `--- Asset Enhancement & Valuation Parameters (${data.sector.toUpperCase()}) ---`,
+        data.enhanceGoal ? `Primary Objective: ${data.enhanceGoal}` : null,
+        data.enhanceCondition ? `Current Property State: ${data.enhanceCondition}` : null,
+        data.enhanceBudgetBand ? `Indicative CapEx Band: ${data.enhanceBudgetBand}` : null,
+        data.enhanceTimeline ? `Target Window: ${data.enhanceTimeline}` : null,
+        data.enhanceLocality ? `Hyderabad Locality: ${data.enhanceLocality}` : null,
+        data.residency ? `Owner Residency: ${data.residency}` : null,
+        selectedEnhanceScopes.length > 0
+          ? `Enhancement Focus Areas: ${selectedEnhanceScopes.join(', ')}`
+          : null
       );
     } else if (data.enquiryMode === 'consultancy') {
       lines.push(
@@ -669,6 +728,13 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       appendIfSet('Boundary_Or_Premises', data.pmBoundaryOrPremises);
       appendIfSet('Requested_Management_Scope', selectedPmScopes.join(', '));
       appendIfSet('Selected_Tier_Reference', data.pmPriorityNote);
+    } else if (data.enquiryMode === 'asset-enhancement') {
+      appendIfSet('Enhancement_Objective', data.enhanceGoal);
+      appendIfSet('Current_Property_Condition', data.enhanceCondition);
+      appendIfSet('Indicative_CapEx_Band', data.enhanceBudgetBand);
+      appendIfSet('Target_Window', data.enhanceTimeline);
+      appendIfSet('Hyderabad_Locality', data.enhanceLocality);
+      appendIfSet('Enhancement_Scopes', selectedEnhanceScopes.join(', '));
     } else {
       appendIfSet('Transaction_Intent', data.consultPurpose);
       appendIfSet('Target_Configuration', data.consultSubType);
@@ -1579,6 +1645,181 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
           )}
         </AnimatePresence>
 
+        {/* =====================================================
+            FORM 04: ASSET ENHANCEMENT & VALUATION STUDIO
+           ===================================================== */}
+        {activeTab === 'asset-enhancement' && (
+          <motion.div
+            key="form-asset-enhancement"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+            className="space-y-6"
+          >
+            <div>
+              <p className={fieldLabelClass}>01 / Asset Sector for Enhancement *</p>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {SECTORS.map((sec) => {
+                  const Icon = sec.icon;
+                  const active = watchedSector === sec.id;
+                  return (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      onClick={() => setValue('sector', sec.id)}
+                      className={cn(
+                        'flex flex-col justify-between border p-3.5 text-left transition-all',
+                        active
+                          ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF] shadow-sm'
+                          : 'border-[#173F35]/20 bg-[#F4F8F6] text-[#0E2821] hover:border-[#173F35]'
+                      )}
+                    >
+                      <Icon className={cn('h-4 w-4', active ? 'text-[#FFFFFF]' : 'text-[#173F35]')} />
+                      <div className="mt-3">
+                        <p className="font-mono-tech text-[11px] font-semibold uppercase">
+                          {sec.label}
+                        </p>
+                        <p
+                          className={cn(
+                            'mt-0.5 text-[10px] leading-tight',
+                            active ? 'text-[#D8E7E0]' : 'text-[#265E50]'
+                          )}
+                        >
+                          {sec.tagline}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className={fieldLabelClass}>02 / Value &amp; Cash-Flow Objective *</p>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {ENHANCEMENT_GOALS.map((goal) => {
+                  const active = watchedEnhanceGoal === goal.id;
+                  return (
+                    <button
+                      key={goal.id}
+                      type="button"
+                      onClick={() => setValue('enhanceGoal', goal.id)}
+                      className={cn(
+                        'flex flex-col border p-3.5 text-left transition-all',
+                        active
+                          ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF]'
+                          : 'border-[#173F35]/20 bg-[#F4F8F6] text-[#0E2821] hover:border-[#173F35]'
+                      )}
+                    >
+                      <span className="font-mono-tech text-[11px] font-semibold uppercase">
+                        {goal.label}
+                      </span>
+                      <span
+                        className={cn(
+                          'mt-1 text-[11px]',
+                          active ? 'text-[#C2D6CD]' : 'text-[#265E50]'
+                        )}
+                      >
+                        {goal.note}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 border border-[#173F35]/20 bg-[#EBF2EE]/60 p-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="enh-condition" className={fieldLabelClass}>
+                  Current Property State
+                </label>
+                <select id="enh-condition" {...register('enhanceCondition')} className={fieldInputClass}>
+                  <option value="Older Occupied / Needs Refresh">Older Occupied / Needs Refresh</option>
+                  <option value="Vacant / Pre-Leasing Upgrade">Vacant / Pre-Leasing Upgrade</option>
+                  <option value="Bare-Shell / Warm-Shell Space">Bare-Shell / Warm-Shell Space</option>
+                  <option value="Underperforming Yield Asset">Underperforming Yield Asset</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="enh-budget" className={fieldLabelClass}>
+                  Indicative Improvement Budget
+                </label>
+                <select id="enh-budget" {...register('enhanceBudgetBand')} className={fieldInputClass}>
+                  <option value="Flexible · Based on Audit Estimate">Flexible · Based on Audit Estimate</option>
+                  <option value="Targeted Light Refresh (Up to ₹5 Lakhs)">Targeted Light Refresh (Up to ₹5 Lakhs)</option>
+                  <option value="Moderate Upgradation (₹5L – ₹15 Lakhs)">Moderate Upgradation (₹5L – ₹15 Lakhs)</option>
+                  <option value="Full Repositioning / Fit-Out (₹15 Lakhs+)">Full Repositioning / Fit-Out (₹15 Lakhs+)</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="enh-locality" className={fieldLabelClass}>
+                  Hyderabad Locality
+                </label>
+                <input
+                  id="enh-locality"
+                  list="hyderabad-localities"
+                  placeholder="e.g., Jubilee Hills, HITEC City, Kondapur"
+                  {...register('enhanceLocality')}
+                  className={fieldInputClass}
+                />
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {QUICK_LOCALITIES.slice(0, 6).map((loc) => (
+                    <button
+                      key={loc}
+                      type="button"
+                      onClick={() => setValue('enhanceLocality', loc)}
+                      className={cn(
+                        'border px-2 py-0.5 font-mono-tech text-[9px] uppercase transition-colors',
+                        watchedEnhanceLocality === loc
+                          ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF]'
+                          : 'border-[#173F35]/20 bg-[#FFFFFF] text-[#173F35] hover:border-[#173F35]'
+                      )}
+                    >
+                      {loc}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label htmlFor="enh-timeline" className={fieldLabelClass}>
+                  Target Execution Timeline
+                </label>
+                <select id="enh-timeline" {...register('enhanceTimeline')} className={fieldInputClass}>
+                  <option value="Immediate Assessment (0–30 Days)">Immediate Assessment (0–30 Days)</option>
+                  <option value="Next 1–3 Months">Next 1–3 Months</option>
+                  <option value="Planned After Lease Cycle">Planned After Lease Cycle</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <p className={fieldLabelClass}>03 / Improvement &amp; Valuation Areas of Interest</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {ENHANCEMENT_SCOPES.map((item) => {
+                  const selected = selectedEnhanceScopes.includes(item);
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => toggleEnhanceScope(item)}
+                      className={cn(
+                        'flex items-center justify-between gap-2 border px-3 py-2.5 text-left text-xs font-medium transition-colors',
+                        selected
+                          ? 'border-[#0E2821] bg-[#0E2821] text-[#FFFFFF]'
+                          : 'border-[#173F35]/20 bg-[#F4F8F6] text-[#0E2821] hover:border-[#173F35]'
+                      )}
+                    >
+                      <span>{item}</span>
+                      {selected && <Check className="h-3.5 w-3.5 shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+        )}
+
         {/* Shared High-Clarity Contact Identity & Brief Block */}
         <div className="border-t border-[#173F35]/15 pt-6">
           <p className="mb-4 font-mono-tech text-[10px] font-semibold tracking-[0.2em] text-[#173F35] uppercase">
@@ -1647,7 +1888,9 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
                 ? 'Asset Notes, Current Pain Points or Owner Expectations *'
                 : activeTab === 'consultancy'
                   ? 'Must-Have Criteria, Constraints or Questions for SD Consulting *'
-                  : 'Your Question or Context *'}
+                  : activeTab === 'asset-enhancement'
+                    ? 'Current Condition, Valuation Target or Upgrade Expectations *'
+                    : 'Your Question or Context *'}
             </label>
             <textarea
               id="sd-message"
@@ -1657,7 +1900,9 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
                   ? 'Describe unit condition, current tenancy dates, upcoming handover, or NRI oversight expectations...'
                   : activeTab === 'consultancy'
                     ? 'Share preferred orientation, floor, commute constraints, legal/doc questions, or comparison goals...'
-                    : 'Tell us how SD Consulting can assist you in Hyderabad...'
+                    : activeTab === 'asset-enhancement'
+                      ? 'Share unit age, desired upgrade scope, target monthly rental increase, or valuation timeline...'
+                      : 'Tell us how SD Consulting can assist you in Hyderabad...'
               }
               {...register('message')}
               aria-invalid={Boolean(errors.message)}

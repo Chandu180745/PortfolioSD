@@ -67,6 +67,23 @@ export const BRAND_DATA = {
         'NRI Transaction Coordination',
       ],
     },
+    {
+      id: 'asset-enhancement',
+      number: '03',
+      label: 'VALUE-ADD DIVISION',
+      title: 'ASSET ENHANCEMENT',
+      description:
+        'Targeted property improvement and valuation strategy under Property Management designed to grow capital value and recurring rental cash flows.',
+      ctaLabel: 'Explore Asset Enhancement',
+      to: '/property-management#asset-enhancement',
+      imageKey: 'heroVilla' as const,
+      highlights: [
+        'Asset Improvement & Valuation',
+        'Recurring Cash-Flow Uplift',
+        'Furnishing & Modernisation Scope',
+        'Market-Aligned Rent Repositioning',
+      ],
+    },
   ],
   whyHighlights: [
     'Owner-focused management',

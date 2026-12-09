@@ -189,29 +189,29 @@ export const HomePage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-7 md:p-9">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                     <div>
-                      <h3 className="font-display text-2xl font-medium tracking-tight text-[#F4F0E6] sm:text-3xl md:text-4xl">
+                      <h3 className="font-display text-2xl font-medium tracking-tight text-[#F4F0E6] sm:text-3xl">
                         {division.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#B8AD9B] sm:mt-4 sm:text-base">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#B8AD9B] sm:mt-3">
                         {division.description}
                       </p>
 
-                      <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[#173F35] pt-5 sm:grid-cols-2">
+                      <ul className="mt-5 grid grid-cols-1 gap-2 border-t border-[#173F35] pt-4">
                         {division.highlights.map((h) => (
                           <li
                             key={h}
                             className="flex items-center gap-2 text-xs text-[#F4F0E6]/85"
                           >
-                            <span className="h-1 w-1 rounded-full bg-[#A77B4F]" />
+                            <span className="h-1 w-1 rounded-full bg-[#265E50]" />
                             <span>{h}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-8">
+                    <div className="mt-7">
                       <ActionButton
                         label={division.ctaLabel}
                         to={division.to}
@@ -261,41 +261,49 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. HOMEPAGE CONVERSION SECTION (Brief & Minimalistic — Both Versions) */}
-      <section className="relative overflow-hidden bg-[#F4F0E6] py-12 text-[#101613] sm:py-16">
+      {/* 6. CREATIVE MINIMALISTIC NEXT-STEP SECTION */}
+      <section className="relative overflow-hidden bg-[#F4F0E6] py-14 text-[#101613] sm:py-20">
         <div className="relative mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="text-section-fluid font-display font-medium tracking-tight text-[#101613]">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#173F35]/20 pb-8 md:flex-row md:items-end">
+            <h2 className="max-w-xl text-section-fluid font-display font-medium tracking-tight text-[#101613]">
               {BRAND_DATA.conversionSection.headline}
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#173F35]/85">
+            <p className="max-w-md text-sm leading-relaxed text-[#173F35]/85">
               {BRAND_DATA.conversionSection.subtitle}
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 border border-[#173F35] bg-[#FFFFFF] md:grid-cols-3">
-            {BRAND_DATA.conversionSection.options.map((opt) => (
-              <div
-                key={opt.title}
-                className="flex flex-col justify-between gap-5 border-b border-[#173F35] p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0"
-              >
-                <div>
-                  <h3 className="font-display text-2xl font-medium text-[#101613]">{opt.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#173F35]/85">
-                    {opt.description}
-                  </p>
-                </div>
-
-                <Link
-                  to={opt.to}
-                  className="group inline-flex min-h-[42px] items-center justify-between border border-[#173F35] bg-[#173F35] px-4 py-2.5 text-xs font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
+          <StaggerGrid stagger={0.08} className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {BRAND_DATA.conversionSection.options.map((opt, idx) => {
+              const Icon = principleIcons[idx % principleIcons.length];
+              return (
+                <div
+                  key={opt.title}
+                  className="group flex flex-col justify-between border border-[#173F35] bg-[#FFFFFF] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(14,40,33,0.12)] sm:p-7"
                 >
-                  <span>{opt.ctaLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            ))}
-          </div>
+                  <div>
+                    <div className="flex h-10 w-10 items-center justify-center border border-[#173F35] bg-[#F4F8F6] text-[#173F35] transition-colors group-hover:bg-[#173F35] group-hover:text-[#FFFFFF]">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <h3 className="mt-5 font-display text-2xl font-medium text-[#101613]">
+                      {opt.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#173F35]/85">
+                      {opt.description}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={opt.to}
+                    className="mt-7 inline-flex min-h-[42px] items-center justify-between border border-[#173F35] bg-[#173F35] px-4 py-2.5 text-xs font-medium tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FFFFFF] hover:text-[#173F35]"
+                  >
+                    <span>{opt.ctaLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              );
+            })}
+          </StaggerGrid>
         </div>
       </section>
     </div>
