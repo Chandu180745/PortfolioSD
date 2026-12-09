@@ -161,9 +161,13 @@ export const HomePage: React.FC = () => {
                 <motion.article
                   key={division.id}
                   layout
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  whileTap={{ scale: 0.99 }}
                   onMouseEnter={() => setHoveredDivision(division.id)}
                   onFocus={() => setHoveredDivision(division.id)}
-                  transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 28 }}
                   className={cn(
                     'liquid-glass-dark group relative flex flex-col justify-between overflow-hidden transition-colors duration-300 hover:border-[#34826E]',
                     isExpanded
@@ -245,17 +249,20 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <StaggerGrid
+                stagger={0.04}
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+              >
                 {BRAND_DATA.whyHighlights.map((highlight) => (
-                  <li
+                  <div
                     key={highlight}
-                    className="flex items-start gap-2.5 border border-[#265E50] bg-[#0D1E18] p-4 text-sm text-[#F4F0E6]"
+                    className="flex h-full items-start gap-2.5 border border-[#265E50] bg-[#0D1E18] p-4 text-sm text-[#F4F0E6] transition-transform duration-200 active:scale-[0.985]"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C2D6CD]" />
                     <span>{highlight}</span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </StaggerGrid>
             </div>
           </div>
         </div>

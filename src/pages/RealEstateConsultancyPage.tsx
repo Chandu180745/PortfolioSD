@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, X } from 'lucide-react';
+import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { SeoFaqBand, type SeoFaqItem } from '@/components/sections/SeoFaqBand';
 import {
   CONSULTANCY_ASSET_PRACTICES,
@@ -72,11 +73,15 @@ export const RealEstateConsultancyPage: React.FC = () => {
   const activeStep = CONSULTANCY_PROCESS_STEPS[activeProcessIdx] ?? CONSULTANCY_PROCESS_STEPS[0];
 
   useEffect(() => {
-    if (!mobileModalDivisionId) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (!mobileModalDivisionId) {
+      document.body.style.overflow = '';
+      return;
+    }
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches) {
+      document.body.style.overflow = 'hidden';
+    }
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = '';
     };
   }, [mobileModalDivisionId]);
 
@@ -140,7 +145,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
           </div>
 
           {/* MOBILE-EXCLUSIVE INTERACTIVE TYPE CARDS (Info Opens in Pop-Up Modal on Click) */}
-          <div className="mt-6 grid grid-cols-1 gap-3.5 md:hidden">
+          <StaggerGrid stagger={0.06} className="mt-6 grid grid-cols-1 gap-3.5 md:hidden">
             {CONSULTANCY_CORE_DIVISIONS.map((div) => {
               const img = ARCHITECTURAL_IMAGES[DIVISION_IMAGES[div.id] ?? 'consultBuying'];
               return (
@@ -148,7 +153,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
                   key={div.id}
                   type="button"
                   onClick={() => setMobileModalDivisionId(div.id)}
-                  className="group overflow-hidden border border-[#173F35] bg-[#FFFFFF] text-left transition-colors active:scale-[0.99]"
+                  className="group h-full w-full overflow-hidden border border-[#173F35] bg-[#FFFFFF] text-left transition-all duration-200 active:scale-[0.98]"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0E2821]">
                     <img
@@ -175,7 +180,7 @@ export const RealEstateConsultancyPage: React.FC = () => {
                 </button>
               );
             })}
-          </div>
+          </StaggerGrid>
 
           {typeof document !== 'undefined' &&
             createPortal(
@@ -190,10 +195,10 @@ export const RealEstateConsultancyPage: React.FC = () => {
                     onClick={() => setMobileModalDivisionId(null)}
                   >
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                      initial={{ opacity: 0, scale: 0.94, y: 18 }}
                       animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.96, y: 12 }}
-                      transition={{ duration: 0.22 }}
+                      exit={{ opacity: 0, scale: 0.96, y: 14 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                       role="dialog"
                       aria-modal="true"
                       aria-label={mobileModalDivision.title}
@@ -221,7 +226,10 @@ export const RealEstateConsultancyPage: React.FC = () => {
                       </div>
 
                       {/* Scrollable Pop-up Content */}
-                      <div className="flex-1 overflow-y-auto overscroll-contain p-5">
+                      <div
+                        style={{ WebkitOverflowScrolling: 'touch' }}
+                        className="flex-1 touch-pan-y overflow-y-auto overscroll-contain p-5"
+                      >
                         <div className="overflow-hidden border border-[#173F35] bg-[#0E2821]">
                           <img
                             src={

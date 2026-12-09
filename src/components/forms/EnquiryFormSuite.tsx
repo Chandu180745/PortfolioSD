@@ -122,6 +122,7 @@ interface EnquiryFormSuiteProps {
   initialLocality?: string;
   initialServices?: string;
   initialPackage?: string;
+  initialPurpose?: string;
   quickPreset?: QuickPresetPayload | null;
   onPreviewChange?: (preview: EnquiryLivePreview) => void;
 }
@@ -330,10 +331,19 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   initialLocality = '',
   initialServices = '',
   initialPackage = '',
+  initialPurpose = '',
   quickPreset = null,
   onPreviewChange,
 }) => {
   const inferredInitialSector = inferSectorFromText(initialCategory);
+  const normalizedPurpose = (() => {
+    const p = initialPurpose.toLowerCase();
+    if (p.includes('sell')) return 'Selling';
+    if (p.includes('owner')) return 'Rental (Owner)';
+    if (p.includes('tenant')) return 'Rental (Tenant)';
+    if (p.includes('invest') || p.includes('eval')) return 'Investment Advisory';
+    return 'Buying';
+  })();
 
   const [selectedPmScopes, setSelectedPmScopes] = useState<string[]>(() => {
     if (initialServices) {
@@ -401,7 +411,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
       pmInspectionCadence: 'Monthly Physical Audit',
       pmLocality: initialLocality,
       pmPriorityNote: initialPackage ? `Selected Package Tier: ${initialPackage}` : '',
-      consultPurpose: 'Buying',
+      consultPurpose: normalizedPurpose,
       consultSubType: '',
       consultAreaBand: '',
       consultBudget: '',
@@ -860,7 +870,7 @@ export const EnquiryFormSuite: React.FC<EnquiryFormSuiteProps> = ({
   };
 
   return (
-    <div className="flex h-full flex-col justify-between bg-[#FFFFFF] text-[#0E2821]">
+    <div className="flex min-h-full flex-col justify-between bg-[#FFFFFF] text-[#0E2821]">
       <div>
       <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="flex flex-1 flex-col justify-between space-y-6 p-4 sm:p-9">
         <div className="space-y-6">

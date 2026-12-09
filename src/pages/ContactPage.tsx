@@ -64,21 +64,39 @@ export const ContactPage: React.FC = () => {
   const localityParam = searchParams.get('locality') || '';
   const servicesParam = searchParams.get('services') || '';
   const packageParam = searchParams.get('package') || '';
+  const purposeParam = searchParams.get('purpose') || '';
 
-  const [activeTab, setActiveTab] = useState<EnquiryTab>(initialTab);
-  const [mobileModalTab, setMobileModalTab] = useState<EnquiryTab | null>(() =>
-    rawTab && VALID_TABS.includes(rawTab) ? rawTab : null
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
   );
+  const [activeTab, setActiveTab] = useState<EnquiryTab>(initialTab);
+  const [mobileModalTab, setMobileModalTab] = useState<EnquiryTab | null>(() => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(max-width: 767px)').matches) {
+      return null;
+    }
+    return rawTab && VALID_TABS.includes(rawTab) ? rawTab : null;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const handleMq = () => setIsMobileViewport(mq.matches);
+    handleMq();
+    mq.addEventListener('change', handleMq);
+    return () => mq.removeEventListener('change', handleMq);
+  }, []);
 
   useEffect(() => {
     if (rawTab && VALID_TABS.includes(rawTab)) {
       setActiveTab(rawTab);
-      setMobileModalTab(rawTab);
+      if (isMobileViewport) {
+        setMobileModalTab(rawTab);
+      }
     }
-  }, [rawTab]);
+  }, [rawTab, isMobileViewport]);
 
   useEffect(() => {
-    if (!mobileModalTab) {
+    if (!mobileModalTab || !isMobileViewport) {
       document.body.style.overflow = '';
       return;
     }
@@ -93,7 +111,7 @@ export const ContactPage: React.FC = () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [mobileModalTab]);
+  }, [mobileModalTab, isMobileViewport]);
 
   const activeMobileOption = FORM_OPTIONS.find((item) => item.id === mobileModalTab) ?? null;
 
@@ -113,12 +131,16 @@ export const ContactPage: React.FC = () => {
           </p>
         </div>
 
-        {/* STRICT MOBILE VIEW (< md): Minimal Option Cards Only -> Floating Pop-Up */}
+        {/* STRICT MOBILE VIEW (< md): Minimal Animated Option Cards -> Floating Pop-Up */}
         <div className="space-y-3.5 md:hidden">
-          {FORM_OPTIONS.map((option) => (
-            <button
+          {FORM_OPTIONS.map((option, idx) => (
+            <motion.button
               key={option.id}
               type="button"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              whileTap={{ scale: 0.985 }}
               onClick={() => {
                 setActiveTab(option.id);
                 setMobileModalTab(option.id);
@@ -130,7 +152,7 @@ export const ContactPage: React.FC = () => {
                 <p className="mt-1 text-xs text-[#C2D6CD]">{option.subtitle}</p>
               </div>
               <ArrowRight className="h-4 w-4 shrink-0 text-[#FFFFFF] transition-transform group-hover:translate-x-0.5" />
-            </button>
+            </motion.button>
           ))}
         </div>
 
@@ -177,6 +199,7 @@ export const ContactPage: React.FC = () => {
             initialLocality={localityParam}
             initialServices={servicesParam}
             initialPackage={packageParam}
+            initialPurpose={purposeParam}
           />
         </div>
       </section>
@@ -225,13 +248,17 @@ export const ContactPage: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                  <div
+                    style={{ WebkitOverflowScrolling: 'touch' }}
+                    className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain"
+                  >
                     <EnquiryFormSuite
                       activeTab={mobileModalTab}
                       initialCategory={categoryParam}
                       initialLocality={localityParam}
                       initialServices={servicesParam}
                       initialPackage={packageParam}
+                      initialPurpose={purposeParam}
                     />
                   </div>
                 </motion.div>

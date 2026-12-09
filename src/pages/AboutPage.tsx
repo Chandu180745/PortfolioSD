@@ -87,7 +87,7 @@ export const AboutPage: React.FC = () => {
                 initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-[clamp(1.65rem,5.4vw,4.25rem)] leading-[1.08] font-medium tracking-tight whitespace-nowrap text-[#F4F0E6]"
+                className="font-display text-[clamp(1.5rem,5.1vw,2.6rem)] leading-[1.08] font-medium tracking-tight whitespace-nowrap text-[#F4F0E6] md:text-[clamp(2rem,4.6vw,3.2rem)] lg:text-[clamp(1.85rem,2.9vw,3.15rem)]"
               >
                 OWNERSHIP, <span className="text-[#A77B4F]">REDEFINED</span>
               </motion.h1>

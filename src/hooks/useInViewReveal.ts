@@ -3,7 +3,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 /**
  * Lightweight IntersectionObserver-backed reveal hook tuned for both
- * mobile tall sections and wide desktop grids with zero layout thrashing.
+ * responsive mobile scroll reveals and wide desktop grids.
  */
 export function useInViewReveal<T extends HTMLElement = HTMLDivElement>(immediate = false) {
   const ref = useRef<T>(null);
@@ -22,9 +22,12 @@ export function useInViewReveal<T extends HTMLElement = HTMLDivElement>(immediat
       return;
     }
 
-    // Immediate above-the-fold check so mobile tall sections never stall
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+    const checkInViewport = () => {
+      const rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight * 0.98 && rect.bottom > 0;
+    };
+
+    if (checkInViewport()) {
       setVisible(true);
       return;
     }
@@ -32,14 +35,14 @@ export function useInViewReveal<T extends HTMLElement = HTMLDivElement>(immediat
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             setVisible(true);
             observer.disconnect();
             break;
           }
         }
       },
-      { rootMargin: '0px 0px -18px 0px', threshold: 0.01 }
+      { rootMargin: '40px 0px -4px 0px', threshold: 0.01 }
     );
 
     observer.observe(el);

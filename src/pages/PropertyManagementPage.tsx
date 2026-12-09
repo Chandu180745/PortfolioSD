@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { RevealText } from '@/components/animations/RevealText';
+import { KineticScrollBand } from '@/components/animations/KineticScrollBand';
+import { StaggerGrid } from '@/components/animations/StaggerGrid';
 import { InteractiveServiceExplorer } from '@/components/services/InteractiveServiceExplorer';
 import { ActionButton } from '@/components/animations/ActionButton';
 import { SeoFaqBand, type SeoFaqItem } from '@/components/sections/SeoFaqBand';
@@ -153,7 +155,7 @@ export const PropertyManagementPage: React.FC = () => {
         id="asset-enhancement"
         className="border-b border-[#173F35]/20 bg-[#FFFFFF] py-10 sm:py-16"
       >
-        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+        <KineticScrollBand className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-6 border border-[#173F35] bg-[#FFFFFF] p-4 sm:p-8 lg:grid-cols-12 lg:gap-10">
             {/* Architectural Visual Frame */}
             <div className="lg:order-2 lg:col-span-5">
@@ -205,7 +207,7 @@ export const PropertyManagementPage: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </KineticScrollBand>
       </section>
 
       {/* FIFTEEN STRUCTURED CAPABILITIES — INLINE DROPDOWN MODULES WITH PHOTOS */}
@@ -242,11 +244,11 @@ export const PropertyManagementPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <StaggerGrid stagger={0.07} className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {PROPERTY_MANAGEMENT_PACKAGES.map((pkg) => (
               <div
                 key={pkg.id}
-                className="flex flex-col justify-between border border-[#265E50] bg-[#0E2821] p-6 text-[#FFFFFF] sm:p-7"
+                className="flex h-full flex-col justify-between border border-[#265E50] bg-[#0E2821] p-6 text-[#FFFFFF] transition-transform duration-200 active:scale-[0.985] sm:p-7"
               >
                 <div>
                   <h3 className="font-display text-2xl font-medium">{pkg.name}</h3>
@@ -274,7 +276,7 @@ export const PropertyManagementPage: React.FC = () => {
                 </Link>
               </div>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
